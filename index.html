@@ -97,6 +97,14 @@
     .ladybug-group.dragging .wings-open {
       opacity: 1;
     }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45), 0 20px 30px -10px rgba(0, 0, 0, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.28), 0 0 28px 6px rgba(250, 204, 21, 0.45); }
+    }
+    @keyframes tabSpotlight {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      35%, 65% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.65); }
+    }
     .ladybug-group.selected .selection-ring {
       opacity: 1;
     }
@@ -105,6 +113,16 @@
     }
     .ladybug-dance {
       animation: happyDance 550ms ease-in-out 2;
+    }
+    .ladybug-dance-grand {
+      animation: happyDance 480ms ease-in-out 4;
+    }
+    .master-glow {
+      animation: goldGlow 1.5s ease-in-out infinite;
+    }
+    .tabs-spotlight {
+      animation: tabSpotlight 1.4s ease-in-out 2;
+      border-radius: 1rem;
     }
     .bug-idle {
       animation: idleBob 2.8s ease-in-out infinite;
@@ -203,7 +221,7 @@
           🐞 6 隻
         </span>
         <span class="text-xs font-bold text-[var(--muted-foreground)] shrink-0">➔</span>
-        <span id="missionPillGoal" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35 whitespace-nowrap">
+        <span id="missionPillGoal" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35 whitespace-nowrap min-w-0 truncate">
           三片荷葉一樣多
         </span>
       </div>
@@ -351,10 +369,11 @@
           <g id="confettiLayer" pointer-events="none"></g>
         </svg>
 
-        <!-- Joyful Victory Celebration Overlay (Big Frog Cheerleader + Starburst!) -->
-        <div id="victoryModal" class="hidden absolute inset-0 z-20 flex items-center justify-center p-4 bg-emerald-950/35 backdrop-blur-[2px]">
-          <div class="pop-in bg-[var(--card)] border-2 border-emerald-500 rounded-3xl p-4 sm:p-5 max-w-xs w-full text-center shadow-2xl space-y-3">
-            <div class="flex justify-center">
+        <!-- Joyful Victory Celebration Overlay (Big Frog Cheerleader + Grand Mastery!) -->
+        <div id="victoryModal" class="hidden absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-emerald-950/35 backdrop-blur-[2px]">
+          <div id="victoryModalCard" class="pop-in bg-[var(--card)] border-2 border-emerald-500 rounded-3xl p-4 sm:p-5 max-w-xs w-full text-center shadow-2xl space-y-2.5">
+            <div class="flex justify-center relative">
+              <span id="victoryMasterBadge" class="hidden absolute -top-1 right-6 text-2xl animate-bounce" aria-hidden="true">🏆</span>
               <!-- Cheerful Pond Frog SVG Mascot -->
               <svg width="74" height="68" viewBox="0 0 80 72" aria-hidden="true">
                 <circle cx="24" cy="18" r="12" fill="#4ade80" stroke="#14532d" stroke-width="2.4"/>
@@ -377,14 +396,22 @@
               <h2 id="victoryTitle" class="text-lg font-black text-emerald-700">太厲害啦！過關！</h2>
               <p id="victorySubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
             </div>
-            <!-- Mini visual stamp of the solution they just created! -->
-            <div id="victoryStampPreview" class="flex justify-center"></div>
+            <!-- Mini visual stamp + solution progress -->
+            <div id="victoryStampPreview" class="flex flex-col items-center gap-1.5"></div>
             <div class="flex flex-col gap-2 pt-1">
-              <button id="victoryNextBtn" type="button" class="min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-95 transition">
-                挑戰下一關 →
+              <button id="victoryPrimaryBtn" type="button" class="min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-95 transition">
+                🔍 繼續找其他擺法！
               </button>
-              <button id="victoryMoreBtn" type="button" class="min-h-[40px] w-full rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
-                留在本關，再找別種擺法！
+              <div id="victorySecondaryRow" class="flex gap-2">
+                <button id="victoryNextBtn" type="button" class="min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+                  挑戰下一關 →
+                </button>
+                <button id="victoryPickBtn" type="button" class="min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+                  🗺️ 選其他關卡
+                </button>
+              </div>
+              <button id="victoryStayDoneBtn" type="button" class="hidden min-h-[36px] w-full rounded-xl text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+                🌿 留在池塘欣賞一下
               </button>
             </div>
           </div>
@@ -743,6 +770,12 @@
         win() {
           [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.22, "triangle", 0.13, i * 0.09));
           playTone(1318.5, 0.35, "sine", 0.1, 0.36);
+        },
+        grandMaster() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 880, 1046.5, 1318.5, 1567.98];
+          notes.forEach((n, i) => playTone(n, i === notes.length - 1 ? 0.55 : 0.2, "triangle", 0.14, i * 0.085));
+          playTone(1046.5, 0.6, "sine", 0.1, 0.62);
+          playTone(1318.5, 0.6, "sine", 0.09, 0.62);
         }
       };
 
@@ -752,7 +785,7 @@
       const portraitMQ = window.matchMedia("(max-width: 639px)");
       let isPortrait = portraitMQ.matches, currentLevelIndex = 0, gameMode = "practice", coachOpen = false, coachTargetK = null, hasPlacedOnce = false;
       let bugs = [], moveHistory = [], selectedBugId = null, dragState = null, hintStep = 0, usedHintThisLevel = false;
-      let countAnimToken = 0, challengePeekTimer = null, lastBugInteractionAt = 0;
+      let countAnimToken = 0, challengePeekTimer = null, lastBugInteractionAt = 0, victoryPrimaryAction = null;
       const solvedLevels = new Set(), discoveredSolutions = {};
 
       const svg = document.getElementById("gameSvg"), waterBg = document.getElementById("waterBg"), decorLayer = document.getElementById("decorLayer");
@@ -775,9 +808,12 @@
       const coachTargetPicker = document.getElementById("coachTargetPicker"), coachTargetBtns = document.getElementById("coachTargetBtns");
       const coachStep1Text = document.getElementById("coachStep1Text"), coachStep2Text = document.getElementById("coachStep2Text"), coachStep2Badge = document.getElementById("coachStep2Badge");
       const coachStep3Text = document.getElementById("coachStep3Text"), coachStep3Badge = document.getElementById("coachStep3Badge");
-      const victoryModal = document.getElementById("victoryModal"), victoryStars = document.getElementById("victoryStars");
+      const victoryModal = document.getElementById("victoryModal"), victoryModalCard = document.getElementById("victoryModalCard");
+      const victoryMasterBadge = document.getElementById("victoryMasterBadge"), victoryStars = document.getElementById("victoryStars");
       const victoryTitle = document.getElementById("victoryTitle"), victorySubtitle = document.getElementById("victorySubtitle");
-      const victoryStampPreview = document.getElementById("victoryStampPreview"), victoryNextBtn = document.getElementById("victoryNextBtn"), victoryMoreBtn = document.getElementById("victoryMoreBtn");
+      const victoryStampPreview = document.getElementById("victoryStampPreview"), victoryPrimaryBtn = document.getElementById("victoryPrimaryBtn");
+      const victorySecondaryRow = document.getElementById("victorySecondaryRow"), victoryNextBtn = document.getElementById("victoryNextBtn");
+      const victoryPickBtn = document.getElementById("victoryPickBtn"), victoryStayDoneBtn = document.getElementById("victoryStayDoneBtn");
 
       function cancelCountAnimation() {
         countAnimToken++;
@@ -903,7 +939,27 @@
         return { z, c1: z.L + z.LM, c2: z.LM + z.M + z.MR, c3: z.MR + z.R };
       }
       function getLevel() { return LEVELS[currentLevelIndex]; }
-      function getLevelSolutionKey() { const lv = getLevel(); return lv.id === "custom" ? `custom-${lv.total}-${lv.targetPerCircle ?? "any"}` : `lv-${lv.id}`; }
+      function getLevelSolutionKeyFor(lv) { return lv.id === "custom" ? `custom-${lv.total}-${lv.targetPerCircle ?? "any"}` : `lv-${lv.id}`; }
+      function getLevelSolutionKey() { return getLevelSolutionKeyFor(getLevel()); }
+      function getTotalPossibleSolutions(lv) {
+        const N = lv.total, minK = Math.ceil(N / 3), maxK = Math.floor(N / 2);
+        if (lv.targetPerCircle !== null) {
+          const k = lv.targetPerCircle;
+          if (k < minK || k > maxK) return 0;
+          return (3 * k - N) + 1;
+        }
+        let total = 0;
+        for (let k = minK; k <= maxK; k++) total += (3 * k - N) + 1;
+        return total;
+      }
+      function getFoundSolutionsCount(lv) {
+        const map = discoveredSolutions[getLevelSolutionKeyFor(lv)];
+        return map ? map.size : 0;
+      }
+      function isLevelMastered(lv) {
+        const total = getTotalPossibleSolutions(lv);
+        return total > 0 && getFoundSolutionsCount(lv) >= total;
+      }
       function getActiveCoachTargetK() {
         const lv = getLevel(), minK = Math.ceil(lv.total / 3), maxK = Math.floor(lv.total / 2);
         if (lv.targetPerCircle !== null) return lv.targetPerCircle;
@@ -1021,7 +1077,10 @@
       // ============================================================
       function updateStarProgress() {
         const storySolved = LEVELS.filter((lv) => lv.id !== "custom" && solvedLevels.has(lv.id)).length;
-        starProgressPill.textContent = `⭐ ${storySolved}/10`;
+        const storyMastered = LEVELS.filter((lv) => lv.id !== "custom" && isLevelMastered(lv)).length;
+        starProgressPill.innerHTML = storyMastered > 0
+          ? `⭐ ${storySolved}/10<span class="hidden sm:inline"> · 👑 ${storyMastered}</span>`
+          : `⭐ ${storySolved}/10`;
       }
 
       function renderLevelTabs() {
@@ -1030,9 +1089,14 @@
         LEVELS.forEach((lv, idx) => {
           const btn = document.createElement("button"); btn.type = "button";
           const active = idx === currentLevelIndex;
+          const mastered = isLevelMastered(lv);
+          const solved = solvedLevels.has(lv.id) || getFoundSolutionsCount(lv) > 0;
           btn.className = ["px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition flex items-center gap-1 shrink-0",
-            active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent shadow-sm" : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"].join(" ");
-          btn.innerHTML = `<span>${lv.tab}</span>${solvedLevels.has(lv.id) ? "<span>⭐</span>" : ""}`;
+            active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent shadow-sm"
+            : mastered ? "bg-amber-500/12 text-[var(--foreground)] border-amber-500/50 hover:border-amber-500"
+            : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"].join(" ");
+          const badge = mastered ? `<span title="已收齊全部擺法">👑</span>` : solved ? "<span>⭐</span>" : "";
+          btn.innerHTML = `<span>${lv.tab}</span>${badge}`;
           btn.addEventListener("click", () => loadLevel(idx));
           levelTabsEl.appendChild(btn);
           if (active) activeBtn = btn;
@@ -1057,7 +1121,7 @@
           const btn = document.createElement("button"); btn.type = "button";
           btn.className = lv.targetPerCircle === opt.val ? "px-2 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]" : "px-2 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
           btn.textContent = opt.label;
-          btn.addEventListener("click", () => { lv.targetPerCircle = opt.val; updateMissionHeader(); renderSandboxControls(); renderSolutionsBook(); updateCountsUI(); updateCoachUI(); });
+          btn.addEventListener("click", () => { lv.targetPerCircle = opt.val; renderLevelTabs(); updateMissionHeader(); renderSandboxControls(); renderSolutionsBook(); updateCountsUI(); updateCoachUI(); });
           customTargetBtns.appendChild(btn);
         });
       }
@@ -1072,7 +1136,14 @@
         const lv = getLevel();
         missionPillCount.textContent = `🐞 ${lv.total} 隻`;
         const baseGoal = lv.id === "custom" ? (lv.targetPerCircle ? `每圈剛好 ${lv.targetPerCircle} 隻` : "三片荷葉一樣多") : lv.goalLabel;
-        missionPillGoal.textContent = solvedLevels.has(lv.id) ? `${baseGoal} ⭐` : baseGoal;
+        const found = getFoundSolutionsCount(lv), total = getTotalPossibleSolutions(lv);
+        if (total > 0 && found >= total) {
+          missionPillGoal.innerHTML = `${baseGoal} 👑<span class="hidden sm:inline"> 全制霸</span>`;
+        } else if (found > 0) {
+          missionPillGoal.innerHTML = `${baseGoal} ⭐<span class="hidden sm:inline"> ${found}/${total}</span>`;
+        } else {
+          missionPillGoal.textContent = baseGoal;
+        }
       }
 
       function createLadybugSVGElement(bug) {
@@ -1217,18 +1288,54 @@
       }
 
       function renderSolutionsBook() {
-        const key = getLevelSolutionKey(), map = discoveredSolutions[key];
-        if (!map || map.size === 0) {
-          solutionsCounterEl.textContent = "已收集 0 張";
-          solutionsListEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">過關就能收集一張迷你荷葉貼紙，同一關能收集好幾張喔！</span>`; return;
+        const lv = getLevel(), key = getLevelSolutionKey(), map = discoveredSolutions[key];
+        const totalPossible = getTotalPossibleSolutions(lv);
+        const foundCount = map ? map.size : 0;
+        const remaining = Math.max(0, totalPossible - foundCount);
+        const allFound = totalPossible > 0 && foundCount >= totalPossible;
+
+        if (allFound) {
+          solutionsCounterEl.className = "text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-[var(--foreground)] border border-amber-500/45";
+          solutionsCounterEl.textContent = `🏆 全制霸 ${foundCount}/${totalPossible}`;
+        } else {
+          solutionsCounterEl.className = "text-xs font-mono text-[var(--muted-foreground)]";
+          solutionsCounterEl.textContent = `已收集 ${foundCount} / ${totalPossible} 張`;
         }
-        solutionsCounterEl.textContent = `已收集 ${map.size} 張`; solutionsListEl.innerHTML = "";
-        map.forEach((sol) => {
-          const card = document.createElement("div");
-          card.className = "inline-flex flex-col items-center px-2 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/35";
-          card.innerHTML = `${buildMiniStampSVG(sol)}<span class="text-[11px] font-extrabold text-[var(--foreground)]">每圈 ${sol.perCircle} 隻</span>`;
-          solutionsListEl.appendChild(card);
-        });
+
+        solutionsListEl.innerHTML = "";
+        if (foundCount > 0) {
+          map.forEach((sol) => {
+            const card = document.createElement("div");
+            card.className = allFound
+              ? "inline-flex flex-col items-center px-2 py-1 rounded-xl bg-amber-500/12 border border-amber-500/45 shadow-sm"
+              : "inline-flex flex-col items-center px-2 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/35";
+            card.innerHTML = `${buildMiniStampSVG(sol)}<span class="text-[11px] font-extrabold text-[var(--foreground)]">每圈 ${sol.perCircle} 隻</span>`;
+            solutionsListEl.appendChild(card);
+          });
+        }
+
+        if (allFound) {
+          const banner = document.createElement("div");
+          banner.className = "w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-xs font-extrabold text-[var(--foreground)] flex items-center gap-1.5";
+          banner.innerHTML = `<span>🎉</span><span>太神啦！這關全部 ${totalPossible} 種擺法都已經收齊囉！</span>`;
+          solutionsListEl.appendChild(banner);
+          return;
+        }
+
+        // Show cute dashed mystery slots for remaining unfound solutions (capped at 5 + "+N" pill)
+        const showSlots = Math.min(remaining, 5);
+        for (let i = 0; i < showSlots; i++) {
+          const slot = document.createElement("div");
+          slot.className = "inline-flex flex-col items-center justify-center w-[94px] h-[54px] rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]";
+          slot.innerHTML = `<span class="text-sm font-black opacity-60">?</span><span class="text-[10px] font-bold opacity-75">待發現</span>`;
+          solutionsListEl.appendChild(slot);
+        }
+        if (remaining > showSlots) {
+          const more = document.createElement("span");
+          more.className = "text-xs font-bold px-2 py-1 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] text-[var(--muted-foreground)]";
+          more.textContent = `+ 還有 ${remaining - showSlots} 種`;
+          solutionsListEl.appendChild(more);
+        }
       }
 
       function setFeedback(emoji, msg, showNext = false) {
@@ -1398,6 +1505,28 @@
         return true;
       }
 
+      let confettiToken = 0;
+
+      function spotlightElement(el) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        el.classList.remove("tabs-spotlight");
+        void el.offsetWidth;
+        el.classList.add("tabs-spotlight");
+        setTimeout(() => { el.classList.remove("tabs-spotlight"); }, 2900);
+      }
+
+      function stayOnLevelAfterWin() {
+        victoryModal.classList.add("hidden");
+        const lv = getLevel(), total = getTotalPossibleSolutions(lv), found = getFoundSolutionsCount(lv);
+        const remaining = Math.max(0, total - found);
+        if (total > 0 && found >= total) {
+          setFeedback("🏆", `這關全部 ${total} 種擺法都已收齊囉！可以自由欣賞，或點上面挑戰其他關卡！`, true);
+        } else {
+          setFeedback("🌟", `已收集 ${found}/${total} 種！移動 1～2 隻瓢蟲（或點「↺ 重來」），找出剩下的 ${remaining} 種擺法吧！`, true);
+        }
+      }
+
       function handleVictory() {
         clearChallengePeek();
         const lv = getLevel(), { z, c1 } = getCounts();
@@ -1406,45 +1535,115 @@
         const sig = `${z.L}-${z.LM}-${z.M}-${z.MR}-${z.R}`, isNew = !discoveredSolutions[key].has(sig);
         const solObj = { L: z.L, LM: z.LM, M: z.M, MR: z.MR, R: z.R, perCircle: c1 };
         discoveredSolutions[key].set(sig, solObj);
+        const totalPossible = getTotalPossibleSolutions(lv);
+        const solCount = discoveredSolutions[key].size;
+        const remaining = Math.max(0, totalPossible - solCount);
+        const allFound = totalPossible > 0 && solCount >= totalPossible;
+        const hasNext = currentLevelIndex < LEVELS.length - 1 && lv.id !== "custom";
+        const nextIsCustom = currentLevelIndex === LEVELS.length - 2;
+
         renderLevelTabs(); updateMissionHeader(); renderSolutionsBook(); updateCoachUI();
 
-        // Make all ladybugs do a joyful synchronized dance!
+        // Make all ladybugs do a joyful synchronized dance (extra long for Grand Mastery!)
+        const danceClass = (isNew && allFound) ? "ladybug-dance-grand" : "ladybug-dance";
         ladybugsLayer.querySelectorAll(".bug-inner").forEach((inner) => {
-          inner.classList.remove("ladybug-dance");
+          inner.classList.remove("ladybug-dance", "ladybug-dance-grand");
           void inner.offsetWidth;
-          inner.classList.add("ladybug-dance");
+          inner.classList.add(danceClass);
         });
 
         if (isNew) {
-          SFX.win(); launchConfetti();
-          const solCount = discoveredSolutions[key].size;
-          const stars = (!usedHintThisLevel && solCount >= 2) ? "⭐⭐⭐" : (!usedHintThisLevel ? "⭐⭐⭐" : "⭐⭐");
-          victoryStars.textContent = stars;
-          victoryTitle.textContent = solCount > 1 ? `太神了！收集第 ${solCount} 張貼紙！` : "太厲害啦！過關！";
-          victorySubtitle.textContent = `三片荷葉剛好都有 ${c1} 隻瓢蟲！新貼紙已經收進你的荷葉貼紙簿囉！`;
-          victoryStampPreview.innerHTML = `<div class="inline-flex flex-col items-center px-3 py-1.5 rounded-2xl bg-emerald-500/12 border border-emerald-500/35">${buildMiniStampSVG(solObj)}<span class="text-xs font-extrabold">每圈 ${c1} 隻</span></div>`;
-          const hasNext = currentLevelIndex < LEVELS.length - 1 && lv.id !== "custom";
-          victoryNextBtn.classList.toggle("hidden", !hasNext);
-          victoryModal.classList.remove("hidden");
-          setFeedback("🎉", `答對囉！三片荷葉剛好都是 ${c1} 隻瓢蟲！`, true);
+          if (allFound) {
+            // GRAND ALL-SOLUTIONS MASTERY CELEBRATION!
+            SFX.grandMaster(); launchConfetti(true);
+            victoryModalCard.className = "pop-in bg-[var(--card)] border-2 border-amber-400 master-glow rounded-3xl p-4 sm:p-5 max-w-xs w-full text-center shadow-2xl space-y-2.5";
+            victoryMasterBadge.classList.remove("hidden");
+            victoryStars.textContent = "🏆 👑 ⭐⭐⭐ 👑 🏆";
+            victoryTitle.className = "text-lg font-black text-amber-500";
+            victoryTitle.textContent = "🎉 全解法大滿貫！全部找齊啦！";
+            victorySubtitle.textContent = totalPossible === 1
+              ? `三片荷葉剛好都有 ${c1} 隻！這是這題唯一的完美擺法，你一次就收服啦！`
+              : `太神了！！這關全部 ${totalPossible} 種擺法你一個不漏全都收齊，你是真正的荷葉數學大師！`;
+            victoryStampPreview.innerHTML = `<div class="inline-flex flex-col items-center px-3 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-500/50">${buildMiniStampSVG(solObj)}<span class="text-xs font-extrabold">每圈 ${c1} 隻</span></div><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/45">🏆 全圖鑑達成：${totalPossible} / ${totalPossible} 種</span>`;
+
+            victoryPrimaryBtn.className = "min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md active:scale-95 transition";
+            if (hasNext) {
+              victoryPrimaryBtn.textContent = nextIsCustom ? "🎨 前往自由出題 →" : "🚀 挑戰下一關 →";
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); loadLevel(currentLevelIndex + 1); };
+              victoryNextBtn.classList.add("hidden");
+              victorySecondaryRow.classList.remove("hidden");
+            } else if (lv.id === "custom") {
+              victoryPrimaryBtn.textContent = "🎨 換個數字再出題！";
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(sandboxPanel); setFeedback("🎨", "拖動滑桿或換每圈目標，自己再出一題吧！"); };
+              victoryNextBtn.classList.add("hidden");
+              victorySecondaryRow.classList.remove("hidden");
+            } else {
+              victoryPrimaryBtn.textContent = "🗺️ 去選其他關卡玩！";
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面的關卡按鈕，挑選你想玩的關卡吧！"); };
+              victorySecondaryRow.classList.add("hidden");
+            }
+            victoryStayDoneBtn.classList.remove("hidden");
+            victoryModal.classList.remove("hidden");
+            setFeedback("🏆", `全解法大滿貫！這關全部 ${totalPossible} 種擺法都收齊囉！`, true);
+          } else {
+            // NORMAL WIN — DEFAULT TO CONTINUING TO TRY OTHER SOLUTIONS!
+            SFX.win(); launchConfetti(false);
+            victoryModalCard.className = "pop-in bg-[var(--card)] border-2 border-emerald-500 rounded-3xl p-4 sm:p-5 max-w-xs w-full text-center shadow-2xl space-y-2.5";
+            victoryMasterBadge.classList.add("hidden");
+            victoryStars.textContent = !usedHintThisLevel ? "⭐⭐⭐" : "⭐⭐";
+            victoryTitle.className = "text-lg font-black text-emerald-600";
+            victoryTitle.textContent = solCount > 1 ? `太棒了！收集第 ${solCount} 種擺法！` : "太厲害啦！過關！";
+            victorySubtitle.textContent = `三片荷葉剛好都有 ${c1} 隻！這關共有 ${totalPossible} 種擺法，還剩 ${remaining} 種等你發現喔！`;
+            victoryStampPreview.innerHTML = `<div class="inline-flex flex-col items-center px-3 py-1.5 rounded-2xl bg-emerald-500/12 border border-emerald-500/35">${buildMiniStampSVG(solObj)}<span class="text-xs font-extrabold">每圈 ${c1} 隻</span></div><span class="text-[11px] font-bold text-[var(--muted-foreground)]">貼紙進度：${solCount} / ${totalPossible} 張</span>`;
+
+            victoryPrimaryBtn.className = "min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-95 transition";
+            victoryPrimaryBtn.textContent = `🔍 繼續找其他擺法！（還剩 ${remaining} 種）`;
+            victoryPrimaryAction = () => { stayOnLevelAfterWin(); };
+
+            victorySecondaryRow.classList.remove("hidden");
+            victoryNextBtn.classList.toggle("hidden", !hasNext);
+            victoryNextBtn.textContent = nextIsCustom ? "去自由出題 →" : "挑戰下一關 →";
+            victoryStayDoneBtn.classList.add("hidden");
+            victoryModal.classList.remove("hidden");
+            setFeedback("🎉", `答對囉！找到第 ${solCount}/${totalPossible} 種擺法，試試看找出剩下的 ${remaining} 種，或去玩其他關！`, true);
+          }
+        } else if (allFound) {
+          SFX.win();
+          setFeedback("🏆", `這關全部 ${totalPossible} 種擺法你都已經收齊囉！去挑戰下一關或其他關卡吧！`, true);
         } else {
           SFX.dropMagic();
-          setFeedback("⭐", `這張「每圈 ${c1} 隻」貼紙已經收集過囉！試著換一種新擺法或挑戰下一關！`, true);
+          setFeedback("⭐", `這張「每圈 ${c1} 隻」貼紙已經收集過囉！還有 ${remaining} 種新擺法等你發現（目前 ${solCount}/${totalPossible}）！`, true);
         }
       }
 
-      function launchConfetti() {
+      function launchConfetti(isGrand = false) {
+        const myToken = ++confettiToken;
         confettiLayer.innerHTML = "";
-        const L = getLayout(), colors = ["#ef4444", "#facc15", "#10b981", "#38bdf8", "#f472b6", "#a855f7"], ns = "http://www.w3.org/2000/svg";
-        for (let i = 0; i < 42; i++) {
+        const L = getLayout(), colors = ["#ef4444", "#facc15", "#10b981", "#38bdf8", "#f472b6", "#a855f7", "#f59e0b"], ns = "http://www.w3.org/2000/svg";
+        const count = isGrand ? 74 : 42;
+        for (let i = 0; i < count; i++) {
           const rect = document.createElementNS(ns, "rect");
-          rect.setAttribute("x", 18 + Math.random() * (L.w - 36)); rect.setAttribute("y", 6 + Math.random() * 44);
-          rect.setAttribute("width", 7 + Math.random() * 6); rect.setAttribute("height", 7 + Math.random() * 6); rect.setAttribute("rx", 2.5);
+          rect.setAttribute("x", 16 + Math.random() * (L.w - 32)); rect.setAttribute("y", 4 + Math.random() * 48);
+          rect.setAttribute("width", (isGrand ? 8 : 7) + Math.random() * 6); rect.setAttribute("height", (isGrand ? 8 : 7) + Math.random() * 6); rect.setAttribute("rx", 2.5);
           rect.setAttribute("fill", colors[i % colors.length]);
-          rect.style.animation = `confettiFall ${1.1 + Math.random() * 0.9}s ease-out forwards`; rect.style.animationDelay = `${Math.random() * 0.3}s`;
+          const dur = isGrand ? 1.3 + Math.random() * 1.2 : 1.1 + Math.random() * 0.9;
+          const del = isGrand ? Math.random() * 0.85 : Math.random() * 0.3;
+          rect.style.animation = `confettiFall ${dur.toFixed(2)}s ease-out forwards`; rect.style.animationDelay = `${del.toFixed(2)}s`;
           confettiLayer.appendChild(rect);
         }
-        setTimeout(() => { confettiLayer.innerHTML = ""; }, 2400);
+        if (isGrand) {
+          const icons = ["⭐", "👑", "🏆", "✨"];
+          for (let i = 0; i < 14; i++) {
+            const t = document.createElementNS(ns, "text");
+            t.setAttribute("x", 24 + Math.random() * (L.w - 48)); t.setAttribute("y", 10 + Math.random() * 36);
+            t.setAttribute("font-size", 15 + Math.floor(Math.random() * 8)); t.setAttribute("text-anchor", "middle");
+            t.textContent = icons[i % icons.length];
+            t.style.animation = `confettiFall ${(1.5 + Math.random() * 1.1).toFixed(2)}s ease-out forwards`;
+            t.style.animationDelay = `${(Math.random() * 0.9).toFixed(2)}s`;
+            confettiLayer.appendChild(t);
+          }
+        }
+        setTimeout(() => { if (myToken === confettiToken) confettiLayer.innerHTML = ""; }, isGrand ? 3600 : 2400);
       }
 
       // ============================================================
@@ -1454,17 +1653,27 @@
         cancelCountAnimation(); clearChallengePeek();
         victoryModal.classList.add("hidden");
         currentLevelIndex = idx; hintStep = 0; usedHintThisLevel = false; coachTargetK = null; selectedBugId = null; moveHistory = [];
-        confettiLayer.innerHTML = "";
+        confettiToken++; confettiLayer.innerHTML = "";
         const lv = getLevel(); bugs = [];
         for (let i = 0; i < lv.total; i++) bugs.push({ id: `bug-${i}`, zone: "tray", x: 190, y: 512, scale: 1 });
         ladybugsLayer.innerHTML = "";
         applyLayoutGeometry(); renderLevelTabs(); renderSandboxControls(); updateMissionHeader(); updateCountsUI(); renderSolutionsBook(); updateCoachUI(); updateUndoBtn();
-        setFeedback("🐸", `這關有 ${lv.total} 隻瓢蟲！點荷葉放瓢蟲，或直接拖上去吧！`);
+        const total = getTotalPossibleSolutions(lv), found = getFoundSolutionsCount(lv);
+        if (total > 0 && found >= total) {
+          setFeedback("👑", `這關全部 ${total} 種擺法你都收齊囉！可以自由重溫，或點上面換別關挑戰！`, true);
+        } else if (found > 0) {
+          setFeedback("🌟", `這關已收集 ${found}/${total} 種擺法，試著找出剩下的 ${total - found} 種吧！`, true);
+        } else {
+          setFeedback("🐸", `這關有 ${lv.total} 隻瓢蟲（共有 ${total} 種擺法）！點荷葉放瓢蟲，或直接拖上去吧！`);
+        }
       }
 
       document.getElementById("checkBtn").addEventListener("click", () => { cancelCountAnimation(); if (checkWinCondition(true)) handleVictory(); });
+      victoryPrimaryBtn.addEventListener("click", () => { if (victoryPrimaryAction) victoryPrimaryAction(); else stayOnLevelAfterWin(); });
       victoryNextBtn.addEventListener("click", () => { victoryModal.classList.add("hidden"); if (currentLevelIndex < LEVELS.length - 1) loadLevel(currentLevelIndex + 1); });
-      victoryMoreBtn.addEventListener("click", () => { victoryModal.classList.add("hidden"); setFeedback("🌟", "換個位置排排看，收集更多張迷你貼紙吧！"); });
+      victoryPickBtn.addEventListener("click", () => { victoryModal.classList.add("hidden"); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面的關卡按鈕，就能自由挑選想玩的關卡囉！"); });
+      victoryStayDoneBtn.addEventListener("click", () => { stayOnLevelAfterWin(); });
+      victoryModal.addEventListener("click", (e) => { if (e.target === victoryModal) stayOnLevelAfterWin(); });
       undoBtn.addEventListener("click", () => {
         cancelCountAnimation(); clearChallengePeek(); victoryModal.classList.add("hidden");
         if (moveHistory.length === 0) return;
