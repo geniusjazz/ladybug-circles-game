@@ -207,7 +207,7 @@
           </div>
         </div>
 
-        <svg id="gameSvg" viewBox="0 0 840 500" class="w-full h-auto max-w-[420px] sm:max-w-[760px] mx-auto block select-none" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三個重疊圓圈的瓢蟲遊戲畫布">
+        <svg id="gameSvg" viewBox="0 0 840 500" style="touch-action: none;" class="w-full h-auto max-w-[420px] sm:max-w-[760px] mx-auto block select-none" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三個重疊圓圈的瓢蟲遊戲畫布">
           <defs>
             <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#c4f4ff"/>
@@ -275,6 +275,7 @@
 
           <g id="onboardingLayer" pointer-events="none"></g>
           <g id="ladybugsLayer"></g>
+          <g id="selectedActionLayer"></g>
           <g id="countNumbersLayer" pointer-events="none"></g>
           <g id="confettiLayer" pointer-events="none"></g>
         </svg>
@@ -564,11 +565,11 @@
       const portraitMQ = window.matchMedia("(max-width: 639px)");
       let isPortrait = portraitMQ.matches, currentLevelIndex = 0, gameMode = "practice", coachOpen = false, coachTargetK = null, hasPlacedOnce = false;
       let bugs = [], moveHistory = [], selectedBugId = null, dragState = null, hintStep = 0;
-      let countAnimToken = 0, challengePeekTimer = null;
+      let countAnimToken = 0, challengePeekTimer = null, lastBugInteractionAt = 0;
       const solvedLevels = new Set(), discoveredSolutions = {};
 
       const svg = document.getElementById("gameSvg"), waterBg = document.getElementById("waterBg"), decorLayer = document.getElementById("decorLayer");
-      const ladybugsLayer = document.getElementById("ladybugsLayer"), zoneHoverLayer = document.getElementById("zoneHoverLayer"), hintOverlay = document.getElementById("hintOverlay");
+      const ladybugsLayer = document.getElementById("ladybugsLayer"), selectedActionLayer = document.getElementById("selectedActionLayer"), zoneHoverLayer = document.getElementById("zoneHoverLayer"), hintOverlay = document.getElementById("hintOverlay");
       const zoneLabelsLayer = document.getElementById("zoneLabelsLayer"), onboardingLayer = document.getElementById("onboardingLayer");
       const countNumbersLayer = document.getElementById("countNumbersLayer"), confettiLayer = document.getElementById("confettiLayer");
       const trayBgPath = document.getElementById("trayBgPath"), trayStatusText = document.getElementById("trayStatusText");
@@ -804,7 +805,7 @@
       function createLadybugSVGElement(bug) {
         const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g");
         g.setAttribute("class", "ladybug-group"); g.dataset.id = bug.id;
-        g.innerHTML = `<g class="bug-inner"><circle cx="0" cy="0" r="24" fill="transparent"/><circle class="selection-ring" cx="0" cy="0" r="23" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="5 3" opacity="0"/><circle class="magic-ring" cx="0" cy="0" r="21" fill="#fef08a" fill-opacity="0" stroke="#f59e0b" stroke-width="2" stroke-opacity="0"/><ellipse cx="0" cy="15" rx="12" ry="4.2" fill="#064e3b" opacity="0.22"/><g stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"><line x1="-11" y1="-3" x2="-17" y2="-7"/><line x1="-12" y1="3" x2="-18" y2="3"/><line x1="-11" y1="9" x2="-16" y2="12"/><line x1="11" y1="-3" x2="17" y2="-7"/><line x1="12" y1="3" x2="18" y2="3"/><line x1="11" y1="9" x2="16" y2="12"/></g><ellipse cx="0" cy="2.5" rx="13" ry="14" fill="#ef4444" stroke="#1f2937" stroke-width="2"/><path d="M 0 -10 L 0 16.5" stroke="#1f2937" stroke-width="1.8"/><ellipse cx="-4.8" cy="-2" rx="2.6" ry="4.4" fill="#fca5a5" opacity="0.55" transform="rotate(-18 -4.8 -2)"/><circle cx="0" cy="-10.8" r="6.5" fill="#1f2937"/><circle cx="-2.5" cy="-11.8" r="1.8" fill="#ffffff"/><circle cx="2.5" cy="-11.8" r="1.8" fill="#ffffff"/><circle cx="-2.2" cy="-11.8" r="0.85" fill="#1f2937"/><circle cx="2.8" cy="-11.8" r="0.85" fill="#1f2937"/><path d="M -3 -16.5 Q -6.5 -21.5 -9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/><path d="M 3 -16.5 Q 6.5 -21.5 9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/><circle cx="-5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="-6.6" cy="6.8" r="2.1" fill="#1f2937"/><circle cx="6.6" cy="6.8" r="2.1" fill="#1f2937"/><g class="magic-badge" opacity="0" transform="translate(13, -13)"><circle cx="0" cy="0" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/><text x="0" y="3.2" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">×2</text></g></g>`;
+        g.innerHTML = `<g class="bug-inner"><circle cx="0" cy="0" r="18" fill="transparent"/><circle class="selection-ring" cx="0" cy="0" r="22" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="5 3" opacity="0"/><circle class="magic-ring" cx="0" cy="0" r="21" fill="#fef08a" fill-opacity="0" stroke="#f59e0b" stroke-width="2" stroke-opacity="0"/><ellipse cx="0" cy="15" rx="12" ry="4.2" fill="#064e3b" opacity="0.22"/><g stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"><line x1="-11" y1="-3" x2="-17" y2="-7"/><line x1="-12" y1="3" x2="-18" y2="3"/><line x1="-11" y1="9" x2="-16" y2="12"/><line x1="11" y1="-3" x2="17" y2="-7"/><line x1="12" y1="3" x2="18" y2="3"/><line x1="11" y1="9" x2="16" y2="12"/></g><ellipse cx="0" cy="2.5" rx="13" ry="14" fill="#ef4444" stroke="#1f2937" stroke-width="2"/><path d="M 0 -10 L 0 16.5" stroke="#1f2937" stroke-width="1.8"/><ellipse cx="-4.8" cy="-2" rx="2.6" ry="4.4" fill="#fca5a5" opacity="0.55" transform="rotate(-18 -4.8 -2)"/><circle cx="0" cy="-10.8" r="6.5" fill="#1f2937"/><circle cx="-2.5" cy="-11.8" r="1.8" fill="#ffffff"/><circle cx="2.5" cy="-11.8" r="1.8" fill="#ffffff"/><circle cx="-2.2" cy="-11.8" r="0.85" fill="#1f2937"/><circle cx="2.8" cy="-11.8" r="0.85" fill="#1f2937"/><path d="M -3 -16.5 Q -6.5 -21.5 -9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/><path d="M 3 -16.5 Q 6.5 -21.5 9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/><circle cx="-5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="-6.6" cy="6.8" r="2.1" fill="#1f2937"/><circle cx="6.6" cy="6.8" r="2.1" fill="#1f2937"/><g class="magic-badge" opacity="0" transform="translate(13, -13)"><circle cx="0" cy="0" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/><text x="0" y="3.2" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">×2</text></g></g>`;
         g.addEventListener("pointerdown", (e) => onBugPointerDown(e, bug.id));
         return g;
       }
@@ -814,6 +815,31 @@
           const inZone = bugs.filter((b) => b.zone === zone), slots = getSlotsForZone(zone, inZone.length), scale = getZoneBugScale(zone, inZone.length);
           inZone.forEach((bug, idx) => { const [sx, sy] = slots[idx] || [190, 502]; bug.x = sx; bug.y = sy; bug.scale = scale; });
         });
+      }
+
+      function renderSelectedActionPill() {
+        selectedActionLayer.innerHTML = "";
+        if (!selectedBugId || dragState) return;
+        const bug = bugs.find((b) => b.id === selectedBugId);
+        if (!bug || bug.zone === "tray") return;
+        const L = getLayout(), ns = "http://www.w3.org/2000/svg";
+        const px = Math.max(54, Math.min(L.w - 54, bug.x));
+        const py = bug.y < 64 ? bug.y + 34 : bug.y - 34;
+        const g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "cursor-pointer");
+        g.setAttribute("transform", `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", "把這隻瓢蟲放回起始區草地");
+        g.innerHTML = `
+          <rect x="-46" y="-15" width="92" height="30" rx="15" fill="#059669" stroke="#ffffff" stroke-width="2.2" filter="url(#softShadow)"/>
+          <text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">↩ 回起始區</text>
+        `;
+        g.addEventListener("pointerdown", (e) => {
+          e.preventDefault(); e.stopPropagation();
+          lastBugInteractionAt = Date.now();
+          placeBugInZone(bug, "tray");
+        });
+        selectedActionLayer.appendChild(g);
       }
 
       function syncBugsDOM() {
@@ -826,17 +852,26 @@
           if (mBadge) mBadge.setAttribute("opacity", isOverlap ? "1" : "0");
           el.classList.toggle("selected", selectedBugId === bug.id);
         });
+        renderSelectedActionPill();
         updateTrayStatusText();
       }
 
-      function updateTrayStatusText() {
+      function updateTrayStatusText(isDraggingOverTray = false) {
         const { z } = getCounts();
-        if (selectedBugId) {
-          const selBug = bugs.find((b) => b.id === selectedBugId);
-          if (selBug && selBug.zone !== "tray") {
-            trayStatusText.textContent = "🌿 點這裡把選中的瓢蟲收回草地";
-            trayStatusText.setAttribute("opacity", z.tray === 0 ? "0.95" : "0"); return;
-          }
+        const selBug = selectedBugId ? bugs.find((b) => b.id === selectedBugId) : null;
+        const isSelectingPlaced = Boolean(selBug && selBug.zone !== "tray");
+        const highlightTray = isDraggingOverTray || isSelectingPlaced;
+        trayBgPath.setAttribute("stroke", highlightTray ? "#047857" : "#15803d");
+        trayBgPath.setAttribute("stroke-width", highlightTray ? "4" : "2");
+        if (isDraggingOverTray) {
+          trayStatusText.textContent = "🌿 放開！回到起始區草地";
+          trayStatusText.setAttribute("opacity", "1");
+          return;
+        }
+        if (isSelectingPlaced) {
+          trayStatusText.textContent = "🌿 點這裡把選中的瓢蟲放回起始區";
+          trayStatusText.setAttribute("opacity", z.tray === 0 ? "0.98" : "0");
+          return;
         }
         if (z.tray === 0) { trayStatusText.textContent = "✨ 全部瓢蟲都進荷葉圈圈囉！"; trayStatusText.setAttribute("opacity", "0.9"); }
         else trayStatusText.setAttribute("opacity", "0");
@@ -859,6 +894,7 @@
 
       function renderZoneHover(zone) {
         zoneHoverLayer.innerHTML = "";
+        updateTrayStatusText(zone === "tray");
         if (!zone || zone === "tray") return;
         const ns = "http://www.w3.org/2000/svg", L = getLayout();
         if (zone === "LM" || zone === "MR") {
@@ -895,36 +931,57 @@
       function clearHintOverlay() { hintOverlay.innerHTML = ""; hintOverlay.setAttribute("opacity", "0"); }
       function updateUndoBtn() { undoBtn.disabled = moveHistory.length === 0; }
 
+      function detectDragZone(rawX, rawY, visualX, visualY) {
+        const L = getLayout();
+        // Generous grass magnet: if the actual finger/pointer is in the grass dock, ALWAYS return "tray"!
+        if (rawY >= L.trayYThreshold - 10) return "tray";
+        return detectZone(visualX, visualY);
+      }
+
       function onBugPointerDown(e, bugId) {
         cancelCountAnimation();
         clearChallengePeek();
         e.preventDefault(); e.stopPropagation();
+        lastBugInteractionAt = Date.now();
         const bug = bugs.find((b) => b.id === bugId); if (!bug) return;
         const pt = clientToSvg(e.clientX, e.clientY), el = ladybugsLayer.querySelector(`[data-id="${bugId}"]`);
-        if (el) { ladybugsLayer.appendChild(el); el.classList.add("dragging"); try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+        // Capture pointer on the stable <svg> container (NOT on `el`) so moving `el` to front never breaks Safari/iOS pointer capture!
+        try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+        if (el) { ladybugsLayer.appendChild(el); el.classList.add("dragging"); }
         SFX.pickup();
-        const liftOffsetY = e.pointerType === "touch" ? (isPortrait ? -28 : -24) : 0;
-        dragState = { bugId, pointerId: e.pointerId, startSvgX: pt.x, startSvgY: pt.y, origX: bug.x, origY: bug.y, liftOffsetY, moved: false };
+        const liftOffsetY = e.pointerType === "touch" ? -16 : 0;
+        dragState = { bugId, pointerId: e.pointerId, startSvgX: pt.x, startSvgY: pt.y, origX: bug.x, origY: bug.y, curRawX: pt.x, curRawY: pt.y, liftOffsetY, moved: false };
         const onMove = (ev) => {
           if (!dragState || ev.pointerId !== dragState.pointerId) return;
           ev.preventDefault();
           const cur = clientToSvg(ev.clientX, ev.clientY), dx = cur.x - dragState.startSvgX, dy = cur.y - dragState.startSvgY;
-          if (!dragState.moved && Math.hypot(dx, dy) > 6) { dragState.moved = true; selectedBugId = null; }
+          dragState.curRawX = cur.x; dragState.curRawY = cur.y;
+          if (!dragState.moved && Math.hypot(dx, dy) > 6) {
+            dragState.moved = true;
+            selectedBugId = null;
+            selectedActionLayer.innerHTML = "";
+          }
           const L = getLayout();
-          const nx = Math.max(18, Math.min(L.w - 18, dragState.origX + dx)), ny = Math.max(18, Math.min(L.h - 18, dragState.origY + dy + (dragState.moved ? dragState.liftOffsetY : 0)));
+          const inGrassMagnet = cur.y >= L.trayYThreshold - 10;
+          const appliedLift = dragState.moved && !inGrassMagnet ? dragState.liftOffsetY : 0;
+          const nx = Math.max(18, Math.min(L.w - 18, dragState.origX + dx));
+          const ny = Math.max(18, Math.min(L.h - 18, dragState.origY + dy + appliedLift));
           bug.x = nx; bug.y = ny;
           if (el) el.setAttribute("transform", `translate(${nx.toFixed(1)}, ${ny.toFixed(1)}) scale(${(L.bugScale * 1.16).toFixed(2)})`);
-          const hoverZone = detectZone(nx, ny); renderZoneHover(hoverZone);
+          const hoverZone = detectDragZone(cur.x, cur.y, nx, ny);
+          renderZoneHover(hoverZone);
           dragZonePill.textContent = getZoneLabel(hoverZone); dragZonePill.style.opacity = "1";
         };
         const onUp = (ev) => {
           if (!dragState || ev.pointerId !== dragState.pointerId) return;
+          lastBugInteractionAt = Date.now();
           window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp);
-          if (el) { el.classList.remove("dragging"); try { el.releasePointerCapture(ev.pointerId); } catch (_) {} }
+          try { svg.releasePointerCapture(ev.pointerId); } catch (_) {}
+          if (el) el.classList.remove("dragging");
           renderZoneHover(null); dragZonePill.style.opacity = "0";
-          const wasMoved = dragState.moved; dragState = null;
-          if (!wasMoved) {
-            // If another bug is ALREADY selected, tapping a bug in a DIFFERENT zone moves the selected bug into that zone!
+          const st = dragState; dragState = null;
+          if (!st.moved) {
+            // 1) If ANOTHER bug is already selected and user taps a bug in a DIFFERENT zone -> move the selected bug into that zone!
             if (selectedBugId && selectedBugId !== bugId) {
               const selBug = bugs.find((b) => b.id === selectedBugId);
               if (selBug && selBug.zone !== bug.zone) {
@@ -932,15 +989,25 @@
                 return;
               }
             }
-            // Repeat-tap convenience: if nothing is selected and grass still has bugs, tapping inside a circle adds 1 bug from grass!
-            const trayBug = bugs.find((b) => b.zone === "tray");
-            if (!selectedBugId && bug.zone !== "tray" && trayBug) { placeBugInZone(trayBug, bug.zone); return; }
-            selectedBugId = selectedBugId === bugId ? null : bugId; syncBugsDOM();
-            if (selectedBugId) setFeedback("👆", "選好這隻瓢蟲囉！點別的圓圈搬家，或點下方草地回家。");
-            else setFeedback("👌", "已取消選取，點圓圈或拖曳瓢蟲繼續玩！");
+            // 2) Tapping the SAME already-selected placed bug a 2nd time -> send it straight back to the starting grass!
+            if (selectedBugId === bugId && bug.zone !== "tray") {
+              placeBugInZone(bug, "tray");
+              return;
+            }
+            // 3) Otherwise cleanly select/deselect this bug (shows ↩ 回起始區 button when placed in a circle!)
+            selectedBugId = selectedBugId === bugId ? null : bugId;
+            syncBugsDOM();
+            if (selectedBugId) {
+              setFeedback("👆", bug.zone === "tray"
+                ? "選好這隻瓢蟲囉！點任何圓圈或✨重疊區就能放進去。"
+                : "選好這隻瓢蟲囉！點上方「↩ 回起始區」（或再點牠一下／點草地）就能拿回起始區，點別的圓圈可搬家。");
+            } else {
+              setFeedback("👌", "已取消選取，點圓圈或拖曳瓢蟲繼續玩！");
+            }
             return;
           }
-          placeBugInZone(bug, detectZone(bug.x, bug.y));
+          const dropZone = detectDragZone(st.curRawX, st.curRawY, bug.x, bug.y);
+          placeBugInZone(bug, dropZone);
         };
         window.addEventListener("pointermove", onMove, { passive: false });
         window.addEventListener("pointerup", onUp);
@@ -948,7 +1015,8 @@
       }
 
       svg.addEventListener("click", (e) => {
-        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges")) return;
+        if (Date.now() - lastBugInteractionAt < 250) return;
+        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer")) return;
         cancelCountAnimation();
         clearChallengePeek();
         const pt = clientToSvg(e.clientX, e.clientY), targetZone = detectZone(pt.x, pt.y);
