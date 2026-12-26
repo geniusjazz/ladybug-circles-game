@@ -89,6 +89,12 @@
       user-select: none;
       -webkit-user-select: none;
     }
+    .ladybug-group,
+    .ladybug-group *,
+    #selectedActionLayer,
+    #selectedActionLayer * {
+      touch-action: none;
+    }
     .ladybug-group.dragging {
       cursor: grabbing;
       transition: none;
@@ -98,8 +104,21 @@
       opacity: 1;
     }
     @keyframes goldGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45), 0 20px 30px -10px rgba(0, 0, 0, 0.25); }
-      50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.28), 0 0 28px 6px rgba(250, 204, 21, 0.45); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 20px 36px -8px rgba(180, 83, 9, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.34), 0 0 36px 8px rgba(250, 204, 21, 0.55); }
+    }
+    @keyframes tealGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4), 0 18px 28px -10px rgba(13, 148, 136, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.25), 0 0 22px 4px rgba(45, 212, 191, 0.35); }
+    }
+    @keyframes slideDownToast {
+      0% { transform: translateY(-20px) scale(0.95); opacity: 0; }
+      70% { transform: translateY(2px) scale(1.01); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
     @keyframes tabSpotlight {
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
@@ -118,7 +137,17 @@
       animation: happyDance 480ms ease-in-out 4;
     }
     .master-glow {
-      animation: goldGlow 1.5s ease-in-out infinite;
+      animation: goldGlow 1.4s ease-in-out infinite;
+    }
+    .sub-glow {
+      animation: tealGlow 1.7s ease-in-out infinite;
+    }
+    .toast-in {
+      animation: slideDownToast 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .sunburst-spin {
+      animation: slowSpin 16s linear infinite;
+      transform-origin: center;
     }
     .tabs-spotlight {
       animation: tabSpotlight 1.4s ease-in-out 2;
@@ -268,7 +297,7 @@
     </section>
 
     <!-- Main Interactive Pond Playfield -->
-    <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-2.5 shadow-sm space-y-2">
+    <main id="pondSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-2.5 shadow-sm space-y-2">
       <div class="relative rounded-xl overflow-hidden pond-surface border border-emerald-700/20">
         <!-- Floating Drag Zone Indicator (only visible while actively dragging) -->
         <div class="absolute top-2 left-2.5 pointer-events-none z-10">
@@ -277,7 +306,7 @@
           </div>
         </div>
 
-        <svg id="gameSvg" viewBox="0 0 840 500" style="touch-action: none;" class="w-full h-auto max-w-[420px] sm:max-w-[760px] mx-auto block select-none" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三片重疊荷葉的瓢蟲派對遊戲畫布">
+        <svg id="gameSvg" viewBox="0 0 840 500" style="touch-action: pan-y;" class="w-full h-auto max-w-[420px] sm:max-w-[760px] mx-auto block select-none" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三片重疊荷葉的瓢蟲派對遊戲畫布">
           <defs>
             <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#c9f7ff"/>
@@ -369,50 +398,54 @@
           <g id="confettiLayer" pointer-events="none"></g>
         </svg>
 
-        <!-- Joyful Victory Celebration Overlay (Big Frog Cheerleader + Grand Mastery!) -->
-        <div id="victoryModal" class="hidden absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-emerald-950/35 backdrop-blur-[2px]">
-          <div id="victoryModalCard" class="pop-in bg-[var(--card)] border-2 border-emerald-500 rounded-3xl p-3.5 sm:p-5 max-w-xs w-full max-h-[95%] overflow-y-auto text-center shadow-2xl space-y-2">
-            <div class="flex justify-center relative">
-              <span id="victoryMasterBadge" class="hidden absolute -top-1 right-6 text-xl sm:text-2xl animate-bounce" aria-hidden="true">🏆</span>
-              <!-- Cheerful Pond Frog SVG Mascot -->
-              <svg class="w-14 h-12 sm:w-[74px] sm:h-[68px]" viewBox="0 0 80 72" aria-hidden="true">
-                <circle cx="24" cy="18" r="12" fill="#4ade80" stroke="#14532d" stroke-width="2.4"/>
-                <circle cx="56" cy="18" r="12" fill="#4ade80" stroke="#14532d" stroke-width="2.4"/>
-                <circle cx="24" cy="18" r="6" fill="#ffffff"/>
-                <circle cx="56" cy="18" r="6" fill="#ffffff"/>
-                <circle cx="25" cy="18" r="3" fill="#0f172a"/>
-                <circle cx="55" cy="18" r="3" fill="#0f172a"/>
-                <ellipse cx="40" cy="42" rx="30" ry="22" fill="#4ade80" stroke="#14532d" stroke-width="2.4"/>
-                <ellipse cx="40" cy="48" rx="19" ry="12" fill="#bbf7d0"/>
-                <circle cx="20" cy="39" r="4.5" fill="#fda4af" opacity="0.8"/>
-                <circle cx="60" cy="39" r="4.5" fill="#fda4af" opacity="0.8"/>
-                <path d="M 28 38 Q 40 49 52 38" fill="none" stroke="#14532d" stroke-width="2.6" stroke-linecap="round"/>
-                <!-- Little golden party crown -->
-                <path d="M 32 10 L 35 2 L 40 7 L 45 2 L 48 10 Z" fill="#facc15" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
-              </svg>
+        <!-- TIER 1: Lightweight Non-Blocking New Sticker Toast (Never blocks dragging!) -->
+        <div id="stickerToast" class="hidden absolute top-2 inset-x-2 z-20 flex justify-center pointer-events-none">
+          <div class="toast-in pointer-events-auto bg-[var(--card)]/95 backdrop-blur-md border-2 border-emerald-500 rounded-2xl px-2.5 py-1.5 shadow-xl max-w-sm w-full flex items-center gap-2">
+            <div id="toastStampSlot" class="shrink-0"></div>
+            <div class="min-w-0 flex-1 text-left">
+              <div id="toastTitle" class="text-xs font-black text-emerald-600 truncate">✨ 收集到新貼紙！</div>
+              <div id="toastSub" class="text-[11px] text-[var(--muted-foreground)] leading-tight"></div>
             </div>
-            <div class="space-y-0.5">
-              <div id="victoryStars" class="text-lg sm:text-xl tracking-widest">⭐⭐⭐</div>
-              <h2 id="victoryTitle" class="text-base sm:text-lg font-black text-emerald-700">太厲害啦！過關！</h2>
-              <p id="victorySubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug"></p>
+            <button id="toastSwitchBtn" type="button" class="px-2 py-1 rounded-xl text-[11px] font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition shrink-0">
+              換關
+            </button>
+            <button id="toastCloseBtn" type="button" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0" aria-label="關閉提示">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- TIER 2 (Teal Medal Award) & TIER 3 (Golden Sunburst Trophy King) Celebration Modal -->
+        <div id="victoryModal" class="hidden absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-teal-950/45 backdrop-blur-[2px]">
+          <div id="victoryModalCard" class="pop-in bg-[var(--card)] border-2 border-teal-500 rounded-3xl overflow-hidden max-w-xs w-full max-h-[95%] overflow-y-auto text-center shadow-2xl">
+            <div id="victoryRibbonBanner" class="px-3 py-1.5 text-xs font-black tracking-wider text-white bg-gradient-to-r from-teal-600 via-cyan-500 to-teal-600">
+              🏅 小區獎章解鎖 · MINI CLEAR
             </div>
-            <!-- Mini visual stamp + sub-zone progress -->
-            <div id="victoryStampPreview" class="flex flex-col items-center gap-1.5"></div>
-            <div class="flex flex-col gap-1.5 pt-0.5">
-              <button id="victoryPrimaryBtn" type="button" class="min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-95 transition">
-                🔍 繼續找其他擺法！
-              </button>
-              <div id="victorySecondaryRow" class="flex gap-2">
-                <button id="victoryNextBtn" type="button" class="min-h-[38px] sm:min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
-                  挑戰下一關 →
+            <div class="p-3.5 sm:p-4 space-y-2">
+              <div id="victoryHeroSlot" class="flex justify-center items-center relative min-h-[68px]"></div>
+              <div class="space-y-0.5">
+                <div id="victoryStars" class="text-base sm:text-lg tracking-widest">🏅 ⭐⭐⭐ 🏅</div>
+                <h2 id="victoryTitle" class="text-base sm:text-lg font-black text-teal-600">小破關！</h2>
+                <p id="victorySubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug"></p>
+              </div>
+              <!-- Mini visual stamp + sub-zone progress -->
+              <div id="victoryStampPreview" class="flex flex-col items-center gap-1.5"></div>
+              <div class="flex flex-col gap-1.5 pt-0.5">
+                <button id="victoryPrimaryBtn" type="button" class="min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-md active:scale-95 transition">
+                  🔥 繼續挑戰下個小區
                 </button>
-                <button id="victoryPickBtn" type="button" class="min-h-[38px] sm:min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
-                  🗺️ 選其他關卡
+                <div id="victorySecondaryRow" class="flex gap-2">
+                  <button id="victoryNextBtn" type="button" class="min-h-[38px] sm:min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+                    挑戰下一關 →
+                  </button>
+                  <button id="victoryPickBtn" type="button" class="min-h-[38px] sm:min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+                    🗺️ 選其他關卡
+                  </button>
+                </div>
+                <button id="victoryStayDoneBtn" type="button" class="hidden min-h-[32px] w-full rounded-xl text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+                  🌿 留在池塘欣賞一下
                 </button>
               </div>
-              <button id="victoryStayDoneBtn" type="button" class="hidden min-h-[32px] w-full rounded-xl text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
-                🌿 留在池塘欣賞一下
-              </button>
             </div>
           </div>
         </div>
@@ -445,36 +478,27 @@
       </div>
     </main>
 
-    <!-- Visual Sub-Zone Sticker Stamp Album & Kid-Friendly Rules -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-2 pb-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-2.5">
+    <!-- Visual Sub-Zone Sticker Stamp Album -->
+    <section class="pb-3">
+      <div id="albumSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
             <span>🌟</span> 荷葉擺法貼紙簿
           </h3>
-          <span id="solutionsCounter" class="text-xs font-mono text-[var(--muted-foreground)]">已收集 0 張</span>
+          <div class="flex items-center gap-1.5">
+            <span id="solutionsCounter" class="text-xs font-mono text-[var(--muted-foreground)]">已收集 0 張</span>
+            <button id="backToPondBtn" type="button" class="sm:hidden px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35 active:scale-95 transition">
+              ⬆ 回池塘
+            </button>
+          </div>
         </div>
-        <div id="solutionsList" class="space-y-2">
-          <span class="text-xs text-[var(--muted-foreground)]">過關就能收集迷你荷葉貼紙，收集完一小區有🏅小破關，全部收齊有🏆大破關！</span>
-        </div>
+        <div id="solutionsList" class="space-y-2"></div>
         <div class="pt-1 border-t border-[var(--border)]/70 flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
-          <span id="saveStatusText">💾 進度自動保存在這台裝置</span>
+          <span id="saveStatusText">💾 本機自動存檔</span>
           <button id="clearProgressBtn" type="button" class="hidden px-2 py-0.5 rounded-lg border border-[var(--border)] hover:border-rose-500/60 text-[var(--muted-foreground)] hover:text-rose-600 font-bold transition">
             🗑️ 重設紀錄
           </button>
         </div>
-      </div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-1">
-        <h3 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
-          <span>🐸</span> 小青蛙教你玩
-        </h3>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          ① <strong class="text-[var(--foreground)]">放進去</strong>：點荷葉空位，或直接拖著瓢蟲飛過去！<br/>
-          ② <strong class="text-[var(--foreground)]">拿回草地</strong>：拖回草地，或點瓢蟲再點「↩ 回草地」／連點兩下！<br/>
-          ③ <strong class="text-[var(--foreground)]">👑 魔法重疊區</strong>：停在金色區會戴上小皇冠，同時算兩個圈！<br/>
-          ④ <strong class="text-[var(--foreground)]">🏅 小破關 ➔ 🏆 大破關</strong>：每一關依「每圈幾隻」分成小區，完成一區有小破關，全部收齊就能大破關！
-        </p>
       </div>
     </section>
 
@@ -487,34 +511,16 @@
       // ============================================================
       const LEVELS = [
         {
-          id: 1, tab: "1️⃣ 暖身 6隻", total: 6, targetPerCircle: null,
-          goalLabel: "三片荷葉一樣多",
-          hints: [
-            "6 隻瓢蟲有兩個小區：先試試平分給 3 片荷葉（每圈 2 隻）馬上拿小破關！",
-            "接著派「3 隻」去✨金色重疊區戴皇冠，還能解鎖「每圈 3 隻」小區的 4 張貼紙喔！",
-            "小秘訣：左 2、中 2、右 2 是每圈 2 隻；左 2、左重疊 1、右重疊 2、右 1 就是每圈 3 隻！"
-          ]
-        },
-        {
-          id: 2, tab: "2️⃣ 魔法橋 5隻", total: 5, targetPerCircle: null,
+          id: 1, tab: "🐞 5隻", total: 5, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
             "5 隻瓢蟲沒辦法直接平分給 3 片荷葉！試著放「1 隻」到✨金色重疊區戴皇冠（同時算 2 圈）！",
-            "只要 1 隻戴皇冠，就能變出每圈 2 隻！共有 2 種擺法（放左重疊或右重疊）！",
+            "只要 1 隻戴皇冠，就能變出每圈 2 隻！共有 2 種擺法（放不同邊的重疊區）！",
             "範例擺法：1 隻放進✨重疊區，剩下 4 隻補齊每片荷葉都有 2 隻！"
           ]
         },
         {
-          id: 3, tab: "3️⃣ 經典 7隻", total: 7, targetPerCircle: null,
-          goalLabel: "三片荷葉一樣多",
-          hints: [
-            "7 隻瓢蟲離 3×3=9 差了 2 隻，所以要派「2 隻」去✨金色重疊區戴皇冠喔！",
-            "2 隻皇冠瓢蟲可以一邊 1 隻、或 2 隻在同一邊，一共有 3 種擺法！",
-            "對稱擺法：兩座金色重疊區各放 1 隻，剩下左 2、中 1、右 2！"
-          ]
-        },
-        {
-          id: 4, tab: "4️⃣ 迷你 4隻", total: 4, targetPerCircle: null,
+          id: 2, tab: "🐞 4隻", total: 4, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
             "只有 4 隻瓢蟲，怎麼讓 3 片荷葉各有 2 隻呢？小提示：中間單獨區可以放 0 隻喔！",
@@ -523,25 +529,43 @@
           ]
         },
         {
-          id: 5, tab: "5️⃣ 雙區 8隻", total: 8, targetPerCircle: null,
+          id: 3, tab: "🐞 6隻", total: 6, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
-            "8 隻有兩個小區：放「1 隻」戴皇冠可變出「每圈 3 隻」，放「4 隻」戴皇冠可變出「每圈 4 隻」！",
+            "6 隻瓢蟲有兩個小區：先平分給 3 片荷葉（每圈 2 隻）就能拿小破關！",
+            "接著派「3 隻」去✨金色重疊區戴皇冠，就能解鎖「每圈 3 隻」小區的 4 張貼紙喔！",
+            "小秘訣：每片各 2 隻是每圈 2 隻；左 2、左重疊 1、右重疊 2、右 1 就是每圈 3 隻！"
+          ]
+        },
+        {
+          id: 4, tab: "🐞 7隻", total: 7, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "7 隻瓢蟲離 3×3=9 差了 2 隻，所以要派「2 隻」去✨金色重疊區戴皇冠喔！",
+            "2 隻皇冠瓢蟲可以一邊 1 隻、或 2 隻在同一邊，一共有 3 種擺法！",
+            "對稱擺法：兩座金色重疊區各放 1 隻，剩下左 2、中 1、右 2！"
+          ]
+        },
+        {
+          id: 5, tab: "🐞 8隻", total: 8, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "8 隻有兩個小區：放「1 隻」戴皇冠變出「每圈 3 隻」，放「4 隻」戴皇冠變出「每圈 4 隻」！",
             "先解鎖「每圈 3 隻」小區（只需 1 隻在✨重疊區，共 2 種擺法）拿小破關！",
             "挑戰「每圈 4 隻」小區：兩座✨重疊區合計放 4 隻（例如各 2 隻），中間單獨區放 0 隻！"
           ]
         },
         {
-          id: 6, tab: "6️⃣ 黑板 9隻", total: 9, targetPerCircle: null,
+          id: 6, tab: "🐞 9隻", total: 9, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
             "9 隻有兩個小區：直接平分每片 3 隻（0 隻重疊）就能立刻拿「每圈 3 隻」小破關！",
-            "想挑戰黑板經典「每圈 4 隻」？3×4 − 9 = 3，派「3 隻」去✨金色重疊區戴皇冠吧！",
+            "想挑戰「每圈 4 隻」？3×4 − 9 = 3，派「3 隻」去✨金色重疊區戴皇冠吧！",
             "每圈 4 隻範例：左中重疊 1、中右重疊 2，再補左 3、中 1、右 2！"
           ]
         },
         {
-          id: 7, tab: "7️⃣ 進階 10隻", total: 10, targetPerCircle: null,
+          id: 7, tab: "🐞 10隻", total: 10, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
             "10 隻有兩個小區：「每圈 4 隻」（需 2 隻戴皇冠）和「每圈 5 隻」（需 5 隻戴皇冠）！",
@@ -550,7 +574,7 @@
           ]
         },
         {
-          id: 8, tab: "8️⃣ 達人 11隻", total: 11, targetPerCircle: null,
+          id: 8, tab: "🐞 11隻", total: 11, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
             "11 隻有兩個小區：「每圈 4 隻」（需 1 隻戴皇冠）與「每圈 5 隻」（需 4 隻戴皇冠）！",
@@ -559,20 +583,20 @@
           ]
         },
         {
-          id: 9, tab: "9️⃣ 三區 12隻", total: 12, targetPerCircle: null,
+          id: 9, tab: "🐞 12隻", total: 12, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
-            "12 隻有三大區：「每圈 4 隻」(0 皇冠)、「每圈 5 隻」(3 皇冠)、「每圈 6 隻」(6 皇冠)！",
+            "12 隻有三個小區：「每圈 4 隻」(0 皇冠)、「每圈 5 隻」(3 皇冠)、「每圈 6 隻」(6 皇冠)！",
             "先每片荷葉各放 4 隻拿「每圈 4 隻」小破關，再一步步往 5 隻、6 隻推進！",
             "打開右上角「👑 魔法小秘訣」就能切換想攻略的小區，幫你算好皇冠數量！"
           ]
         },
         {
-          id: 10, tab: "🔟 魔王 17隻", total: 17, targetPerCircle: null,
+          id: 10, tab: "🐞 17隻", total: 17, targetPerCircle: null,
           goalLabel: "三片荷葉一樣多",
           hints: [
-            "紙本終極魔王 17 隻！有三大區：每圈 6 隻（1 皇冠）、每圈 7 隻（4 皇冠）、每圈 8 隻（7 皇冠）！",
-            "先放「1 隻」去✨重疊區輕鬆拿下「每圈 6 隻」小破關（2 張），再挑戰每圈 7 隻（5 張）與每圈 8 隻（8 張）！",
+            "17 隻有三個小區：每圈 6 隻（1 皇冠）、每圈 7 隻（4 皇冠）、每圈 8 隻（7 皇冠）！",
+            "先放「1 隻」去✨重疊區拿下「每圈 6 隻」小破關（2 張），再挑戰每圈 7 隻（5 張）與每圈 8 隻（8 張）！",
             "每圈 7 隻超美對稱：兩座重疊區各 2 隻、中間補 3 隻、兩端各補 5 隻！"
           ]
         },
@@ -798,8 +822,10 @@
       let isPortrait = portraitMQ.matches, currentLevelIndex = 0, gameMode = "practice", coachOpen = false, coachTargetK = null, hasPlacedOnce = false;
       let bugs = [], moveHistory = [], selectedBugId = null, dragState = null, hintStep = 0, usedHintThisLevel = false;
       let countAnimToken = 0, challengePeekTimer = null, lastBugInteractionAt = 0, victoryPrimaryAction = null, clearConfirmTimer = null;
+      let toastTimer = null, svgTapStart = null;
       const solvedLevels = new Set(), discoveredSolutions = {};
 
+      const pondSection = document.getElementById("pondSection"), backToPondBtn = document.getElementById("backToPondBtn");
       const svg = document.getElementById("gameSvg"), waterBg = document.getElementById("waterBg"), decorLayer = document.getElementById("decorLayer");
       const lilyVeinsLayer = document.getElementById("lilyVeinsLayer"), rippleLayer = document.getElementById("rippleLayer");
       const ladybugsLayer = document.getElementById("ladybugsLayer"), selectedActionLayer = document.getElementById("selectedActionLayer");
@@ -821,12 +847,20 @@
       const coachTargetPicker = document.getElementById("coachTargetPicker"), coachTargetBtns = document.getElementById("coachTargetBtns");
       const coachStep1Text = document.getElementById("coachStep1Text"), coachStep2Text = document.getElementById("coachStep2Text"), coachStep2Badge = document.getElementById("coachStep2Badge");
       const coachStep3Text = document.getElementById("coachStep3Text"), coachStep3Badge = document.getElementById("coachStep3Badge");
+      const stickerToast = document.getElementById("stickerToast"), toastStampSlot = document.getElementById("toastStampSlot");
+      const toastTitle = document.getElementById("toastTitle"), toastSub = document.getElementById("toastSub");
+      const toastSwitchBtn = document.getElementById("toastSwitchBtn"), toastCloseBtn = document.getElementById("toastCloseBtn");
       const victoryModal = document.getElementById("victoryModal"), victoryModalCard = document.getElementById("victoryModalCard");
-      const victoryMasterBadge = document.getElementById("victoryMasterBadge"), victoryStars = document.getElementById("victoryStars");
-      const victoryTitle = document.getElementById("victoryTitle"), victorySubtitle = document.getElementById("victorySubtitle");
+      const victoryRibbonBanner = document.getElementById("victoryRibbonBanner"), victoryHeroSlot = document.getElementById("victoryHeroSlot");
+      const victoryStars = document.getElementById("victoryStars"), victoryTitle = document.getElementById("victoryTitle"), victorySubtitle = document.getElementById("victorySubtitle");
       const victoryStampPreview = document.getElementById("victoryStampPreview"), victoryPrimaryBtn = document.getElementById("victoryPrimaryBtn");
       const victorySecondaryRow = document.getElementById("victorySecondaryRow"), victoryNextBtn = document.getElementById("victoryNextBtn");
       const victoryPickBtn = document.getElementById("victoryPickBtn"), victoryStayDoneBtn = document.getElementById("victoryStayDoneBtn");
+
+      function hideStickerToast() {
+        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+        stickerToast.classList.add("hidden");
+      }
 
       function saveProgress() {
         try {
@@ -840,9 +874,9 @@
             solutions: serialized,
             lastLevelIndex: currentLevelIndex
           }));
-          if (saveStatusText) saveStatusText.textContent = "💾 紀錄已自動保存在這台裝置";
+          if (saveStatusText) saveStatusText.textContent = "💾 本機自動存檔";
         } catch (_) {
-          if (saveStatusText) saveStatusText.textContent = "💾 目前為無痕模式（關閉後不保留）";
+          if (saveStatusText) saveStatusText.textContent = "💾 無痕模式（不保留紀錄）";
         }
       }
 
@@ -1474,7 +1508,7 @@
       // 10. Pointer / Drag / Tap-to-Return Interactions
       // ============================================================
       function onBugPointerDown(e, bugId) {
-        cancelCountAnimation(); clearChallengePeek();
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
         e.preventDefault(); e.stopPropagation();
         lastBugInteractionAt = Date.now();
         const bug = bugs.find((b) => b.id === bugId); if (!bug) return;
@@ -1515,10 +1549,10 @@
             selectedBugId = selectedBugId === bugId ? null : bugId; syncBugsDOM();
             if (selectedBugId) {
               setFeedback("👆", bug.zone === "tray"
-                ? "選好這隻草地瓢蟲囉！現在點你想讓牠飛去的荷葉（也可以直接拖上去）！"
-                : "選好這隻瓢蟲囉！點牠頭上的「↩ 回草地」（或再點牠一下／點草地）就能回家！");
+                ? "點荷葉把瓢蟲放進去！"
+                : "點「↩ 回草地」或再點牠一下就能回家！");
             } else {
-              setFeedback("🐸", "點荷葉空位就能放瓢蟲，或直接拖著瓢蟲飛！");
+              setFeedback("🐸", "點荷葉放瓢蟲，或直接拖上去！");
             }
             return;
           }
@@ -1529,10 +1563,24 @@
         window.addEventListener("pointercancel", onUp);
       }
 
+      svg.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer")) {
+          svgTapStart = null;
+          return;
+        }
+        svgTapStart = { x: e.clientX, y: e.clientY, scrollY: window.scrollY };
+      });
+
       svg.addEventListener("click", (e) => {
         if (Date.now() - lastBugInteractionAt < 250) return;
         if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer")) return;
-        cancelCountAnimation(); clearChallengePeek();
+        if (svgTapStart) {
+          const movedDist = Math.hypot(e.clientX - svgTapStart.x, e.clientY - svgTapStart.y);
+          const scrolledDist = Math.abs(window.scrollY - svgTapStart.scrollY);
+          svgTapStart = null;
+          if (movedDist > 12 || scrolledDist > 6) return;
+        }
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
         const pt = clientToSvg(e.clientX, e.clientY), targetZone = detectZone(pt.x, pt.y);
         if (selectedBugId) { const bug = bugs.find((b) => b.id === selectedBugId); if (bug) placeBugInZone(bug, targetZone); return; }
         if (targetZone !== "tray") { const trayBug = bugs.find((b) => b.zone === "tray"); if (trayBug) placeBugInZone(trayBug, targetZone); }
@@ -1547,9 +1595,9 @@
 
         if (newZone !== "tray") spawnWaterRipple(bug.x, bug.y, newZone === "LM" || newZone === "MR" ? "#facc15" : "#ffffff");
         const { z } = getCounts(), cNames = getLayout().circles.map((c) => c.name);
-        if (newZone === "LM" || newZone === "MR") { SFX.dropMagic(); setFeedback("👑", `戴上金色小皇冠！牠同時幫兩片荷葉算數（×2）！${z.tray > 0 ? `草地還剩 ${z.tray} 隻。` : "全部都上荷葉囉！"}`); }
-        else if (newZone === "tray") { SFX.dropTray(); setFeedback("🌿", `回到草地休息囉！（草地還有 ${z.tray} 隻）`); }
-        else { SFX.dropNormal(); const zName = newZone === "L" ? cNames[0] : newZone === "M" ? cNames[1] : cNames[2]; setFeedback("🐞", `飛進${zName}囉！${z.tray > 0 ? `草地還剩 ${z.tray} 隻。` : "全部放完囉，看看三片荷葉一樣多嗎？"}`); }
+        if (newZone === "LM" || newZone === "MR") { SFX.dropMagic(); setFeedback("👑", `戴皇冠 ×2！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
+        else if (newZone === "tray") { SFX.dropTray(); setFeedback("🌿", `回草地囉（草地 ${z.tray} 隻）`); }
+        else { SFX.dropNormal(); const zName = newZone === "L" ? cNames[0] : newZone === "M" ? cNames[1] : cNames[2]; setFeedback("🐞", `放進${zName}！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
         if (gameMode === "practice" && checkWinCondition(false)) handleVictory();
       }
 
@@ -1650,11 +1698,72 @@
         }
       }
 
-      function buildSubZoneSummaryChips(lv) {
+      function buildSubZoneMedalSVG(k) {
+        return `<svg class="w-16 h-16 sm:w-[76px] sm:h-[76px]" viewBox="0 0 84 84" aria-hidden="true">
+          <!-- Dual fluttering teal/cyan ribbons -->
+          <polygon points="28,46 18,78 31,71 39,79 44,50" fill="#0d9488" stroke="#115e59" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="56,46 66,78 53,71 45,79 40,50" fill="#0284c7" stroke="#075985" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Outer scalloped silver-teal medal rim -->
+          <circle cx="42" cy="34" r="24" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+          <circle cx="42" cy="34" r="19" fill="#14b8a6" stroke="#ffffff" stroke-width="2"/>
+          <!-- Crisp star + k badge -->
+          <path d="M 42 18 L 45.2 25.5 L 53.3 26.2 L 47.1 31.4 L 49 39.2 L 42 35 L 35 39.2 L 36.9 31.4 L 30.7 26.2 L 38.8 25.5 Z" fill="#fef08a" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="24" y="38" width="36" height="13" rx="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="42" y="47.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f766e">每圈 ${k}</text>
+          <!-- Sparkles -->
+          <text x="12" y="20" font-size="11">✨</text>
+          <text x="64" y="22" font-size="11">✨</text>
+        </svg>`;
+      }
+
+      function buildGrandTrophyHeroSVG(total) {
+        return `<div class="relative flex items-center justify-center w-24 h-20 sm:w-28 sm:h-24">
+          <!-- Rotating golden sunburst rays -->
+          <svg class="sunburst-spin absolute inset-0 w-full h-full opacity-55" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#facc15">
+              <polygon points="50,50 45,2 55,2"/><polygon points="50,50 45,2 55,2" transform="rotate(30 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(60 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(90 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(120 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(150 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(180 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(210 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(240 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(270 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(300 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(330 50 50)"/>
+            </g>
+          </svg>
+          <!-- Giant Golden Trophy Cup + Smiling Crowned Frog King -->
+          <svg class="relative z-10 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 96 88" aria-hidden="true">
+            <!-- Trophy handles -->
+            <path d="M 27 26 C 14 26 14 46 28 48" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 69 26 C 82 26 82 46 68 48" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <!-- Trophy body -->
+            <path d="M 26 22 L 70 22 L 65 48 C 63 58 56 62 48 62 C 40 62 33 58 31 48 Z" fill="#facc15" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M 33 27 L 36 47" stroke="#fef9c3" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+            <!-- Trophy stem & pedestal -->
+            <rect x="43" y="61" width="10" height="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <rect x="30" y="72" width="36" height="9" rx="3.5" fill="#92400e" stroke="#78350f" stroke-width="2"/>
+            <text x="48" y="79" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fef08a">${total} 隻制霸</text>
+            <!-- Happy Frog King peeking out of the trophy! -->
+            <circle cx="38" cy="14" r="6.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+            <circle cx="58" cy="14" r="6.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+            <circle cx="38" cy="14" r="3" fill="#ffffff"/><circle cx="58" cy="14" r="3" fill="#ffffff"/>
+            <circle cx="38.6" cy="14" r="1.6" fill="#0f172a"/><circle cx="57.4" cy="14" r="1.6" fill="#0f172a"/>
+            <ellipse cx="48" cy="24" rx="16" ry="10" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+            <path d="M 41 25 Q 48 31 55 25" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
+            <!-- Royal golden crown -->
+            <path d="M 40 10 L 42 2 L 48 7 L 54 2 L 56 10 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- Emblem star on cup -->
+            <text x="48" y="51" text-anchor="middle" font-size="16">⭐</text>
+          </svg>
+        </div>`;
+      }
+
+      function buildSubZoneSummaryChips(lv, goldStyle = false) {
         const zones = getSubZoneList(lv);
         return `<div class="flex flex-wrap justify-center gap-1">${zones.map((sz) => {
           const f = getSolutionsForK(lv, sz.k).length, done = f >= sz.total;
-          return `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${done ? "bg-emerald-500/20 border-emerald-500/45 text-[var(--foreground)]" : "bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]"}">${done ? "✅" : "🎯"} 每圈${sz.k} (${f}/${sz.total})</span>`;
+          const cls = done
+            ? (goldStyle ? "bg-amber-500/22 border-amber-500/55 text-[var(--foreground)]" : "bg-teal-500/20 border-teal-500/50 text-[var(--foreground)]")
+            : "bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]";
+          return `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${cls}">${done ? "✅" : "👉"} 每圈${sz.k} (${f}/${sz.total})</span>`;
         }).join("")}</div>`;
       }
 
@@ -1694,26 +1803,25 @@
           inner.classList.add(danceClass);
         });
 
-        const baseModalCls = "pop-in bg-[var(--card)] border-2 rounded-3xl p-3.5 sm:p-5 max-w-xs w-full max-h-[95%] overflow-y-auto text-center shadow-2xl space-y-2";
+        const baseModalCls = "pop-in bg-[var(--card)] border-2 rounded-3xl overflow-hidden max-w-xs w-full max-h-[95%] overflow-y-auto text-center shadow-2xl";
 
         if (isNew) {
           if (allFound) {
-            // TIER 3: GRAND ALL-ZONES MASTERY CELEBRATION (大破關!)
+            // TIER 3: GRAND ALL-ZONES GOLDEN SUNBURST TROPHY STAGE (大破關!)
+            hideStickerToast();
             SFX.grandMaster(); launchConfetti("grand");
+            victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-amber-950/65 backdrop-blur-sm";
             victoryModalCard.className = `${baseModalCls} border-amber-400 master-glow`;
-            victoryMasterBadge.textContent = "🏆";
-            victoryMasterBadge.classList.remove("hidden");
-            victoryStars.textContent = "🏆 👑 ⭐⭐⭐ 👑 🏆";
-            victoryTitle.className = "text-lg font-black text-amber-500";
+            victoryRibbonBanner.className = "px-3 py-1.5 text-xs font-black tracking-wider text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400";
+            victoryRibbonBanner.textContent = "👑 池塘大滿貫 · GRAND CLEAR 👑";
+            victoryHeroSlot.innerHTML = buildGrandTrophyHeroSVG(lv.total);
+            victoryStars.textContent = "🏆 ⭐⭐⭐ 🏆";
+            victoryTitle.className = "text-base sm:text-lg font-black text-amber-500";
             victoryTitle.textContent = `🎉 大破關！${lv.total} 隻全部制霸！`;
-            victorySubtitle.textContent = subZones.length > 1
-              ? `太神了！！${lv.total} 隻瓢蟲全部 ${subZones.length} 個小區（共 ${totalPossible} 種擺法）你全都收齊，是真正的荷葉數學大師！`
-              : (totalPossible === 1
-                  ? `三片荷葉剛好都有 ${c1} 隻！這是這題唯一的完美擺法，你一次就收服啦！`
-                  : `太神了！！${lv.total} 隻瓢蟲全部 ${totalPossible} 種擺法你全都收齊，是真正的荷葉數學大師！`);
-            victoryStampPreview.innerHTML = `<div class="inline-flex flex-col items-center px-3 py-1.5 rounded-2xl bg-amber-500/15 border border-amber-500/50">${buildMiniStampSVG(solObj)}<span class="text-xs font-extrabold">每圈 ${c1} 隻</span></div>${buildSubZoneSummaryChips(lv)}`;
+            victorySubtitle.textContent = `${lv.total} 隻全部 ${totalPossible} 種擺法通通收齊！`;
+            victoryStampPreview.innerHTML = buildSubZoneSummaryChips(lv, true);
 
-            victoryPrimaryBtn.className = "min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md active:scale-95 transition";
+            victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-md active:scale-95 transition";
             if (hasNext) {
               victoryPrimaryBtn.textContent = nextIsCustom ? "🎨 前往自由出題 →" : "🚀 挑戰下一關 →";
               victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); loadLevel(currentLevelIndex + 1); };
@@ -1721,33 +1829,36 @@
               victorySecondaryRow.classList.remove("hidden");
             } else if (lv.id === "custom") {
               victoryPrimaryBtn.textContent = "🎨 換個數字再出題！";
-              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(sandboxPanel); setFeedback("🎨", "拖動滑桿或換每圈目標，自己再出一題吧！"); };
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(sandboxPanel); setFeedback("🎨", "拖動滑桿或換目標，再出一題吧！"); };
               victoryNextBtn.classList.add("hidden");
               victorySecondaryRow.classList.remove("hidden");
             } else {
               victoryPrimaryBtn.textContent = "🗺️ 去選其他關卡玩！";
-              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面的關卡按鈕，挑選你想玩的關卡吧！"); };
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面關卡就能換關喔！"); };
               victorySecondaryRow.classList.add("hidden");
             }
             victoryStayDoneBtn.classList.remove("hidden");
             victoryModal.classList.remove("hidden");
-            setFeedback("🏆", `大破關！${lv.total} 隻瓢蟲全部 ${totalPossible} 種擺法都收齊囉！`, true);
+            setFeedback("🏆", `大破關！${lv.total} 隻全部 ${totalPossible} 種都收齊囉！`, true);
           } else if (subDone) {
-            // TIER 2: SUB-ZONE MINI-CLEAR CELEBRATION (小破關!)
+            // TIER 2: SUB-ZONE TEAL MEDAL AWARD MODAL (小破關!)
+            hideStickerToast();
             SFX.subZoneClear(); launchConfetti("sub");
-            victoryModalCard.className = `${baseModalCls} border-teal-500`;
-            victoryMasterBadge.textContent = "🏅";
-            victoryMasterBadge.classList.remove("hidden");
-            victoryStars.textContent = "🏅 ⭐⭐⭐ 🏅";
-            victoryTitle.className = "text-lg font-black text-teal-600";
-            victoryTitle.textContent = `🎊 小破關！「每圈 ${c1} 隻」全收齊！`;
+            victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-teal-950/45 backdrop-blur-[2px]";
+            victoryModalCard.className = `${baseModalCls} border-teal-500 sub-glow`;
+            victoryRibbonBanner.className = "px-3 py-1.5 text-xs font-black tracking-wider text-white bg-gradient-to-r from-teal-600 via-cyan-500 to-teal-600";
+            victoryRibbonBanner.textContent = "🏅 小區獎章解鎖 · MINI CLEAR";
+            victoryHeroSlot.innerHTML = buildSubZoneMedalSVG(c1);
+            victoryStars.textContent = "✨ 🏅 ✨";
+            victoryTitle.className = "text-base sm:text-lg font-black text-teal-600";
+            victoryTitle.textContent = `小破關！「每圈 ${c1} 隻」全收齊！`;
             const targetNext = nextUnfinished || subZones[0];
             const nextRem = targetNext.total - getSolutionsForK(lv, targetNext.k).length;
-            victorySubtitle.textContent = `太厲害啦！「每圈 ${c1} 隻」小區（${subTotal}/${subTotal}）已經全部破關！接下來挑戰還沒完成的小區拿🏆大破關吧！`;
-            victoryStampPreview.innerHTML = `<div class="inline-flex flex-col items-center px-3 py-1.5 rounded-2xl bg-teal-500/15 border border-teal-500/45">${buildMiniStampSVG(solObj)}<span class="text-xs font-extrabold">每圈 ${c1} 隻 ✅</span></div>${buildSubZoneSummaryChips(lv)}`;
+            victorySubtitle.textContent = `完成「每圈 ${c1} 隻」（${subTotal}/${subTotal}），再去挑戰其他小區吧！`;
+            victoryStampPreview.innerHTML = buildSubZoneSummaryChips(lv, false);
 
-            victoryPrimaryBtn.className = "min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-md active:scale-95 transition";
-            victoryPrimaryBtn.textContent = `🔥 繼續挑戰「每圈 ${targetNext.k} 隻」（還剩 ${nextRem} 張）`;
+            victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-md active:scale-95 transition";
+            victoryPrimaryBtn.textContent = `🔥 挑戰「每圈 ${targetNext.k} 隻」（剩 ${nextRem} 張）`;
             victoryPrimaryAction = () => { stayOnLevelAfterWin(); };
 
             victorySecondaryRow.classList.remove("hidden");
@@ -1755,38 +1866,29 @@
             victoryNextBtn.textContent = nextIsCustom ? "去自由出題 →" : "挑戰下一關 →";
             victoryStayDoneBtn.classList.add("hidden");
             victoryModal.classList.remove("hidden");
-            setFeedback("🏅", `小破關！「每圈 ${c1} 隻」全收齊囉！接著挑戰「每圈 ${targetNext.k} 隻」拿大破關，或去玩其他關！`, true);
+            setFeedback("🏅", `小破關！「每圈 ${c1} 隻」全收齊，接著挑戰「每圈 ${targetNext.k} 隻」！`, true);
           } else {
-            // TIER 1: NEW STICKER FOUND — DEFAULT TO CONTINUING IN CURRENT SUB-ZONE!
+            // TIER 1: LIGHTWEIGHT NON-BLOCKING FLOATING STICKER TOAST (Keep dragging smoothly!)
+            victoryModal.classList.add("hidden");
             SFX.win(); launchConfetti("normal");
-            victoryModalCard.className = `${baseModalCls} border-emerald-500`;
-            victoryMasterBadge.classList.add("hidden");
-            victoryStars.textContent = !usedHintThisLevel ? "⭐⭐⭐" : "⭐⭐";
-            victoryTitle.className = "text-lg font-black text-emerald-600";
-            victoryTitle.textContent = foundTotal > 1 ? `太棒了！收集到新貼紙！` : "太厲害啦！過關！";
-            victorySubtitle.textContent = `三片荷葉剛好都有 ${c1} 隻！「每圈 ${c1} 隻」小區還剩 ${subRem} 張就能🏅小破關喔！`;
-            victoryStampPreview.innerHTML = `<div class="inline-flex flex-col items-center px-3 py-1.5 rounded-2xl bg-emerald-500/12 border border-emerald-500/35">${buildMiniStampSVG(solObj)}<span class="text-xs font-extrabold">每圈 ${c1} 隻（${subFound}/${subTotal}）</span></div>${subZones.length > 1 ? buildSubZoneSummaryChips(lv) : ""}`;
-
-            victoryPrimaryBtn.className = "min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-95 transition";
-            victoryPrimaryBtn.textContent = `🔍 繼續找「每圈 ${c1} 隻」（還剩 ${subRem} 張）`;
-            victoryPrimaryAction = () => { stayOnLevelAfterWin(); };
-
-            victorySecondaryRow.classList.remove("hidden");
-            victoryNextBtn.classList.toggle("hidden", !hasNext);
-            victoryNextBtn.textContent = nextIsCustom ? "去自由出題 →" : "挑戰下一關 →";
-            victoryStayDoneBtn.classList.add("hidden");
-            victoryModal.classList.remove("hidden");
-            setFeedback("🎉", `答對囉！「每圈 ${c1} 隻」已收集 ${subFound}/${subTotal} 張，繼續找剩下的 ${subRem} 張或去玩其他關！`, true);
+            toastStampSlot.innerHTML = `<div class="px-1 py-0.5 rounded-lg bg-emerald-500/12 border border-emerald-500/35">${buildMiniStampSVG(solObj)}</div>`;
+            toastTitle.textContent = foundTotal === 1 ? `✨ 過關！新貼紙！` : `✨ 新貼紙！每圈 ${c1} 隻`;
+            toastSub.textContent = `這小區 ${subFound}/${subTotal}，直接挪瓢蟲找下一張！`;
+            toastSwitchBtn.classList.toggle("hidden", !hasNext && lv.id === "custom");
+            stickerToast.classList.remove("hidden");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { hideStickerToast(); }, 6500);
+            setFeedback("🎉", `答對囉！「每圈 ${c1} 隻」已收集 ${subFound}/${subTotal} 張，繼續找剩下的 ${subRem} 張！`, true);
           }
         } else if (allFound) {
           SFX.win();
-          setFeedback("🏆", `${lv.total} 隻全部 ${totalPossible} 種擺法你早就大破關囉！去挑戰下一關或其他關卡吧！`, true);
+          setFeedback("🏆", `${lv.total} 隻已大破關！可以換其他關卡玩喔！`, true);
         } else if (subDone && nextUnfinished) {
           SFX.dropMagic();
-          setFeedback("🏅", `「每圈 ${c1} 隻」小區已經小破關囉！試著調整重疊區皇冠數量，去挑戰「每圈 ${nextUnfinished.k} 隻」吧！`, true);
+          setFeedback("🏅", `「每圈 ${c1} 隻」已收齊，試著挑戰「每圈 ${nextUnfinished.k} 隻」吧！`, true);
         } else {
           SFX.dropMagic();
-          setFeedback("⭐", `這張「每圈 ${c1} 隻」貼紙已經收集過囉！這小區還有 ${subRem} 種新擺法等你發現！`, true);
+          setFeedback("⭐", `這張收集過囉！這小區還有 ${subRem} 種新擺法！`, true);
         }
       }
 
@@ -1794,39 +1896,39 @@
         const myToken = ++confettiToken;
         confettiLayer.innerHTML = "";
         const isGrand = mode === "grand", isSub = mode === "sub";
-        const L = getLayout(), colors = ["#ef4444", "#facc15", "#10b981", "#38bdf8", "#f472b6", "#a855f7", "#f59e0b"], ns = "http://www.w3.org/2000/svg";
-        const count = isGrand ? 76 : isSub ? 56 : 40;
+        const L = getLayout(), colors = isGrand ? ["#f59e0b", "#facc15", "#fde047", "#ef4444", "#f472b6", "#38bdf8"] : isSub ? ["#0d9488", "#2dd4bf", "#38bdf8", "#facc15", "#a7f3d0"] : ["#10b981", "#34d399", "#facc15", "#38bdf8"], ns = "http://www.w3.org/2000/svg";
+        const count = isGrand ? 80 : isSub ? 52 : 24;
         for (let i = 0; i < count; i++) {
           const rect = document.createElementNS(ns, "rect");
-          rect.setAttribute("x", 16 + Math.random() * (L.w - 32)); rect.setAttribute("y", 4 + Math.random() * 48);
-          rect.setAttribute("width", (isGrand ? 8 : 7) + Math.random() * 6); rect.setAttribute("height", (isGrand ? 8 : 7) + Math.random() * 6); rect.setAttribute("rx", 2.5);
+          rect.setAttribute("x", 16 + Math.random() * (L.w - 32)); rect.setAttribute("y", 4 + Math.random() * 44);
+          rect.setAttribute("width", (isGrand ? 8 : 6.5) + Math.random() * 5.5); rect.setAttribute("height", (isGrand ? 8 : 6.5) + Math.random() * 5.5); rect.setAttribute("rx", 2.5);
           rect.setAttribute("fill", colors[i % colors.length]);
-          const dur = isGrand ? 1.3 + Math.random() * 1.2 : 1.1 + Math.random() * 0.9;
-          const del = isGrand ? Math.random() * 0.85 : isSub ? Math.random() * 0.5 : Math.random() * 0.3;
+          const dur = isGrand ? 1.3 + Math.random() * 1.2 : isSub ? 1.15 + Math.random() * 0.9 : 0.95 + Math.random() * 0.7;
+          const del = isGrand ? Math.random() * 0.85 : isSub ? Math.random() * 0.45 : Math.random() * 0.2;
           rect.style.animation = `confettiFall ${dur.toFixed(2)}s ease-out forwards`; rect.style.animationDelay = `${del.toFixed(2)}s`;
           confettiLayer.appendChild(rect);
         }
         if (isGrand || isSub) {
-          const icons = isGrand ? ["⭐", "👑", "🏆", "✨"] : ["🏅", "⭐", "✨"];
-          const iconCount = isGrand ? 14 : 8;
+          const icons = isGrand ? ["⭐", "👑", "🏆", "✨"] : ["🏅", "💎", "✨"];
+          const iconCount = isGrand ? 16 : 8;
           for (let i = 0; i < iconCount; i++) {
             const t = document.createElementNS(ns, "text");
             t.setAttribute("x", 24 + Math.random() * (L.w - 48)); t.setAttribute("y", 10 + Math.random() * 36);
-            t.setAttribute("font-size", 15 + Math.floor(Math.random() * 7)); t.setAttribute("text-anchor", "middle");
+            t.setAttribute("font-size", (isGrand ? 16 : 14) + Math.floor(Math.random() * 6)); t.setAttribute("text-anchor", "middle");
             t.textContent = icons[i % icons.length];
             t.style.animation = `confettiFall ${(1.4 + Math.random() * 1.0).toFixed(2)}s ease-out forwards`;
             t.style.animationDelay = `${(Math.random() * (isGrand ? 0.9 : 0.45)).toFixed(2)}s`;
             confettiLayer.appendChild(t);
           }
         }
-        setTimeout(() => { if (myToken === confettiToken) confettiLayer.innerHTML = ""; }, isGrand ? 3600 : isSub ? 2900 : 2400);
+        setTimeout(() => { if (myToken === confettiToken) confettiLayer.innerHTML = ""; }, isGrand ? 3600 : isSub ? 2800 : 1900);
       }
 
       // ============================================================
       // 13. Level Loading & Controls
       // ============================================================
       function loadLevel(idx, persist = true) {
-        cancelCountAnimation(); clearChallengePeek();
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
         victoryModal.classList.add("hidden");
         currentLevelIndex = idx; hintStep = 0; usedHintThisLevel = false; coachTargetK = null; selectedBugId = null; moveHistory = [];
         confettiToken++; confettiLayer.innerHTML = "";
@@ -1837,13 +1939,12 @@
         applyLayoutGeometry(); renderLevelTabs(); renderSandboxControls(); updateMissionHeader(); updateCountsUI(); renderSolutionsBook(); updateCoachUI(); updateUndoBtn();
         const total = getTotalPossibleSolutions(lv), found = getFoundSolutionsCount(lv), subZones = getSubZoneList(lv);
         if (total > 0 && found >= total) {
-          setFeedback("👑", `${lv.total} 隻全部 ${total} 種擺法你都大破關囉！可以自由重溫，或點上面換別關挑戰！`, true);
+          setFeedback("👑", `${lv.total} 隻已全部制霸！可以換別關挑戰喔！`, true);
         } else if (found > 0) {
           const nextSub = getFirstUnfinishedSubZone(lv);
-          setFeedback("🌟", `已收集 ${found}/${total} 張！接著挑戰「每圈 ${nextSub ? nextSub.k : subZones[0].k} 隻」小區吧！`, true);
+          setFeedback("🌟", `已收集 ${found}/${total} 張，挑戰「每圈 ${nextSub ? nextSub.k : subZones[0].k} 隻」小區！`, true);
         } else {
-          const zoneInfo = subZones.length > 1 ? `共有 ${subZones.length} 個小區、${total} 種擺法` : `共有 ${total} 種擺法`;
-          setFeedback("🐸", `這關有 ${lv.total} 隻瓢蟲（${zoneInfo}）！點荷葉放瓢蟲，或直接拖上去吧！`);
+          setFeedback("🐸", `點荷葉放瓢蟲，或直接拖上去！（共 ${total} 種擺法）`);
         }
       }
 
@@ -1871,6 +1972,11 @@
         setFeedback("🧹", "已清除全部遊戲紀錄，可以重新開始收集貼紙囉！");
       });
 
+      toastCloseBtn.addEventListener("click", () => hideStickerToast());
+      toastSwitchBtn.addEventListener("click", () => { hideStickerToast(); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面的關卡按鈕，就能自由挑選想玩的關卡囉！"); });
+      if (backToPondBtn) {
+        backToPondBtn.addEventListener("click", () => { pondSection.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      }
       document.getElementById("checkBtn").addEventListener("click", () => { cancelCountAnimation(); if (checkWinCondition(true)) handleVictory(); });
       victoryPrimaryBtn.addEventListener("click", () => { if (victoryPrimaryAction) victoryPrimaryAction(); else stayOnLevelAfterWin(); });
       victoryNextBtn.addEventListener("click", () => { victoryModal.classList.add("hidden"); if (currentLevelIndex < LEVELS.length - 1) loadLevel(currentLevelIndex + 1); });
@@ -1878,14 +1984,14 @@
       victoryStayDoneBtn.addEventListener("click", () => { stayOnLevelAfterWin(); });
       victoryModal.addEventListener("click", (e) => { if (e.target === victoryModal) stayOnLevelAfterWin(); });
       undoBtn.addEventListener("click", () => {
-        cancelCountAnimation(); clearChallengePeek(); victoryModal.classList.add("hidden");
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast(); victoryModal.classList.add("hidden");
         if (moveHistory.length === 0) return;
         const last = moveHistory.pop(); updateUndoBtn();
         const bug = bugs.find((b) => b.id === last.bugId);
         if (bug) { placeBugInZone(bug, last.prevZone, false); setFeedback("↩️", "已經退回上一步囉！"); }
       });
       document.getElementById("resetBtn").addEventListener("click", () => {
-        cancelCountAnimation(); clearChallengePeek(); victoryModal.classList.add("hidden");
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast(); victoryModal.classList.add("hidden");
         bugs.forEach((b) => { b.zone = "tray"; }); selectedBugId = null; moveHistory = []; updateUndoBtn();
         layoutAllZones(); syncBugsDOM(); updateCountsUI(); updateCoachUI(); SFX.dropTray();
         setFeedback("🌿", "全部瓢蟲都回草地囉，再玩一次！");
