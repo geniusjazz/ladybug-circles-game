@@ -227,6 +227,12 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-0 m-0 select-none">
   <div class="max-w-4xl mx-auto px-2 sm:px-4 py-2 sm:py-3 space-y-2">
 
+    <!-- Preview-Only Environment Banner (hidden on production /) -->
+    <div id="previewEnvBanner" class="hidden bg-amber-500/15 border border-amber-500/45 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 text-xs font-bold text-[var(--foreground)]">
+      <span>🧪 預覽測試版（紀錄與正式版分開保存）</span>
+      <a href="../" class="shrink-0 underline font-extrabold hover:opacity-80">前往正式版 →</a>
+    </div>
+
     <!-- Clean Kid-Friendly Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-2 min-w-0">
@@ -903,7 +909,12 @@
       // ============================================================
       // 5. State, Local Auto-Save & DOM References
       // ============================================================
-      const STORAGE_KEY = "ladybug_pond_progress_v1";
+      const IS_PREVIEW_PATH = /\/preview(\/|$)/.test(window.location.pathname || "");
+      const STORAGE_KEY = IS_PREVIEW_PATH ? "ladybug_pond_progress_preview_v1" : "ladybug_pond_progress_v1";
+      if (IS_PREVIEW_PATH) {
+        const pb = document.getElementById("previewEnvBanner");
+        if (pb) pb.classList.remove("hidden");
+      }
       const portraitMQ = window.matchMedia("(max-width: 639px)");
       let isPortrait = portraitMQ.matches, currentLevelIndex = 0, gameMode = "practice", coachOpen = false, coachTargetK = null, hasPlacedOnce = false;
       let bugs = [], moveHistory = [], selectedBugId = null, dragState = null, hintStep = 0, usedHintThisLevel = false;
