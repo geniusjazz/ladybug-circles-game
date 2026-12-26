@@ -95,6 +95,16 @@
     #selectedActionLayer * {
       touch-action: none;
     }
+    #zoneSteppersLayer,
+    #zoneSteppersLayer * {
+      touch-action: manipulation;
+    }
+    .stepper-btn {
+      cursor: pointer;
+    }
+    .stepper-btn:active {
+      opacity: 0.72;
+    }
     .ladybug-group.dragging {
       cursor: grabbing;
       transition: none;
@@ -418,6 +428,7 @@
 
           <g id="onboardingLayer" pointer-events="none"></g>
           <g id="ladybugsLayer"></g>
+          <g id="zoneSteppersLayer"></g>
           <g id="selectedActionLayer"></g>
           <g id="countNumbersLayer" pointer-events="none"></g>
           <g id="confettiLayer" pointer-events="none"></g>
@@ -672,44 +683,58 @@
       ];
 
       // ============================================================
-      // 2. Dual-Orientation Layout Geometry (Phone Portrait vs Tablet/Desktop Landscape)
+      // 2. Dual-Orientation Layout Geometry (Enlarged Portrait + 5-Zone Steppers!)
       // ============================================================
       const LAYOUTS = {
         portrait: {
-          w: 380, h: 556, bugScale: 1.0,
+          w: 380, h: 604, bugScale: 1.0,
           circles: [
-            { id: 1, cx: 146, cy: 104, r: 92, color: "#0369a1", name: "上荷葉" },
-            { id: 2, cx: 146, cy: 226, r: 92, color: "#b45309", name: "中荷葉" },
-            { id: 3, cx: 146, cy: 348, r: 92, color: "#be185d", name: "下荷葉" }
+            { id: 1, cx: 118, cy: 114, r: 104, color: "#0369a1", name: "上荷葉" },
+            { id: 2, cx: 118, cy: 250, r: 104, color: "#b45309", name: "中荷葉" },
+            { id: 3, cx: 118, cy: 386, r: 104, color: "#be185d", name: "下荷葉" }
           ],
-          lensLM: "M 77.13 165 A 92 92 0 0 1 214.87 165 A 92 92 0 0 1 77.13 165 Z",
-          lensMR: "M 77.13 287 A 92 92 0 0 1 214.87 287 A 92 92 0 0 1 77.13 287 Z",
-          badges: [{ x: 312, y: 88, label: "上圈" }, { x: 312, y: 226, label: "中圈" }, { x: 312, y: 364, label: "下圈" }],
-          overlapLabels: [{ x: 268, y: 169, text: "👑重疊×2" }, { x: 268, y: 291, text: "👑重疊×2" }],
-          shortfallPos: [{ x: 312, y: 122 }, { x: 312, y: 260 }, { x: 312, y: 398 }],
-          onboardTarget: { x: 146, y: 78 },
-          trayYThreshold: 448,
-          trayPath: "M 10 460 Q 190 450 370 460 L 370 546 Q 370 552 362 552 L 18 552 Q 10 552 10 546 Z",
-          grassBadgePos: { x: 190, y: 456 },
-          trayStatusPos: { x: 190, y: 514 }
+          lensLM: "M 39.31 182 A 104 104 0 0 1 196.69 182 A 104 104 0 0 1 39.31 182 Z",
+          lensMR: "M 39.31 318 A 104 104 0 0 1 196.69 318 A 104 104 0 0 1 39.31 318 Z",
+          badges: [{ x: 342, y: 82, label: "上圈" }, { x: 342, y: 250, label: "中圈" }, { x: 342, y: 418, label: "下圈" }],
+          steppers: [
+            { zone: "L",  x: 266, y: 82,  color: "#0369a1", isOverlap: false, tx: 221, ty: 82  },
+            { zone: "LM", x: 266, y: 182, color: "#d97706", isOverlap: true,  tx: 201, ty: 182 },
+            { zone: "M",  x: 266, y: 250, color: "#b45309", isOverlap: false, tx: 225, ty: 250 },
+            { zone: "MR", x: 266, y: 318, color: "#d97706", isOverlap: true,  tx: 201, ty: 318 },
+            { zone: "R",  x: 266, y: 418, color: "#be185d", isOverlap: false, tx: 221, ty: 418 }
+          ],
+          overlapLabels: [],
+          shortfallPos: [{ x: 342, y: 118 }, { x: 342, y: 286 }, { x: 342, y: 454 }],
+          onboardTarget: { x: 118, y: 82 },
+          trayYThreshold: 498,
+          trayPath: "M 10 508 Q 190 498 370 508 L 370 594 Q 370 600 362 600 L 18 600 Q 10 600 10 594 Z",
+          grassBadgePos: { x: 190, y: 504 },
+          trayStatusPos: { x: 190, y: 560 }
         },
         landscape: {
-          w: 840, h: 504, bugScale: 0.96,
+          w: 840, h: 528, bugScale: 0.96,
           circles: [
-            { id: 1, cx: 216, cy: 188, r: 152, color: "#0369a1", name: "左荷葉" },
-            { id: 2, cx: 420, cy: 188, r: 152, color: "#b45309", name: "中荷葉" },
-            { id: 3, cx: 624, cy: 188, r: 152, color: "#be185d", name: "右荷葉" }
+            { id: 1, cx: 216, cy: 202, r: 152, color: "#0369a1", name: "左荷葉" },
+            { id: 2, cx: 420, cy: 202, r: 152, color: "#b45309", name: "中荷葉" },
+            { id: 3, cx: 624, cy: 202, r: 152, color: "#be185d", name: "右荷葉" }
           ],
-          lensLM: "M 318 75.306 A 152 152 0 0 1 318 300.694 A 152 152 0 0 1 318 75.306 Z",
-          lensMR: "M 522 75.306 A 152 152 0 0 1 522 300.694 A 152 152 0 0 1 522 75.306 Z",
-          badges: [{ x: 216, y: 364, label: "左圈" }, { x: 420, y: 364, label: "中圈" }, { x: 624, y: 364, label: "右圈" }],
-          overlapLabels: [{ x: 318, y: 22, text: "👑重疊×2" }, { x: 522, y: 22, text: "👑重疊×2" }],
-          shortfallPos: [{ x: 216, y: 58 }, { x: 420, y: 58 }, { x: 624, y: 58 }],
-          onboardTarget: { x: 164, y: 188 },
-          trayYThreshold: 390,
-          trayPath: "M 14 406 Q 420 394 826 406 L 826 492 Q 826 498 818 498 L 22 498 Q 14 498 14 492 Z",
-          grassBadgePos: { x: 752, y: 404 },
-          trayStatusPos: { x: 420, y: 458 }
+          lensLM: "M 318 89.306 A 152 152 0 0 1 318 314.694 A 152 152 0 0 1 318 89.306 Z",
+          lensMR: "M 522 89.306 A 152 152 0 0 1 522 314.694 A 152 152 0 0 1 522 89.306 Z",
+          badges: [{ x: 216, y: 378, label: "左圈" }, { x: 420, y: 378, label: "中圈" }, { x: 624, y: 378, label: "右圈" }],
+          steppers: [
+            { zone: "L",  x: 164, y: 24, color: "#0369a1", isOverlap: false, tx: 164, ty: 64 },
+            { zone: "LM", x: 318, y: 24, color: "#d97706", isOverlap: true,  tx: 318, ty: 94 },
+            { zone: "M",  x: 420, y: 24, color: "#b45309", isOverlap: false, tx: 420, ty: 56 },
+            { zone: "MR", x: 522, y: 24, color: "#d97706", isOverlap: true,  tx: 522, ty: 94 },
+            { zone: "R",  x: 676, y: 24, color: "#be185d", isOverlap: false, tx: 676, ty: 64 }
+          ],
+          overlapLabels: [],
+          shortfallPos: [{ x: 216, y: 74 }, { x: 420, y: 74 }, { x: 624, y: 74 }],
+          onboardTarget: { x: 164, y: 202 },
+          trayYThreshold: 412,
+          trayPath: "M 14 426 Q 420 414 826 426 L 826 514 Q 826 520 818 520 L 22 520 Q 14 520 14 514 Z",
+          grassBadgePos: { x: 752, y: 424 },
+          trayStatusPos: { x: 420, y: 478 }
         }
       };
 
@@ -721,13 +746,13 @@
       function buildCandidateSlotsInZone(zone, count) {
         const L = getLayout(), c = L.circles;
         const centers = isPortrait
-          ? { L: [146, 74], LM: [146, 165], M: [146, 226], MR: [146, 287], R: [146, 378] }
-          : { L: [164, 188], LM: [318, 188], M: [420, 188], MR: [522, 188], R: [676, 188] };
+          ? { L: [118, 78], LM: [118, 182], M: [118, 250], MR: [118, 318], R: [118, 422] }
+          : { L: [164, 202], LM: [318, 202], M: [420, 202], MR: [522, 202], R: [676, 202] };
         const [cx, cy] = centers[zone], isLens = zone === "LM" || zone === "MR";
         const configs = isPortrait
           ? (isLens
-              ? [[26, 19, 12], [22, 17, 10], [19, 15, 8], [16, 13, 6], [14, 11, 5], [12, 10, 4]]
-              : [[32, 28, 18], [26, 23, 14], [21, 19, 11], [17, 16, 8], [14, 13, 6]])
+              ? [[32, 24, 13], [27, 21, 11], [23, 18, 8], [20, 16, 6], [17, 13, 5], [14, 11, 4]]
+              : [[36, 30, 18], [30, 26, 14], [25, 21, 11], [20, 18, 8], [16, 14, 6]])
           : (isLens
               ? [[36, 32, 16], [30, 26, 13], [24, 22, 10], [20, 19, 8], [17, 16, 6]]
               : [[44, 40, 20], [36, 32, 16], [29, 26, 12], [23, 21, 9]]);
@@ -761,12 +786,12 @@
       function getZoneBugScale(zone, count) {
         const base = getLayout().bugScale, isLens = zone === "LM" || zone === "MR";
         if (zone === "tray") {
-          if (isPortrait) return count <= 6 ? 0.94 : count <= 12 ? 0.82 : 0.70;
+          if (isPortrait) return count <= 6 ? 0.94 : count <= 12 ? 0.82 : 0.72;
           return count <= 10 ? 0.94 : count <= 14 ? 0.84 : 0.76;
         }
         if (isPortrait) {
-          if (isLens) { if (count <= 3) return base * 0.88; if (count <= 5) return base * 0.70; if (count <= 8) return base * 0.58; if (count <= 12) return base * 0.48; return base * 0.42; }
-          if (count <= 3) return base * 0.96; if (count <= 5) return base * 0.84; if (count <= 8) return base * 0.72; if (count <= 12) return base * 0.60; return base * 0.52;
+          if (isLens) { if (count <= 3) return base * 0.92; if (count <= 5) return base * 0.76; if (count <= 8) return base * 0.60; if (count <= 12) return base * 0.52; return base * 0.45; }
+          if (count <= 3) return base * 0.98; if (count <= 5) return base * 0.88; if (count <= 8) return base * 0.76; if (count <= 12) return base * 0.64; return base * 0.56;
         } else {
           if (isLens) { if (count <= 3) return base * 0.94; if (count === 4) return base * 0.80; if (count <= 7) return base * 0.70; if (count <= 11) return base * 0.60; return base * 0.50; }
           if (count <= 4) return base * 0.98; if (count <= 7) return base * 0.84; if (count <= 11) return base * 0.72; return base * 0.62;
@@ -780,24 +805,24 @@
           if (isPortrait) {
             if (count <= 6) {
               const step = count <= 1 ? 0 : Math.min(52, 290 / (count - 1)), x0 = 190 - (step * (count - 1)) / 2;
-              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 512]);
+              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 558]);
             } else {
               const topN = Math.ceil(count / 2), botN = count - topN;
               const step1 = Math.min(48, 314 / Math.max(topN - 1, 1)), x01 = 190 - (step1 * (topN - 1)) / 2;
-              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 492]);
+              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 538]);
               const step2 = Math.min(48, 314 / Math.max(botN - 1, 1)), x02 = 190 - (step2 * (botN - 1)) / 2;
-              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 528]);
+              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 576]);
             }
           } else {
             if (count <= 11) {
               const step = count <= 1 ? 0 : Math.min(62, 720 / (count - 1)), x0 = 420 - (step * (count - 1)) / 2;
-              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 454]);
+              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 474]);
             } else {
               const topN = Math.ceil(count / 2), botN = count - topN;
               const step1 = Math.min(68, 720 / Math.max(topN - 1, 1)), x01 = 420 - (step1 * (topN - 1)) / 2;
-              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 436]);
+              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 456]);
               const step2 = Math.min(68, 720 / Math.max(botN - 1, 1)), x02 = 420 - (step2 * (botN - 1)) / 2;
-              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 474]);
+              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 494]);
             }
           }
           return slots;
@@ -805,20 +830,20 @@
         if (count <= 5) {
           if (isPortrait) {
             const p = {
-              L:  { 1: [[146, 74]], 2: [[118, 76], [174, 76]], 3: [[146, 52], [114, 94], [178, 94]], 4: [[118, 56], [174, 56], [114, 98], [178, 98]], 5: [[146, 44], [108, 72], [184, 72], [122, 102], [170, 102]] },
-              LM: { 1: [[146, 165]], 2: [[122, 165], [170, 165]], 3: [[104, 165], [146, 165], [188, 165]], 4: [[108, 157], [134, 174], [159, 157], [184, 174]], 5: [[112, 155], [146, 155], [180, 155], [128, 176], [164, 176]] },
-              M:  { 1: [[146, 226]], 2: [[118, 226], [174, 226]], 3: [[102, 226], [146, 226], [190, 226]], 4: [[92, 226], [128, 226], [164, 226], [200, 226]], 5: [[86, 226], [116, 217], [146, 234], [176, 217], [206, 226]] },
-              MR: { 1: [[146, 287]], 2: [[122, 287], [170, 287]], 3: [[104, 287], [146, 287], [188, 287]], 4: [[108, 279], [134, 296], [159, 279], [184, 296]], 5: [[112, 277], [146, 277], [180, 277], [128, 298], [164, 298]] },
-              R:  { 1: [[146, 378]], 2: [[118, 376], [174, 376]], 3: [[114, 358], [178, 358], [146, 400]], 4: [[114, 354], [178, 354], [118, 396], [174, 396]], 5: [[122, 350], [170, 350], [108, 380], [184, 380], [146, 408]] }
+              L:  { 1: [[118, 78]], 2: [[88, 80], [148, 80]], 3: [[118, 54], [84, 98], [152, 98]], 4: [[88, 58], [148, 58], [84, 102], [152, 102]], 5: [[118, 46], [78, 76], [158, 76], [92, 108], [144, 108]] },
+              LM: { 1: [[118, 182]], 2: [[90, 182], [146, 182]], 3: [[72, 182], [118, 182], [164, 182]], 4: [[76, 172], [104, 193], [132, 172], [160, 193]], 5: [[78, 170], [118, 170], [158, 170], [98, 195], [138, 195]] },
+              M:  { 1: [[118, 250]], 2: [[88, 250], [148, 250]], 3: [[70, 250], [118, 250], [166, 250]], 4: [[58, 250], [98, 250], [138, 250], [178, 250]], 5: [[52, 250], [85, 239], [118, 260], [151, 239], [184, 250]] },
+              MR: { 1: [[118, 318]], 2: [[90, 318], [146, 318]], 3: [[72, 318], [118, 318], [164, 318]], 4: [[76, 308], [104, 329], [132, 308], [160, 329]], 5: [[78, 306], [118, 306], [158, 306], [98, 331], [138, 331]] },
+              R:  { 1: [[118, 422]], 2: [[88, 420], [148, 420]], 3: [[84, 400], [152, 400], [118, 444]], 4: [[84, 396], [152, 396], [88, 440], [148, 440]], 5: [[92, 392], [144, 392], [78, 424], [158, 424], [118, 454]] }
             };
             return p[zone][count];
           } else {
             const p = {
-              L:  { 1: [[170, 188]], 2: [[170, 152], [170, 224]], 3: [[170, 134], [140, 206], [200, 206]], 4: [[142, 150], [198, 150], [142, 224], [198, 224]], 5: [[170, 118], [134, 178], [206, 178], [144, 242], [196, 242]] },
-              LM: { 1: [[318, 188]], 2: [[318, 152], [318, 224]], 3: [[318, 130], [318, 188], [318, 246]], 4: [[318, 122], [318, 166], [318, 210], [318, 254]], 5: [[318, 116], [298, 164], [338, 164], [298, 214], [338, 214]] },
-              M:  { 1: [[420, 188]], 2: [[420, 150], [420, 226]], 3: [[420, 128], [420, 188], [420, 248]], 4: [[420, 104], [420, 160], [420, 216], [420, 272]], 5: [[420, 96], [396, 156], [444, 156], [396, 220], [444, 220]] },
-              MR: { 1: [[522, 188]], 2: [[522, 152], [522, 224]], 3: [[522, 130], [522, 188], [522, 246]], 4: [[522, 122], [522, 166], [522, 210], [522, 254]], 5: [[522, 116], [502, 164], [542, 164], [502, 214], [542, 214]] },
-              R:  { 1: [[670, 188]], 2: [[670, 152], [670, 224]], 3: [[670, 134], [640, 206], [700, 206]], 4: [[642, 150], [698, 150], [642, 224], [698, 224]], 5: [[670, 118], [634, 178], [706, 178], [644, 242], [696, 242]] }
+              L:  { 1: [[170, 202]], 2: [[170, 166], [170, 238]], 3: [[170, 148], [140, 220], [200, 220]], 4: [[142, 164], [198, 164], [142, 238], [198, 238]], 5: [[170, 132], [134, 192], [206, 192], [144, 256], [196, 256]] },
+              LM: { 1: [[318, 202]], 2: [[318, 166], [318, 238]], 3: [[318, 144], [318, 202], [318, 260]], 4: [[318, 136], [318, 180], [318, 224], [318, 268]], 5: [[318, 130], [298, 178], [338, 178], [298, 228], [338, 228]] },
+              M:  { 1: [[420, 202]], 2: [[420, 164], [420, 240]], 3: [[420, 142], [420, 202], [420, 262]], 4: [[420, 118], [420, 174], [420, 230], [420, 286]], 5: [[420, 110], [396, 170], [444, 170], [396, 234], [444, 234]] },
+              MR: { 1: [[522, 202]], 2: [[522, 166], [522, 238]], 3: [[522, 144], [522, 202], [522, 260]], 4: [[522, 136], [522, 180], [522, 224], [522, 268]], 5: [[522, 130], [502, 178], [542, 178], [502, 228], [542, 228]] },
+              R:  { 1: [[670, 202]], 2: [[670, 166], [670, 238]], 3: [[670, 148], [640, 220], [700, 220]], 4: [[642, 164], [698, 164], [642, 238], [698, 238]], 5: [[670, 132], [634, 192], [706, 192], [644, 256], [696, 256]] }
             };
             return p[zone][count];
           }
@@ -889,7 +914,7 @@
       const pondSection = document.getElementById("pondSection"), backToPondBtn = document.getElementById("backToPondBtn");
       const svg = document.getElementById("gameSvg"), waterBg = document.getElementById("waterBg"), decorLayer = document.getElementById("decorLayer");
       const lilyVeinsLayer = document.getElementById("lilyVeinsLayer"), rippleLayer = document.getElementById("rippleLayer");
-      const ladybugsLayer = document.getElementById("ladybugsLayer"), selectedActionLayer = document.getElementById("selectedActionLayer");
+      const ladybugsLayer = document.getElementById("ladybugsLayer"), zoneSteppersLayer = document.getElementById("zoneSteppersLayer"), selectedActionLayer = document.getElementById("selectedActionLayer");
       const zoneHoverLayer = document.getElementById("zoneHoverLayer"), hintOverlay = document.getElementById("hintOverlay");
       const zoneLabelsLayer = document.getElementById("zoneLabelsLayer"), onboardingLayer = document.getElementById("onboardingLayer");
       const countNumbersLayer = document.getElementById("countNumbersLayer"), confettiLayer = document.getElementById("confettiLayer");
@@ -1019,11 +1044,25 @@
         svg.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`); svg.style.aspectRatio = `${L.w} / ${L.h}`;
         waterBg.setAttribute("width", L.w); waterBg.setAttribute("height", L.h);
         L.circles.forEach((c, i) => {
-          [document.getElementById(`circle${i + 1}Fill`), document.getElementById(`circle${i + 1}Ring`)].forEach((el) => {
+          const idx = i + 1;
+          [document.getElementById(`circle${idx}Fill`), document.getElementById(`circle${idx}Ring`)].forEach((el) => {
             el.setAttribute("cx", c.cx); el.setAttribute("cy", c.cy); el.setAttribute("r", c.r);
           });
-          document.getElementById(`badgeC${i + 1}`).setAttribute("transform", `translate(${L.badges[i].x}, ${L.badges[i].y})`);
-          document.getElementById(`labelC${i + 1}Text`).textContent = L.badges[i].label;
+          document.getElementById(`badgeC${idx}`).setAttribute("transform", `translate(${L.badges[i].x}, ${L.badges[i].y})`);
+          const rect = document.getElementById(`badgeC${idx}Rect`), lbl = document.getElementById(`labelC${idx}Text`);
+          const dot = document.getElementById(`badgeC${idx}Dot`), cnt = document.getElementById(`countC${idx}Text`);
+          lbl.textContent = L.badges[i].label;
+          if (isPortrait) {
+            rect.setAttribute("x", "-32"); rect.setAttribute("y", "-22"); rect.setAttribute("width", "64"); rect.setAttribute("height", "44"); rect.setAttribute("rx", "14");
+            lbl.setAttribute("x", "0"); lbl.setAttribute("y", "-7"); lbl.setAttribute("font-size", "10.5");
+            dot.setAttribute("cx", "0"); dot.setAttribute("cy", "9"); dot.setAttribute("r", "11");
+            cnt.setAttribute("x", "0"); cnt.setAttribute("y", "13.5"); cnt.setAttribute("font-size", "14");
+          } else {
+            rect.setAttribute("x", "-48"); rect.setAttribute("y", "-21"); rect.setAttribute("width", "96"); rect.setAttribute("height", "42"); rect.setAttribute("rx", "21");
+            lbl.setAttribute("x", "-18"); lbl.setAttribute("y", "5"); lbl.setAttribute("font-size", "13");
+            dot.setAttribute("cx", "24"); dot.setAttribute("cy", "0"); dot.setAttribute("r", "14.5");
+            cnt.setAttribute("x", "24"); cnt.setAttribute("y", "5.5"); cnt.setAttribute("font-size", "16");
+          }
         });
         document.getElementById("lensLMPath").setAttribute("d", L.lensLM); document.getElementById("lensMRPath").setAttribute("d", L.lensMR);
         trayBgPath.setAttribute("d", L.trayPath);
@@ -1031,12 +1070,116 @@
         trayStatusText.setAttribute("x", L.trayStatusPos.x); trayStatusText.setAttribute("y", L.trayStatusPos.y);
 
         renderLilyVeins();
-        // Clean blooming pink lotus flowers in clear corners (zero muddy ovals!)
+        // Clean blooming pink lotus flowers in clear corners (zero collisions with enlarged circles or steppers!)
         decorLayer.innerHTML = isPortrait
-          ? renderLotusFlower(34, 34, 0.9) + renderLotusFlower(344, 424, 0.85)
-          : renderLotusFlower(44, 42, 1.0) + renderLotusFlower(796, 48, 0.95) + renderLotusFlower(44, 360, 0.85);
+          ? renderLotusFlower(24, 24, 0.85) + renderLotusFlower(24, 476, 0.8)
+          : renderLotusFlower(44, 52, 0.95) + renderLotusFlower(796, 54, 0.9) + renderLotusFlower(44, 370, 0.85);
 
-        renderOnboardingCue(); renderZoneLabelsAndCoachOverlay(); layoutAllZones(); syncBugsDOM();
+        renderZoneSteppers(); renderOnboardingCue(); renderZoneLabelsAndCoachOverlay(); layoutAllZones(); syncBugsDOM();
+      }
+
+      function handleZoneStep(zone, delta) {
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
+        selectedBugId = null;
+        if (delta > 0) {
+          const trayBug = bugs.find((b) => b.zone === "tray");
+          if (trayBug) {
+            placeBugInZone(trayBug, zone);
+          } else {
+            SFX.tryAgain();
+            shakeElement(grassCountBadge);
+            setFeedback("🌿", "草地空囉！先按「−」把一隻瓢蟲收進草地再放！");
+          }
+        } else {
+          const zoneBug = [...bugs].reverse().find((b) => b.zone === zone);
+          if (zoneBug) {
+            placeBugInZone(zoneBug, "tray");
+          } else {
+            SFX.dropTray();
+          }
+        }
+      }
+
+      function renderZoneSteppers() {
+        zoneSteppersLayer.innerHTML = "";
+        const L = getLayout(), ns = "http://www.w3.org/2000/svg";
+        const pw = isPortrait ? 64 : 74, ph = 30, halfW = pw / 2;
+        L.steppers.forEach((st) => {
+          const g = document.createElementNS(ns, "g");
+          g.setAttribute("class", "zone-stepper");
+          g.dataset.zone = st.zone;
+
+          // Subtle dashed connector pointing straight into its exact zone!
+          const line = document.createElementNS(ns, "line");
+          if (isPortrait) {
+            line.setAttribute("x1", st.x - halfW); line.setAttribute("y1", st.y);
+            line.setAttribute("x2", st.tx); line.setAttribute("y2", st.ty);
+          } else {
+            line.setAttribute("x1", st.x); line.setAttribute("y1", st.y + ph / 2);
+            line.setAttribute("x2", st.tx); line.setAttribute("y2", st.ty);
+          }
+          line.setAttribute("stroke", st.color);
+          line.setAttribute("stroke-width", st.isOverlap ? "2" : "1.5");
+          line.setAttribute("stroke-dasharray", "3 2.5");
+          line.setAttribute("opacity", st.isOverlap ? "0.8" : "0.5");
+          line.setAttribute("pointer-events", "none");
+          g.appendChild(line);
+
+          // Golden crown ×2 micro-label for overlap zones (LM / MR)
+          if (st.isOverlap) {
+            const tagG = document.createElementNS(ns, "g");
+            tagG.setAttribute("pointer-events", "none");
+            const tx = st.x, ty = isPortrait ? st.y - 23 : st.y + 27;
+            tagG.setAttribute("transform", `translate(${tx}, ${ty})`);
+            tagG.innerHTML = `<rect x="-24" y="-8" width="48" height="16" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/><text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">👑×2</text>`;
+            g.appendChild(tagG);
+          }
+
+          // Main [ − | + ] capsule
+          const pill = document.createElementNS(ns, "g");
+          pill.setAttribute("transform", `translate(${st.x}, ${st.y})`);
+          const fillBg = st.isOverlap ? "#fffbeb" : "#ffffff";
+          const plusTint = st.isOverlap ? "#fef08a" : "#d1fae5";
+          pill.innerHTML = `
+            <rect x="${-halfW}" y="${-ph / 2}" width="${pw}" height="${ph}" rx="15" fill="${fillBg}" stroke="${st.color}" stroke-width="2" filter="url(#softShadow)"/>
+            <path d="M 0 ${-ph / 2 + 1} L ${halfW - 14} ${-ph / 2 + 1} A 14 14 0 0 1 ${halfW - 14} ${ph / 2 - 1} L 0 ${ph / 2 - 1} Z" fill="${plusTint}" opacity="0.72" pointer-events="none"/>
+            <line x1="0" y1="${-ph / 2 + 4}" x2="0" y2="${ph / 2 - 4}" stroke="${st.color}" stroke-width="1.2" opacity="0.35" pointer-events="none"/>
+          `;
+
+          // Minus button (expanded invisible hit rect for effortless finger taps)
+          const subBtn = document.createElementNS(ns, "g");
+          subBtn.setAttribute("class", "stepper-btn stepper-sub");
+          subBtn.setAttribute("role", "button");
+          subBtn.setAttribute("aria-label", `從這區拿回一隻瓢蟲`);
+          subBtn.innerHTML = `<rect x="${-halfW - 3}" y="${-ph / 2 - 4}" width="${halfW + 3}" height="${ph + 8}" fill="transparent"/><text x="${-halfW / 2}" y="5.5" text-anchor="middle" font-size="18" font-weight="900" fill="${st.color}" pointer-events="none">−</text>`;
+          subBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); lastBugInteractionAt = Date.now(); });
+          subBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); lastBugInteractionAt = Date.now(); handleZoneStep(st.zone, -1); });
+
+          // Plus button (expanded invisible hit rect for effortless finger taps)
+          const addBtn = document.createElementNS(ns, "g");
+          addBtn.setAttribute("class", "stepper-btn stepper-add");
+          addBtn.setAttribute("role", "button");
+          addBtn.setAttribute("aria-label", `放一隻瓢蟲到這區`);
+          addBtn.innerHTML = `<rect x="0" y="${-ph / 2 - 4}" width="${halfW + 3}" height="${ph + 8}" fill="transparent"/><text x="${halfW / 2}" y="5.5" text-anchor="middle" font-size="18" font-weight="900" fill="#047857" pointer-events="none">+</text>`;
+          addBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); lastBugInteractionAt = Date.now(); });
+          addBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); lastBugInteractionAt = Date.now(); handleZoneStep(st.zone, 1); });
+
+          pill.appendChild(subBtn);
+          pill.appendChild(addBtn);
+          g.appendChild(pill);
+          zoneSteppersLayer.appendChild(g);
+        });
+        updateZoneSteppersState();
+      }
+
+      function updateZoneSteppersState() {
+        const { z } = getCounts();
+        zoneSteppersLayer.querySelectorAll(".zone-stepper").forEach((g) => {
+          const zn = g.dataset.zone;
+          const sub = g.querySelector(".stepper-sub"), add = g.querySelector(".stepper-add");
+          if (sub) sub.setAttribute("opacity", z[zn] > 0 ? "1" : "0.32");
+          if (add) add.setAttribute("opacity", z.tray > 0 ? "1" : "0.32");
+        });
       }
 
       // Clean, zero-stray-lines onboarding cue: gentle pulsing ring + friendly pill inside 1st lily pad!
@@ -1223,7 +1366,8 @@
             const pos = L.shortfallPos[i], g = document.createElementNS(ns, "g");
             g.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
             const ok = diff === 0, bg = ok ? "#10b981" : diff > 0 ? "#4f46e5" : "#e11d48", txt = ok ? "滿了 ✓" : diff > 0 ? `再放 +${diff}` : `多了 ${-diff}`;
-            g.innerHTML = `<rect x="-38" y="-11" width="76" height="22" rx="11" fill="${bg}" opacity="0.95"/><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${txt}</text>`;
+            const sw = isPortrait ? 64 : 76, sf = isPortrait ? 10.5 : 11.5;
+            g.innerHTML = `<rect x="${-sw / 2}" y="-11" width="${sw}" height="22" rx="11" fill="${bg}" opacity="0.95"/><text x="0" y="4" text-anchor="middle" font-size="${sf}" font-weight="800" fill="#ffffff">${txt}</text>`;
             zoneLabelsLayer.appendChild(g);
           });
         }
@@ -1450,6 +1594,7 @@
           document.getElementById(`badgeC${i}Rect`).setAttribute("fill", happy ? "#ecfdf5" : "#ffffff");
         });
         updateTrayStatusText();
+        updateZoneSteppersState();
       }
 
       function renderZoneHover(zone) {
@@ -1622,7 +1767,7 @@
       }
 
       svg.addEventListener("pointerdown", (e) => {
-        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer")) {
+        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer") || e.target.closest("#zoneSteppersLayer")) {
           svgTapStart = null;
           return;
         }
@@ -1631,7 +1776,7 @@
 
       svg.addEventListener("click", (e) => {
         if (Date.now() - lastBugInteractionAt < 250) return;
-        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer")) return;
+        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer") || e.target.closest("#zoneSteppersLayer")) return;
         if (svgTapStart) {
           const movedDist = Math.hypot(e.clientX - svgTapStart.x, e.clientY - svgTapStart.y);
           const scrolledDist = Math.abs(window.scrollY - svgTapStart.scrollY);
