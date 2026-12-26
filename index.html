@@ -108,8 +108,18 @@
       50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.34), 0 0 36px 8px rgba(250, 204, 21, 0.55); }
     }
     @keyframes tealGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.4), 0 18px 28px -10px rgba(13, 148, 136, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.25), 0 0 22px 4px rgba(45, 212, 191, 0.35); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5), 0 20px 32px -8px rgba(13, 148, 136, 0.42); }
+      50% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0.32), 0 0 30px 6px rgba(45, 212, 191, 0.48); }
+    }
+    @keyframes medalBurst {
+      0% { transform: scale(0.25) rotate(-18deg); opacity: 0; }
+      55% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+      78% { transform: scale(0.95) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
     }
     @keyframes stampSlam {
       0% { transform: scale(1.6) rotate(-7deg); opacity: 0; }
@@ -138,6 +148,9 @@
     .ladybug-dance {
       animation: happyDance 550ms ease-in-out 2;
     }
+    .ladybug-dance-sub {
+      animation: happyDance 500ms ease-in-out 3;
+    }
     .ladybug-dance-grand {
       animation: happyDance 480ms ease-in-out 4;
     }
@@ -145,7 +158,14 @@
       animation: goldGlow 1.4s ease-in-out infinite;
     }
     .sub-glow {
-      animation: tealGlow 1.7s ease-in-out infinite;
+      animation: tealGlow 1.45s ease-in-out infinite;
+    }
+    .medal-burst {
+      animation: medalBurst 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ribbon-shine {
+      background-size: 200% 100%;
+      animation: shimmerSweep 2.4s linear infinite;
     }
     .stamp-slam {
       animation: stampSlam 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards, stampGlow 1.8s ease-in-out 0.42s infinite;
@@ -1737,21 +1757,40 @@
       }
 
       function buildSubZoneMedalSVG(k) {
-        return `<svg class="w-16 h-16 sm:w-[76px] sm:h-[76px]" viewBox="0 0 84 84" aria-hidden="true">
-          <!-- Dual fluttering teal/cyan ribbons -->
-          <polygon points="28,46 18,78 31,71 39,79 44,50" fill="#0d9488" stroke="#115e59" stroke-width="2" stroke-linejoin="round"/>
-          <polygon points="56,46 66,78 53,71 45,79 40,50" fill="#0284c7" stroke="#075985" stroke-width="2" stroke-linejoin="round"/>
-          <!-- Outer scalloped silver-teal medal rim -->
-          <circle cx="42" cy="34" r="24" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
-          <circle cx="42" cy="34" r="19" fill="#14b8a6" stroke="#ffffff" stroke-width="2"/>
-          <!-- Crisp star + k badge -->
-          <path d="M 42 18 L 45.2 25.5 L 53.3 26.2 L 47.1 31.4 L 49 39.2 L 42 35 L 35 39.2 L 36.9 31.4 L 30.7 26.2 L 38.8 25.5 Z" fill="#fef08a" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
-          <rect x="24" y="38" width="36" height="13" rx="6.5" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="42" y="47.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f766e">每圈 ${k}</text>
-          <!-- Sparkles -->
-          <text x="12" y="20" font-size="11">✨</text>
-          <text x="64" y="22" font-size="11">✨</text>
-        </svg>`;
+        return `<div class="relative flex items-center justify-center w-24 h-20 sm:w-28 sm:h-24">
+          <!-- Rotating sky-blue & gold sparkle halo -->
+          <svg class="sunburst-spin absolute inset-0 w-full h-full opacity-55" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#38bdf8">
+              <polygon points="50,50 46,4 54,4"/><polygon points="50,50 46,4 54,4" transform="rotate(45 50 50)"/>
+              <polygon points="50,50 46,4 54,4" transform="rotate(90 50 50)"/><polygon points="50,50 46,4 54,4" transform="rotate(135 50 50)"/>
+              <polygon points="50,50 46,4 54,4" transform="rotate(180 50 50)"/><polygon points="50,50 46,4 54,4" transform="rotate(225 50 50)"/>
+              <polygon points="50,50 46,4 54,4" transform="rotate(270 50 50)"/><polygon points="50,50 46,4 54,4" transform="rotate(315 50 50)"/>
+            </g>
+            <g fill="#facc15" opacity="0.85">
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(22.5 50 50)"/>
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(112.5 50 50)"/>
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(202.5 50 50)"/>
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(292.5 50 50)"/>
+            </g>
+          </svg>
+          <!-- Bouncing Gold-Rimmed Sapphire Medal SVG -->
+          <svg class="medal-burst relative z-10 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 92 92" aria-hidden="true">
+            <!-- Dual fluttering sapphire & cyan ribbons -->
+            <polygon points="30,50 18,86 33,78 42,87 48,54" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="62,50 74,86 59,78 50,87 44,54" fill="#0d9488" stroke="#115e59" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Outer radiant gold medal rim -->
+            <circle cx="46" cy="36" r="27" fill="#fef08a" stroke="#d97706" stroke-width="3.2"/>
+            <circle cx="46" cy="36" r="21.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.2"/>
+            <!-- Bright star emblem -->
+            <path d="M 46 18 L 49.8 26.8 L 59.3 27.6 L 52 33.8 L 54.3 43 L 46 38 L 37.7 43 L 40 33.8 L 32.7 27.6 L 42.2 26.8 Z" fill="#fde047" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- Crisp target pill -->
+            <rect x="25" y="41" width="42" height="15" rx="7.5" fill="#ffffff" stroke="#0369a1" stroke-width="1.8"/>
+            <text x="46" y="51.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0369a1">每圈 ${k} ✓</text>
+            <!-- Twin sparkles -->
+            <text x="10" y="20" font-size="13">✨</text>
+            <text x="72" y="22" font-size="13">⭐</text>
+          </svg>
+        </div>`;
       }
 
       function buildGrandTrophyHeroSVG(total) {
@@ -1768,7 +1807,7 @@
             </g>
           </svg>
           <!-- Giant Golden Trophy Cup + Smiling Crowned Frog King -->
-          <svg class="relative z-10 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 96 88" aria-hidden="true">
+          <svg class="medal-burst relative z-10 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 96 88" aria-hidden="true">
             <!-- Trophy handles -->
             <path d="M 27 26 C 14 26 14 46 28 48" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
             <path d="M 69 26 C 82 26 82 46 68 48" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
@@ -1799,7 +1838,7 @@
         return `<div class="flex flex-wrap justify-center gap-1">${zones.map((sz) => {
           const f = getSolutionsForK(lv, sz.k).length, done = f >= sz.total;
           const cls = done
-            ? (goldStyle ? "bg-amber-500/22 border-amber-500/55 text-[var(--foreground)]" : "bg-teal-500/20 border-teal-500/50 text-[var(--foreground)]")
+            ? (goldStyle ? "bg-amber-500/22 border-amber-500/55 text-[var(--foreground)]" : "bg-sky-500/20 border-sky-500/55 text-[var(--foreground)]")
             : "bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]";
           return `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${cls}">${done ? "✅" : "👉"} 每圈${sz.k} (${f}/${sz.total})</span>`;
         }).join("")}</div>`;
@@ -1833,10 +1872,10 @@
 
         renderLevelTabs(); updateMissionHeader(); renderSolutionsBook(); updateCoachUI();
 
-        // Synchronized ladybug victory dance (extra long for Grand Clear!)
-        const danceClass = (isNew && allFound) ? "ladybug-dance-grand" : "ladybug-dance";
+        // Synchronized ladybug victory dance (2x normal -> 3x sub-clear -> 4x grand clear!)
+        const danceClass = (isNew && allFound) ? "ladybug-dance-grand" : (isNew && subDone) ? "ladybug-dance-sub" : "ladybug-dance";
         ladybugsLayer.querySelectorAll(".bug-inner").forEach((inner) => {
-          inner.classList.remove("ladybug-dance", "ladybug-dance-grand");
+          inner.classList.remove("ladybug-dance", "ladybug-dance-sub", "ladybug-dance-grand");
           void inner.offsetWidth;
           inner.classList.add(danceClass);
         });
@@ -1845,12 +1884,16 @@
 
         if (isNew) {
           if (allFound) {
-            // TIER 3: GRAND ALL-ZONES GOLDEN SUNBURST TROPHY STAGE (大破關!)
+            // TIER 3: GRAND ALL-ZONES GOLDEN SUNBURST TROPHY STAGE (大破關! 5x)
             hideStickerToast();
             SFX.grandMaster(); launchConfetti("grand");
+            getLayout().circles.forEach((c, idx) => {
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#facc15"), idx * 70);
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#f59e0b"), 260 + idx * 70);
+            });
             victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-amber-950/65 backdrop-blur-sm";
             victoryModalCard.className = `${baseModalCls} border-amber-400 master-glow`;
-            victoryRibbonBanner.className = "px-3 py-1.5 text-xs font-black tracking-wider text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400";
+            victoryRibbonBanner.className = "ribbon-shine px-3 py-1.5 text-xs font-black tracking-wider text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400";
             victoryRibbonBanner.textContent = "👑 池塘大滿貫 · GRAND CLEAR 👑";
             victoryHeroSlot.innerHTML = buildGrandTrophyHeroSVG(lv.total);
             victoryStars.textContent = "🏆 ⭐⭐⭐ 🏆";
@@ -1879,23 +1922,28 @@
             victoryModal.classList.remove("hidden");
             setFeedback("🏆", `大破關！${lv.total} 隻全部 ${totalPossible} 種都收齊囉！`, true);
           } else if (subDone) {
-            // TIER 2: SUB-ZONE TEAL MEDAL AWARD MODAL (小破關!)
+            // TIER 2: SUB-ZONE SAPPHIRE-GOLD MEDAL CEREMONY (小破關! 2.5x)
             hideStickerToast();
             SFX.subZoneClear(); launchConfetti("sub");
-            victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-teal-950/45 backdrop-blur-[2px]";
-            victoryModalCard.className = `${baseModalCls} border-teal-500 sub-glow`;
-            victoryRibbonBanner.className = "px-3 py-1.5 text-xs font-black tracking-wider text-white bg-gradient-to-r from-teal-600 via-cyan-500 to-teal-600";
-            victoryRibbonBanner.textContent = "🏅 小區獎章解鎖 · MINI CLEAR";
+            // Double celebratory ripples (sky blue + gold) across all 3 lily pads!
+            getLayout().circles.forEach((c, idx) => {
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#38bdf8"), idx * 65);
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#facc15"), 230 + idx * 65);
+            });
+            victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-sky-950/50 backdrop-blur-[2px]";
+            victoryModalCard.className = `${baseModalCls} border-sky-400 sub-glow`;
+            victoryRibbonBanner.className = "ribbon-shine px-3 py-1.5 text-xs font-black tracking-wider text-white bg-gradient-to-r from-sky-600 via-teal-400 to-sky-600";
+            victoryRibbonBanner.textContent = "🏅 小區全破 · MINI CLEAR! 🏅";
             victoryHeroSlot.innerHTML = buildSubZoneMedalSVG(c1);
-            victoryStars.textContent = "✨ 🏅 ✨";
-            victoryTitle.className = "text-base sm:text-lg font-black text-teal-600";
-            victoryTitle.textContent = `小破關！「每圈 ${c1} 隻」全收齊！`;
+            victoryStars.textContent = "🎉 🏅 ⭐⭐⭐ 🏅 🎉";
+            victoryTitle.className = "text-base sm:text-lg font-black text-sky-600";
+            victoryTitle.textContent = `🎊 小破關！「每圈 ${c1} 隻」全收齊！`;
             const targetNext = nextUnfinished || subZones[0];
             const nextRem = targetNext.total - getSolutionsForK(lv, targetNext.k).length;
-            victorySubtitle.textContent = `完成「每圈 ${c1} 隻」（${subTotal}/${subTotal}），再去挑戰其他小區吧！`;
+            victorySubtitle.textContent = `恭喜解鎖「每圈 ${c1} 隻」獎章（${subTotal}/${subTotal}），再去拿下其他小區吧！`;
             victoryStampPreview.innerHTML = buildSubZoneSummaryChips(lv, false);
 
-            victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-md active:scale-95 transition";
+            victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 hover:opacity-95 text-white shadow-md active:scale-95 transition";
             victoryPrimaryBtn.textContent = `🔥 挑戰「每圈 ${targetNext.k} 隻」（剩 ${nextRem} 張）`;
             victoryPrimaryAction = () => { stayOnLevelAfterWin(); };
 
@@ -1906,10 +1954,9 @@
             victoryModal.classList.remove("hidden");
             setFeedback("🏅", `小破關！「每圈 ${c1} 隻」全收齊，接著挑戰「每圈 ${targetNext.k} 隻」！`, true);
           } else {
-            // TIER 1: JUICY CENTER-STAGE RUBBER-STAMP STICKER POP (Bright pond + ripples + stamp slam!)
+            // TIER 1: CRISP CENTER-STAGE RUBBER-STAMP STICKER POP (1x — snappy & bright!)
             victoryModal.classList.add("hidden");
             SFX.win(); launchConfetti("normal");
-            // Simultaneous celebratory ripple burst on all 3 lily pads!
             getLayout().circles.forEach((c, idx) => {
               setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#10b981"), idx * 75);
             });
@@ -1944,30 +1991,30 @@
         const myToken = ++confettiToken;
         confettiLayer.innerHTML = "";
         const isGrand = mode === "grand", isSub = mode === "sub";
-        const L = getLayout(), colors = isGrand ? ["#f59e0b", "#facc15", "#fde047", "#ef4444", "#f472b6", "#38bdf8"] : isSub ? ["#0d9488", "#2dd4bf", "#38bdf8", "#facc15", "#a7f3d0"] : ["#10b981", "#34d399", "#facc15", "#38bdf8", "#f472b6"], ns = "http://www.w3.org/2000/svg";
-        const count = isGrand ? 80 : isSub ? 56 : 44;
+        const L = getLayout(), colors = isGrand ? ["#f59e0b", "#facc15", "#fde047", "#ef4444", "#f472b6", "#38bdf8", "#a855f7"] : isSub ? ["#0ea5e9", "#38bdf8", "#14b8a6", "#facc15", "#f472b6", "#a78bfa"] : ["#10b981", "#34d399", "#facc15", "#38bdf8"], ns = "http://www.w3.org/2000/svg";
+        const count = isGrand ? 105 : isSub ? 74 : 30;
         for (let i = 0; i < count; i++) {
           const rect = document.createElementNS(ns, "rect");
           rect.setAttribute("x", 16 + Math.random() * (L.w - 32)); rect.setAttribute("y", 4 + Math.random() * 44);
-          rect.setAttribute("width", (isGrand ? 8 : 7) + Math.random() * 5.5); rect.setAttribute("height", (isGrand ? 8 : 7) + Math.random() * 5.5); rect.setAttribute("rx", 2.5);
+          rect.setAttribute("width", (isGrand ? 8.5 : isSub ? 7.5 : 6.5) + Math.random() * 5.5); rect.setAttribute("height", (isGrand ? 8.5 : isSub ? 7.5 : 6.5) + Math.random() * 5.5); rect.setAttribute("rx", 2.5);
           rect.setAttribute("fill", colors[i % colors.length]);
-          const dur = isGrand ? 1.3 + Math.random() * 1.2 : isSub ? 1.15 + Math.random() * 0.9 : 1.05 + Math.random() * 0.85;
-          const del = isGrand ? Math.random() * 0.85 : isSub ? Math.random() * 0.45 : Math.random() * 0.3;
+          const dur = isGrand ? 1.35 + Math.random() * 1.25 : isSub ? 1.2 + Math.random() * 1.0 : 1.0 + Math.random() * 0.75;
+          const del = isGrand ? Math.random() * 0.95 : isSub ? Math.random() * 0.65 : Math.random() * 0.25;
           rect.style.animation = `confettiFall ${dur.toFixed(2)}s ease-out forwards`; rect.style.animationDelay = `${del.toFixed(2)}s`;
           confettiLayer.appendChild(rect);
         }
-        const icons = isGrand ? ["⭐", "👑", "🏆", "✨"] : isSub ? ["🏅", "💎", "✨"] : ["✨", "🎉", "⭐"];
-        const iconCount = isGrand ? 16 : isSub ? 10 : 7;
+        const icons = isGrand ? ["🏆", "👑", "⭐", "🎆", "✨"] : isSub ? ["🏅", "🎉", "💎", "⭐", "✨"] : ["✨", "⭐"];
+        const iconCount = isGrand ? 22 : isSub ? 14 : 5;
         for (let i = 0; i < iconCount; i++) {
           const t = document.createElementNS(ns, "text");
           t.setAttribute("x", 24 + Math.random() * (L.w - 48)); t.setAttribute("y", 10 + Math.random() * 36);
-          t.setAttribute("font-size", (isGrand ? 16 : 14) + Math.floor(Math.random() * 6)); t.setAttribute("text-anchor", "middle");
+          t.setAttribute("font-size", (isGrand ? 17 : isSub ? 15 : 13) + Math.floor(Math.random() * 6)); t.setAttribute("text-anchor", "middle");
           t.textContent = icons[i % icons.length];
-          t.style.animation = `confettiFall ${(1.3 + Math.random() * 1.0).toFixed(2)}s ease-out forwards`;
-          t.style.animationDelay = `${(Math.random() * (isGrand ? 0.9 : 0.45)).toFixed(2)}s`;
+          t.style.animation = `confettiFall ${(1.35 + Math.random() * 1.05).toFixed(2)}s ease-out forwards`;
+          t.style.animationDelay = `${(Math.random() * (isGrand ? 0.95 : isSub ? 0.6 : 0.3)).toFixed(2)}s`;
           confettiLayer.appendChild(t);
         }
-        setTimeout(() => { if (myToken === confettiToken) confettiLayer.innerHTML = ""; }, isGrand ? 3600 : isSub ? 2800 : 2300);
+        setTimeout(() => { if (myToken === confettiToken) confettiLayer.innerHTML = ""; }, isGrand ? 3800 : isSub ? 3100 : 2100);
       }
 
       // ============================================================
