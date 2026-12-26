@@ -695,23 +695,23 @@
         portrait: {
           w: 380, h: 604, bugScale: 1.0,
           circles: [
-            { id: 1, cx: 118, cy: 114, r: 104, color: "#0369a1", name: "上荷葉" },
-            { id: 2, cx: 118, cy: 250, r: 104, color: "#b45309", name: "中荷葉" },
-            { id: 3, cx: 118, cy: 386, r: 104, color: "#be185d", name: "下荷葉" }
+            { id: 1, cx: 186, cy: 114, r: 104, color: "#0369a1", name: "上荷葉" },
+            { id: 2, cx: 186, cy: 250, r: 104, color: "#b45309", name: "中荷葉" },
+            { id: 3, cx: 186, cy: 386, r: 104, color: "#be185d", name: "下荷葉" }
           ],
-          lensLM: "M 39.31 182 A 104 104 0 0 1 196.69 182 A 104 104 0 0 1 39.31 182 Z",
-          lensMR: "M 39.31 318 A 104 104 0 0 1 196.69 318 A 104 104 0 0 1 39.31 318 Z",
-          badges: [{ x: 342, y: 82, label: "上圈" }, { x: 342, y: 250, label: "中圈" }, { x: 342, y: 418, label: "下圈" }],
+          lensLM: "M 107.31 182 A 104 104 0 0 1 264.69 182 A 104 104 0 0 1 107.31 182 Z",
+          lensMR: "M 107.31 318 A 104 104 0 0 1 264.69 318 A 104 104 0 0 1 107.31 318 Z",
+          badges: [{ x: 35, y: 82, label: "上圈" }, { x: 35, y: 250, label: "中圈" }, { x: 35, y: 418, label: "下圈" }],
           steppers: [
-            { zone: "L",  x: 266, y: 82,  color: "#0369a1", isOverlap: false, tx: 221, ty: 82  },
-            { zone: "LM", x: 266, y: 182, color: "#d97706", isOverlap: true,  tx: 201, ty: 182 },
-            { zone: "M",  x: 266, y: 250, color: "#b45309", isOverlap: false, tx: 225, ty: 250 },
-            { zone: "MR", x: 266, y: 318, color: "#d97706", isOverlap: true,  tx: 201, ty: 318 },
-            { zone: "R",  x: 266, y: 418, color: "#be185d", isOverlap: false, tx: 221, ty: 418 }
+            { zone: "L",  x: 342, y: 82,  color: "#0369a1", isOverlap: false, tx: 289, ty: 82  },
+            { zone: "LM", x: 342, y: 182, color: "#d97706", isOverlap: true,  tx: 269, ty: 182 },
+            { zone: "M",  x: 342, y: 250, color: "#b45309", isOverlap: false, tx: 294, ty: 250 },
+            { zone: "MR", x: 342, y: 318, color: "#d97706", isOverlap: true,  tx: 269, ty: 318 },
+            { zone: "R",  x: 342, y: 418, color: "#be185d", isOverlap: false, tx: 289, ty: 418 }
           ],
           overlapLabels: [],
-          shortfallPos: [{ x: 342, y: 118 }, { x: 342, y: 286 }, { x: 342, y: 454 }],
-          onboardTarget: { x: 118, y: 82 },
+          shortfallPos: [{ x: 35, y: 118 }, { x: 35, y: 286 }, { x: 35, y: 454 }],
+          onboardTarget: { x: 186, y: 82 },
           trayYThreshold: 498,
           trayPath: "M 10 508 Q 190 498 370 508 L 370 594 Q 370 600 362 600 L 18 600 Q 10 600 10 594 Z",
           grassBadgePos: { x: 190, y: 504 },
@@ -752,7 +752,7 @@
       function buildCandidateSlotsInZone(zone, count) {
         const L = getLayout(), c = L.circles;
         const centers = isPortrait
-          ? { L: [118, 78], LM: [118, 182], M: [118, 250], MR: [118, 318], R: [118, 422] }
+          ? { L: [186, 78], LM: [186, 182], M: [186, 250], MR: [186, 318], R: [186, 422] }
           : { L: [164, 202], LM: [318, 202], M: [420, 202], MR: [522, 202], R: [676, 202] };
         const [cx, cy] = centers[zone], isLens = zone === "LM" || zone === "MR";
         const configs = isPortrait
@@ -836,11 +836,11 @@
         if (count <= 5) {
           if (isPortrait) {
             const p = {
-              L:  { 1: [[118, 78]], 2: [[88, 80], [148, 80]], 3: [[118, 54], [84, 98], [152, 98]], 4: [[88, 58], [148, 58], [84, 102], [152, 102]], 5: [[118, 46], [78, 76], [158, 76], [92, 108], [144, 108]] },
-              LM: { 1: [[118, 182]], 2: [[90, 182], [146, 182]], 3: [[72, 182], [118, 182], [164, 182]], 4: [[76, 172], [104, 193], [132, 172], [160, 193]], 5: [[78, 170], [118, 170], [158, 170], [98, 195], [138, 195]] },
-              M:  { 1: [[118, 250]], 2: [[88, 250], [148, 250]], 3: [[70, 250], [118, 250], [166, 250]], 4: [[58, 250], [98, 250], [138, 250], [178, 250]], 5: [[52, 250], [85, 239], [118, 260], [151, 239], [184, 250]] },
-              MR: { 1: [[118, 318]], 2: [[90, 318], [146, 318]], 3: [[72, 318], [118, 318], [164, 318]], 4: [[76, 308], [104, 329], [132, 308], [160, 329]], 5: [[78, 306], [118, 306], [158, 306], [98, 331], [138, 331]] },
-              R:  { 1: [[118, 422]], 2: [[88, 420], [148, 420]], 3: [[84, 400], [152, 400], [118, 444]], 4: [[84, 396], [152, 396], [88, 440], [148, 440]], 5: [[92, 392], [144, 392], [78, 424], [158, 424], [118, 454]] }
+              L:  { 1: [[186, 78]], 2: [[156, 80], [216, 80]], 3: [[186, 54], [152, 98], [220, 98]], 4: [[156, 58], [216, 58], [152, 102], [220, 102]], 5: [[186, 46], [146, 76], [226, 76], [160, 108], [212, 108]] },
+              LM: { 1: [[186, 182]], 2: [[158, 182], [214, 182]], 3: [[140, 182], [186, 182], [232, 182]], 4: [[144, 172], [172, 193], [200, 172], [228, 193]], 5: [[146, 170], [186, 170], [226, 170], [166, 195], [206, 195]] },
+              M:  { 1: [[186, 250]], 2: [[156, 250], [216, 250]], 3: [[138, 250], [186, 250], [234, 250]], 4: [[126, 250], [166, 250], [206, 250], [246, 250]], 5: [[120, 250], [153, 239], [186, 260], [219, 239], [252, 250]] },
+              MR: { 1: [[186, 318]], 2: [[158, 318], [214, 318]], 3: [[140, 318], [186, 318], [232, 318]], 4: [[144, 308], [172, 329], [200, 308], [228, 329]], 5: [[146, 306], [186, 306], [226, 306], [166, 331], [206, 331]] },
+              R:  { 1: [[186, 422]], 2: [[156, 420], [216, 420]], 3: [[152, 400], [220, 400], [186, 444]], 4: [[152, 396], [220, 396], [156, 440], [216, 440]], 5: [[160, 392], [212, 392], [146, 424], [226, 424], [186, 454]] }
             };
             return p[zone][count];
           } else {
@@ -1064,7 +1064,7 @@
           const dot = document.getElementById(`badgeC${idx}Dot`), cnt = document.getElementById(`countC${idx}Text`);
           lbl.textContent = L.badges[i].label;
           if (isPortrait) {
-            rect.setAttribute("x", "-32"); rect.setAttribute("y", "-22"); rect.setAttribute("width", "64"); rect.setAttribute("height", "44"); rect.setAttribute("rx", "14");
+            rect.setAttribute("x", "-29"); rect.setAttribute("y", "-22"); rect.setAttribute("width", "58"); rect.setAttribute("height", "44"); rect.setAttribute("rx", "14");
             lbl.setAttribute("x", "0"); lbl.setAttribute("y", "-7"); lbl.setAttribute("font-size", "10.5");
             dot.setAttribute("cx", "0"); dot.setAttribute("cy", "9"); dot.setAttribute("r", "11");
             cnt.setAttribute("x", "0"); cnt.setAttribute("y", "13.5"); cnt.setAttribute("font-size", "14");
@@ -1083,7 +1083,7 @@
         renderLilyVeins();
         // Clean blooming pink lotus flowers in clear corners (zero collisions with enlarged circles or steppers!)
         decorLayer.innerHTML = isPortrait
-          ? renderLotusFlower(24, 24, 0.85) + renderLotusFlower(24, 476, 0.8)
+          ? renderLotusFlower(35, 26, 0.8) + renderLotusFlower(35, 476, 0.8) + renderLotusFlower(344, 26, 0.8)
           : renderLotusFlower(44, 52, 0.95) + renderLotusFlower(796, 54, 0.9) + renderLotusFlower(44, 370, 0.85);
 
         renderZoneSteppers(); renderOnboardingCue(); renderZoneLabelsAndCoachOverlay(); layoutAllZones(); syncBugsDOM();
@@ -1377,7 +1377,7 @@
             const pos = L.shortfallPos[i], g = document.createElementNS(ns, "g");
             g.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
             const ok = diff === 0, bg = ok ? "#10b981" : diff > 0 ? "#4f46e5" : "#e11d48", txt = ok ? "滿了 ✓" : diff > 0 ? `再放 +${diff}` : `多了 ${-diff}`;
-            const sw = isPortrait ? 64 : 76, sf = isPortrait ? 10.5 : 11.5;
+            const sw = isPortrait ? 58 : 76, sf = isPortrait ? 10 : 11.5;
             g.innerHTML = `<rect x="${-sw / 2}" y="-11" width="${sw}" height="22" rx="11" fill="${bg}" opacity="0.95"/><text x="0" y="4" text-anchor="middle" font-size="${sf}" font-weight="800" fill="#ffffff">${txt}</text>`;
             zoneLabelsLayer.appendChild(g);
           });
