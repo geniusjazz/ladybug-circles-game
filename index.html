@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="三個圓圈裡面的瓢蟲要一樣多！手機、平板與電腦皆可玩的兒童數學邏輯小遊戲，收錄 7 隻、9 隻、17 隻等 10 道關卡與不靠亂猜的解題教練。" />
-  <meta property="og:title" content="荷葉池塘的瓢蟲派對 — 三圓等數邏輯小遊戲" />
-  <meta property="og:description" content="把全部瓢蟲放進三個重疊圓圈，讓每圈一樣多！支援手機直立遊玩、一鍵直放、動畫數數與解題步驟引導。" />
+  <meta name="description" content="三個荷葉圓圈裡面的瓢蟲要一樣多！專為小朋友設計的手機、平板數學邏輯互動冒險遊戲，戴皇冠的魔法重疊區、迷你貼紙圖鑑與三步驟解題教練。" />
+  <meta property="og:title" content="荷葉池塘的瓢蟲派對 — 三圓等數邏輯冒險" />
+  <meta property="og:description" content="把全部瓢蟲放進三片重疊荷葉，讓每圈一樣多！重疊區瓢蟲會戴上金色小皇冠×2，過關收集迷你貼紙圖鑑！" />
   <meta name="theme-color" content="#10b981" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='23' rx='13' ry='14' fill='%23ef4444' stroke='%231f2937' stroke-width='2.2'/%3E%3Cpath d='M20 9 L20 37' stroke='%231f2937' stroke-width='2'/%3E%3Ccircle cx='20' cy='10' r='6' fill='%231f2937'/%3E%3Ccircle cx='14' cy='20' r='2.3' fill='%231f2937'/%3E%3Ccircle cx='26' cy='20' r='2.3' fill='%231f2937'/%3E%3Ccircle cx='15' cy='28' r='2.3' fill='%231f2937'/%3E%3Ccircle cx='25' cy='28' r='2.3' fill='%231f2937'/%3E%3C/svg%3E" />
-  <title>荷葉池塘的瓢蟲派對 — 三圓等數邏輯小遊戲</title>
+  <title>荷葉池塘的瓢蟲派對 — 三圓等數邏輯冒險</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --background: #f3f7f5;
+      --background: #eff7f4;
       --card: #ffffff;
       --foreground: #0f172a;
       --muted-foreground: #475569;
-      --border: #d8e3df;
+      --border: #d4e4de;
       --primary: #059669;
       --primary-foreground: #ffffff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #0b1318;
-        --card: #132028;
+        --background: #0b1419;
+        --card: #13222b;
         --foreground: #f1f5f9;
         --muted-foreground: #94a3b8;
-        --border: #243844;
+        --border: #233a47;
         --primary: #10b981;
         --primary-foreground: #052e16;
       }
@@ -36,9 +36,19 @@
     }
     @keyframes hopCount {
       0% { transform: scale(1) translateY(0); }
-      35% { transform: scale(1.26) translateY(-12px); }
-      70% { transform: scale(0.95) translateY(2px); }
+      35% { transform: scale(1.28) translateY(-13px); }
+      70% { transform: scale(0.94) translateY(2px); }
       100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes happyDance {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-9px) rotate(-10deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-9px) rotate(10deg); }
+    }
+    @keyframes idleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
     }
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.22; }
@@ -46,23 +56,98 @@
     }
     @keyframes gentleBounce {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes ringPulse {
+      0%, 100% { stroke-opacity: 0.3; transform: scale(1); }
+      50% { stroke-opacity: 0.95; transform: scale(1.02); }
+    }
+    @keyframes rippleOut {
+      0% { r: 10; opacity: 0.85; stroke-width: 3; }
+      100% { r: 38; opacity: 0; stroke-width: 0.8; }
+    }
+    @keyframes wiggleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.72); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
     @keyframes confettiFall {
       0% { transform: translateY(-16px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(420px) rotate(540deg); opacity: 0; }
+      100% { transform: translateY(440px) rotate(540deg); opacity: 0; }
     }
     .ladybug-group {
       cursor: grab;
       touch-action: none;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
       user-select: none;
       -webkit-user-select: none;
+    }
+    .ladybug-group,
+    .ladybug-group *,
+    #selectedActionLayer,
+    #selectedActionLayer * {
+      touch-action: none;
+    }
+    #zoneSteppersLayer,
+    #zoneSteppersLayer * {
+      touch-action: manipulation;
+    }
+    .stepper-btn {
+      cursor: pointer;
+    }
+    .stepper-btn:active {
+      opacity: 0.72;
     }
     .ladybug-group.dragging {
       cursor: grabbing;
       transition: none;
-      filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.28));
+    }
+    .ladybug-group.dragging .wings-open {
+      opacity: 1;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55), 0 20px 36px -8px rgba(180, 83, 9, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.34), 0 0 36px 8px rgba(250, 204, 21, 0.55); }
+    }
+    @keyframes tealGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5), 0 20px 32px -8px rgba(13, 148, 136, 0.42); }
+      50% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0.32), 0 0 30px 6px rgba(45, 212, 191, 0.48); }
+    }
+    @keyframes medalBurst {
+      0% { transform: scale(0.25) rotate(-18deg); opacity: 0; }
+      55% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+      78% { transform: scale(0.95) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(1.6) rotate(-7deg); opacity: 0; }
+      52% { transform: scale(0.92) rotate(2.5deg); opacity: 1; }
+      76% { transform: scale(1.05) rotate(-1.6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+    }
+    @keyframes stampGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45), 0 18px 34px -8px rgba(5, 150, 105, 0.38); }
+      50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.25), 0 20px 36px -6px rgba(16, 185, 129, 0.45); }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes tabSpotlight {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      35%, 65% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.65); }
     }
     .ladybug-group.selected .selection-ring {
       opacity: 1;
@@ -70,14 +155,59 @@
     .ladybug-body-hop {
       animation: hopCount 400ms ease-out;
     }
+    .ladybug-dance {
+      animation: happyDance 550ms ease-in-out 2;
+    }
+    .ladybug-dance-sub {
+      animation: happyDance 500ms ease-in-out 3;
+    }
+    .ladybug-dance-grand {
+      animation: happyDance 480ms ease-in-out 4;
+    }
+    .master-glow {
+      animation: goldGlow 1.4s ease-in-out infinite;
+    }
+    .sub-glow {
+      animation: tealGlow 1.45s ease-in-out infinite;
+    }
+    .medal-burst {
+      animation: medalBurst 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ribbon-shine {
+      background-size: 200% 100%;
+      animation: shimmerSweep 2.4s linear infinite;
+    }
+    .stamp-slam {
+      animation: stampSlam 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards, stampGlow 1.8s ease-in-out 0.42s infinite;
+    }
+    .sunburst-spin {
+      animation: slowSpin 16s linear infinite;
+      transform-origin: center;
+    }
+    .tabs-spotlight {
+      animation: tabSpotlight 1.4s ease-in-out 2;
+      border-radius: 1rem;
+    }
+    .bug-idle {
+      animation: idleBob 2.8s ease-in-out infinite;
+    }
     .hint-pulse {
       animation: pulseGlow 1.1s ease-in-out infinite;
     }
     .onboard-bounce {
       animation: gentleBounce 1.15s ease-in-out infinite;
     }
+    .shake-now {
+      animation: wiggleShake 380ms ease-in-out;
+    }
+    .pop-in {
+      animation: popIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .water-ripple {
+      animation: rippleOut 540ms ease-out forwards;
+    }
     .pond-surface {
-      background: radial-gradient(circle at 22% 16%, #c6f6e1 0%, #7ee2bc 44%, #52c9a2 100%);
+      background: radial-gradient(circle at 26% 18%, #cef9eb 0%, #83e6c3 46%, #4fc7a0 100%);
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -97,7 +227,7 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-0 m-0 select-none">
   <div class="max-w-4xl mx-auto px-2 sm:px-4 py-2 sm:py-3 space-y-2">
 
-    <!-- Ultra-Clean Kid-Friendly Header -->
+    <!-- Clean Kid-Friendly Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-8 h-8 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
@@ -112,8 +242,11 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">瓢蟲三圓派對</h1>
-          <p class="hidden sm:block text-xs text-[var(--muted-foreground)]">三個圓圈裡面的瓢蟲要一樣多！</p>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight whitespace-nowrap"><span class="sm:hidden">瓢蟲派對</span><span class="hidden sm:inline">瓢蟲荷葉派對</span></h1>
+            <span id="starProgressPill" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-extrabold bg-amber-500/20 text-[var(--foreground)] border border-amber-500/35 shrink-0">⭐ 0/10</span>
+          </div>
+          <p class="hidden sm:block text-xs text-[var(--muted-foreground)]">把瓢蟲放進三片荷葉，讓每片荷葉上的瓢蟲一樣多！</p>
         </div>
       </div>
 
@@ -122,19 +255,23 @@
           <button id="modePracticeBtn" type="button" class="px-2 sm:px-2.5 py-1 rounded-lg font-bold transition">即時看數</button>
           <button id="modeChallengeBtn" type="button" class="px-2 sm:px-2.5 py-1 rounded-lg font-bold transition">自己數</button>
         </div>
-        <button id="soundToggleBtn" type="button" class="w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm flex items-center justify-center hover:border-[var(--primary)] transition" title="開關音效" aria-label="開關音效">
-          🔊
+        <button id="soundToggleBtn" type="button" class="w-8 h-8 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] flex items-center justify-center hover:border-[var(--primary)] transition" title="開關音效與語音數數" aria-label="開關音效">
+          <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundOffIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- Scrollable Visual Level Map -->
-    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="levelTabs" aria-label="關卡選擇"></nav>
+    <!-- Pond Adventure Level Strip with Scroll Fade Cue -->
+    <div class="relative">
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 pr-6" id="levelTabs" aria-label="關卡地圖"></nav>
+      <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-7 bg-gradient-to-l from-[var(--background)] to-transparent"></div>
+    </div>
 
     <!-- Custom Sandbox Controls (4..20 ladybugs) -->
-    <section id="sandboxPanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <section id="sandboxPanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
       <label class="flex items-center gap-2 text-xs font-bold">
-        <span class="text-[var(--muted-foreground)]">🐞 瓢蟲總數</span>
+        <span class="text-[var(--muted-foreground)]">🐞 瓢蟲數量</span>
         <input id="customTotalInput" type="range" min="4" max="20" value="17" class="accent-[var(--primary)] w-28 sm:w-36" />
         <span id="customTotalVal" class="font-mono font-extrabold w-8 text-center bg-[var(--background)] border border-[var(--border)] rounded-lg py-0.5">17</span>
       </label>
@@ -148,80 +285,77 @@
           🐞 6 隻
         </span>
         <span class="text-xs font-bold text-[var(--muted-foreground)] shrink-0">➔</span>
-        <span id="missionPillGoal" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35 whitespace-nowrap">
-          三個圈一樣多
+        <span id="missionPillGoal" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35 whitespace-nowrap min-w-0 truncate">
+          三片荷葉一樣多
         </span>
       </div>
       <button id="coachToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-indigo-500/40 bg-indigo-500/15 text-[var(--foreground)] hover:bg-indigo-500/25 active:scale-95 transition shrink-0">
-        🧠 怎麼算？
+        👑 魔法小秘訣
       </button>
     </section>
 
-    <!-- Interactive Strategy Coach Panel -->
-    <section id="coachPanel" class="hidden bg-[var(--card)] border-2 border-indigo-500/40 rounded-2xl px-3.5 py-3 space-y-2.5 shadow-sm">
+    <!-- Compact Kid-Language Strategy Coach (Never shoves pond off mobile screen!) -->
+    <section id="coachPanel" class="hidden bg-[var(--card)] border-2 border-indigo-500/40 rounded-2xl px-3 py-2.5 space-y-2 shadow-sm">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <span class="text-base">🧠</span>
-          <h2 class="text-xs sm:text-sm font-extrabold">不靠亂猜！三步驟魔法解法</h2>
+        <div class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+          <span>👑</span><span>不用亂猜！三步魔法口訣</span>
         </div>
         <button id="coachCloseBtn" type="button" class="text-xs font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-2 py-0.5 rounded-lg border border-[var(--border)]">收起 ✕</button>
       </div>
       <div id="coachTargetPicker" class="hidden flex flex-wrap items-center gap-1.5 text-xs">
-        <span class="text-[var(--muted-foreground)] font-medium">選一個目標來練習：</span>
+        <span class="text-[var(--muted-foreground)] font-medium">想挑戰每片幾隻？</span>
         <div id="coachTargetBtns" class="flex flex-wrap gap-1"></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-        <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)] space-y-1">
-          <div class="font-bold flex items-center justify-between">
-            <span>① 算差額</span>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs">
+        <div class="rounded-xl px-2.5 py-2 border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-bold flex items-center justify-between mb-0.5">
+            <span>① 數一數少了幾隻</span>
             <span class="text-emerald-600 font-bold">✓</span>
           </div>
-          <p id="coachStep1Text" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          <p id="coachStep1Text" class="text-[var(--muted-foreground)] leading-snug"></p>
         </div>
-        <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)] space-y-1">
-          <div class="font-bold flex items-center justify-between">
-            <span>② 先放✨重疊區</span>
+        <div class="rounded-xl px-2.5 py-2 border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-bold flex items-center justify-between mb-0.5">
+            <span>② 先讓瓢蟲戴皇冠 👑</span>
             <span id="coachStep2Badge" class="font-mono font-bold text-amber-600">0/0</span>
           </div>
-          <p id="coachStep2Text" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          <p id="coachStep2Text" class="text-[var(--muted-foreground)] leading-snug"></p>
         </div>
-        <div class="rounded-xl p-2.5 border border-[var(--border)] bg-[var(--background)] space-y-1">
-          <div class="font-bold flex items-center justify-between">
-            <span>③ 照缺口補單獨區</span>
-            <span id="coachStep3Badge" class="font-mono text-[var(--muted-foreground)]">待完成</span>
+        <div class="rounded-xl px-2.5 py-2 border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-bold flex items-center justify-between mb-0.5">
+            <span>③ 把三片荷葉補滿</span>
+            <span id="coachStep3Badge" class="font-mono text-[var(--muted-foreground)]">等②完成</span>
           </div>
-          <p id="coachStep3Text" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          <p id="coachStep3Text" class="text-[var(--muted-foreground)] leading-snug"></p>
         </div>
       </div>
     </section>
 
     <!-- Main Interactive Pond Playfield -->
-    <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-2.5 shadow-sm space-y-2">
+    <main id="pondSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-1.5 sm:p-2.5 shadow-sm space-y-2">
       <div class="relative rounded-xl overflow-hidden pond-surface border border-emerald-700/20">
-        <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none z-10">
-          <div id="dragZonePill" class="opacity-0 transition-opacity duration-150 px-2.5 py-1 rounded-full text-xs font-bold bg-white/95 text-slate-800 shadow-md border border-slate-200">
+        <!-- Floating Drag Zone Indicator (only visible while actively dragging) -->
+        <div class="absolute top-2 left-2.5 pointer-events-none z-10">
+          <div id="dragZonePill" class="opacity-0 transition-opacity duration-150 px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/95 text-slate-800 shadow-md border border-slate-200">
             準備起飛
-          </div>
-          <div class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/92 text-emerald-950 shadow-sm border border-emerald-900/10">
-            草地還有 <span id="trayRemainingCount" class="font-mono text-sm text-rose-600">0</span> 隻
           </div>
         </div>
 
-        <svg id="gameSvg" viewBox="0 0 840 500" class="w-full h-auto max-w-[420px] sm:max-w-[760px] mx-auto block select-none" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三個重疊圓圈的瓢蟲遊戲畫布">
+        <svg id="gameSvg" viewBox="0 0 840 500" style="touch-action: pan-y;" class="w-full h-auto max-w-[420px] sm:max-w-[760px] mx-auto block select-none" preserveAspectRatio="xMidYMid meet" role="application" aria-label="三片重疊荷葉的瓢蟲派對遊戲畫布">
           <defs>
             <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c4f4ff"/>
-              <stop offset="22%" stop-color="#8de6d0"/>
+              <stop offset="0%" stop-color="#c9f7ff"/>
+              <stop offset="28%" stop-color="#8de9d3"/>
               <stop offset="82%" stop-color="#58cca4"/>
-              <stop offset="100%" stop-color="#48ba90"/>
+              <stop offset="100%" stop-color="#45b88e"/>
             </linearGradient>
             <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#86efac"/>
               <stop offset="100%" stop-color="#4ade80"/>
             </linearGradient>
             <radialGradient id="magicGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.8"/>
-              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.18"/>
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.22"/>
             </radialGradient>
             <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#064e3b" flood-opacity="0.22"/>
@@ -231,36 +365,49 @@
           </defs>
 
           <rect id="waterBg" x="0" y="0" width="840" height="500" fill="url(#waterGrad)"/>
-          <g id="decorLayer" opacity="0.5" pointer-events="none"></g>
 
+          <!-- Clean Pond Lotus Flowers & Water Ripples -->
+          <g id="decorLayer" pointer-events="none"></g>
+
+          <!-- Three Translucent Stylized Lily-Pad Circles -->
           <g id="circlesLayer">
             <circle id="circle1Fill" fill="#38bdf8" fill-opacity="0.22" stroke="#0369a1" stroke-width="3"/>
             <circle id="circle2Fill" fill="#fbbf24" fill-opacity="0.20" stroke="#b45309" stroke-width="3"/>
             <circle id="circle3Fill" fill="#f472b6" fill-opacity="0.22" stroke="#be185d" stroke-width="3"/>
-            <use id="lensLMVisual" href="#lensLMPath" fill="url(#magicGlow)" opacity="0.55" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <use id="lensMRVisual" href="#lensMRPath" fill="url(#magicGlow)" opacity="0.55" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+            <!-- Subtle Radial Lily-Pad Leaf Veins -->
+            <g id="lilyVeinsLayer" pointer-events="none" opacity="0.24"></g>
+
+            <!-- Golden Sunlit Overlap Bridges -->
+            <use id="lensLMVisual" href="#lensLMPath" fill="url(#magicGlow)" opacity="0.62" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+            <use id="lensMRVisual" href="#lensMRPath" fill="url(#magicGlow)" opacity="0.62" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4"/>
+
+            <!-- Crisp Top Circle Outlines -->
             <circle id="circle1Ring" fill="none" stroke="#0369a1" stroke-width="3" pointer-events="none"/>
             <circle id="circle2Ring" fill="none" stroke="#b45309" stroke-width="3" pointer-events="none"/>
             <circle id="circle3Ring" fill="none" stroke="#be185d" stroke-width="3" pointer-events="none"/>
+
+            <g id="rippleLayer" pointer-events="none"></g>
             <g id="zoneHoverLayer" pointer-events="none"></g>
             <g id="hintOverlay" pointer-events="none" opacity="0"></g>
             <g id="zoneLabelsLayer" pointer-events="none"></g>
           </g>
 
+          <!-- Interactive Circle Count Badges (Tap to Hop-Count + Voice Count!) -->
           <g id="circleBadges">
-            <g id="badgeC1" class="cursor-pointer" role="button" tabindex="0" aria-label="點我數第一圈">
+            <g id="badgeC1" class="cursor-pointer" role="button" tabindex="0" aria-label="點我數第一片荷葉">
               <rect id="badgeC1Rect" x="-48" y="-21" width="96" height="42" rx="21" fill="#ffffff" stroke="#0369a1" stroke-width="2.6" filter="url(#softShadow)"/>
               <text id="labelC1Text" x="-18" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">左圈</text>
               <circle id="badgeC1Dot" cx="24" cy="0" r="14.5" fill="#e0f2fe"/>
               <text id="countC1Text" x="24" y="5.5" text-anchor="middle" font-size="16" font-weight="900" fill="#0369a1">0</text>
             </g>
-            <g id="badgeC2" class="cursor-pointer" role="button" tabindex="0" aria-label="點我數中間圈">
+            <g id="badgeC2" class="cursor-pointer" role="button" tabindex="0" aria-label="點我數中間荷葉">
               <rect id="badgeC2Rect" x="-48" y="-21" width="96" height="42" rx="21" fill="#ffffff" stroke="#b45309" stroke-width="2.6" filter="url(#softShadow)"/>
               <text id="labelC2Text" x="-18" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">中圈</text>
               <circle id="badgeC2Dot" cx="24" cy="0" r="14.5" fill="#fef3c7"/>
               <text id="countC2Text" x="24" y="5.5" text-anchor="middle" font-size="16" font-weight="900" fill="#b45309">0</text>
             </g>
-            <g id="badgeC3" class="cursor-pointer" role="button" tabindex="0" aria-label="點我數第三圈">
+            <g id="badgeC3" class="cursor-pointer" role="button" tabindex="0" aria-label="點我數第三片荷葉">
               <rect id="badgeC3Rect" x="-48" y="-21" width="96" height="42" rx="21" fill="#ffffff" stroke="#be185d" stroke-width="2.6" filter="url(#softShadow)"/>
               <text id="labelC3Text" x="-18" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#be185d">右圈</text>
               <circle id="badgeC3Dot" cx="24" cy="0" r="14.5" fill="#fce7f3"/>
@@ -268,157 +415,351 @@
             </g>
           </g>
 
+          <!-- Grass Bank Waiting Area with Anchored Count Pill -->
           <g id="trayArea">
-            <path id="trayBgPath" fill="url(#grassGrad)" stroke="#15803d" stroke-width="2" opacity="0.95"/>
+            <path id="trayBgPath" fill="url(#grassGrad)" stroke="#15803d" stroke-width="2" opacity="0.96"/>
+            <!-- Anchored Grass Count Pill right on top edge of grass bank! -->
+            <g id="grassCountBadge" pointer-events="none">
+              <rect x="-54" y="-12" width="108" height="24" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.8" filter="url(#softShadow)"/>
+              <text id="trayCountBadgeText" x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#14532d">🌿 草地 6 隻</text>
+            </g>
             <text id="trayStatusText" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d" opacity="0" pointer-events="none"></text>
           </g>
 
           <g id="onboardingLayer" pointer-events="none"></g>
           <g id="ladybugsLayer"></g>
+          <g id="zoneSteppersLayer"></g>
+          <g id="selectedActionLayer"></g>
           <g id="countNumbersLayer" pointer-events="none"></g>
           <g id="confettiLayer" pointer-events="none"></g>
         </svg>
-      </div>
 
-      <!-- 44px Touch Action Row -->
-      <div class="flex items-center justify-between gap-1.5 sm:gap-2">
-        <div class="flex items-center gap-1.5">
-          <button id="undoBtn" type="button" class="min-h-[44px] px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition disabled:opacity-40" disabled>
-            ↩ 退一步
-          </button>
-          <button id="resetBtn" type="button" class="min-h-[44px] px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
-            ↺ 重來
-          </button>
-          <button id="hintBtn" type="button" class="min-h-[44px] px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold border border-amber-500/45 bg-amber-500/15 text-[var(--foreground)] hover:bg-amber-500/25 active:scale-95 transition">
-            💡 提示
-          </button>
+        <!-- TIER 1: Juicy Center-Stage Rubber-Stamp Sticker Pop (No dark dimmer — pond stays bright!) -->
+        <div id="stickerToast" class="hidden absolute inset-0 z-20 flex items-center justify-center p-4 pointer-events-none">
+          <div id="stickerToastCard" class="stamp-slam pointer-events-auto bg-[var(--card)] border-[3px] border-emerald-500 rounded-3xl p-3.5 max-w-[262px] w-full text-center space-y-2 shadow-2xl">
+            <div class="flex items-center justify-center">
+              <span id="toastBadgeTag" class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-black bg-emerald-500 text-white shadow-sm">
+                🎉 答對啦！+1 貼紙
+              </span>
+            </div>
+            <div class="rounded-2xl border-2 border-dashed border-emerald-400/75 bg-emerald-500/10 py-2.5 px-3 flex flex-col items-center gap-1">
+              <div id="toastStampSlot" class="scale-[1.3] my-1"></div>
+              <div id="toastTitle" class="text-sm font-black text-emerald-600">每圈 3 隻（1 / 4）</div>
+            </div>
+            <div class="space-y-1">
+              <div class="w-full h-2 rounded-full bg-emerald-500/15 overflow-hidden border border-emerald-500/25">
+                <div id="toastProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500" style="width: 33%"></div>
+              </div>
+              <div id="toastSub" class="text-xs font-bold text-[var(--muted-foreground)]"></div>
+            </div>
+            <div class="flex gap-1.5 pt-0.5">
+              <button id="toastCloseBtn" type="button" class="min-h-[38px] flex-1 rounded-2xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-95 transition">
+                繼續找 🐞
+              </button>
+              <button id="toastSwitchBtn" type="button" class="min-h-[38px] px-3 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition shrink-0">
+                換關 🗺️
+              </button>
+            </div>
+          </div>
         </div>
 
-        <button id="checkBtn" type="button" class="min-h-[44px] flex-1 sm:flex-none sm:min-w-[144px] px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-95 transition">
-          ✓ 檢查答案
+        <!-- TIER 2 (Teal Medal Award) & TIER 3 (Golden Sunburst Trophy King) Celebration Modal -->
+        <div id="victoryModal" class="hidden absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-teal-950/45 backdrop-blur-[2px]">
+          <div id="victoryModalCard" class="pop-in bg-[var(--card)] border-2 border-teal-500 rounded-3xl overflow-hidden max-w-xs w-full max-h-[95%] overflow-y-auto text-center shadow-2xl">
+            <div id="victoryRibbonBanner" class="px-3 py-1.5 text-xs font-black tracking-wider text-white bg-gradient-to-r from-teal-600 via-cyan-500 to-teal-600">
+              🏅 小區獎章解鎖 · MINI CLEAR
+            </div>
+            <div class="p-3.5 sm:p-4 space-y-2">
+              <div id="victoryHeroSlot" class="flex justify-center items-center relative min-h-[68px]"></div>
+              <div class="space-y-0.5">
+                <div id="victoryStars" class="text-base sm:text-lg tracking-widest">🏅 ⭐⭐⭐ 🏅</div>
+                <h2 id="victoryTitle" class="text-base sm:text-lg font-black text-teal-600">小破關！</h2>
+                <p id="victorySubtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug"></p>
+              </div>
+              <!-- Mini visual stamp + sub-zone progress -->
+              <div id="victoryStampPreview" class="flex flex-col items-center gap-1.5"></div>
+              <div class="flex flex-col gap-1.5 pt-0.5">
+                <button id="victoryPrimaryBtn" type="button" class="min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-teal-600 hover:bg-teal-500 text-white shadow-md active:scale-95 transition">
+                  🔥 繼續挑戰下個小區
+                </button>
+                <div id="victorySecondaryRow" class="flex gap-2">
+                  <button id="victoryNextBtn" type="button" class="min-h-[38px] sm:min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+                    挑戰下一關 →
+                  </button>
+                  <button id="victoryPickBtn" type="button" class="min-h-[38px] sm:min-h-[40px] flex-1 rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+                    🗺️ 選其他關卡
+                  </button>
+                </div>
+                <button id="victoryStayDoneBtn" type="button" class="hidden min-h-[32px] w-full rounded-xl text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+                  🌿 留在池塘欣賞一下
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balanced 44px Touch Action Row -->
+      <div class="grid grid-cols-4 sm:flex sm:items-center sm:justify-between gap-1.5 sm:gap-2">
+        <button id="undoBtn" type="button" class="min-h-[44px] px-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition disabled:opacity-40" disabled>
+          ↩ 退一步
+        </button>
+        <button id="resetBtn" type="button" class="min-h-[44px] px-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition">
+          ↺ 重來
+        </button>
+        <button id="hintBtn" type="button" class="min-h-[44px] px-2 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-amber-500/45 bg-amber-500/15 text-[var(--foreground)] hover:bg-amber-500/25 active:scale-95 transition">
+          💡 提示
+        </button>
+        <button id="checkBtn" type="button" class="min-h-[44px] sm:flex-1 sm:max-w-[220px] px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-95 transition">
+          ✓ 檢查！
         </button>
       </div>
 
       <div id="feedbackBar" class="rounded-xl px-3 py-2 border border-[var(--border)] bg-[var(--background)] flex items-center justify-between gap-2 text-xs sm:text-sm">
         <div class="flex items-center gap-2 min-w-0 flex-1">
-          <span id="feedbackEmoji" class="text-lg leading-none shrink-0">🐞</span>
+          <span id="feedbackEmoji" class="text-lg leading-none shrink-0">🐸</span>
           <p id="feedbackText" class="leading-snug font-medium"></p>
         </div>
-        <button id="nextLevelBtn" type="button" class="hidden px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-95 transition shrink-0">
+        <button id="nextLevelBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-95 transition shrink-0">
           下一關 →
         </button>
       </div>
     </main>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-2 pb-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-1.5">
+    <!-- Visual Sub-Zone Sticker Stamp Album -->
+    <section class="pb-3">
+      <div id="albumSection" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-xs sm:text-sm font-bold flex items-center gap-1.5">
-            <span>🌟</span> 擺法收集冊
+          <h3 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <span>🌟</span> 荷葉擺法貼紙簿
           </h3>
-          <span id="solutionsCounter" class="text-xs font-mono text-[var(--muted-foreground)]">已發現 0 種</span>
+          <div class="flex items-center gap-1.5">
+            <span id="solutionsCounter" class="text-xs font-mono text-[var(--muted-foreground)]">已收集 0 張</span>
+            <button id="backToPondBtn" type="button" class="sm:hidden px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35 active:scale-95 transition">
+              ⬆ 回池塘
+            </button>
+          </div>
         </div>
-        <div id="solutionsList" class="flex flex-wrap gap-1.5 min-h-[24px] items-center">
-          <span class="text-xs text-[var(--muted-foreground)]">過關就會收集一種擺法，試著找出更多種！</span>
+        <div class="pb-1.5 border-b border-[var(--border)] flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+          <span id="saveStatusText">💾 本機自動存檔</span>
+          <button id="clearProgressBtn" type="button" class="px-2.5 py-1 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-rose-500/60 text-[var(--foreground)] font-bold active:scale-95 transition flex items-center gap-1">
+            <span>👤</span> 換人／重設紀錄
+          </button>
         </div>
-      </div>
-
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5 space-y-1">
-        <h3 class="text-xs sm:text-sm font-bold flex items-center gap-1.5">
-          <span>✨</span> 玩法超簡單
-        </h3>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          ① <strong class="text-[var(--foreground)]">點圓圈</strong>：瓢蟲直接飛進去（長按拖曳隨時搬家）<br/>
-          ② <strong class="text-[var(--foreground)]">✨金色重疊區</strong>：放一隻同時算兩個圈（×2）<br/>
-          ③ <strong class="text-[var(--foreground)]">點數字牌</strong>：瓢蟲跳起來 1、2、3 數給你聽！
-        </p>
+        <div id="solutionsList" class="space-y-2"></div>
       </div>
     </section>
+
+    <!-- Switch Player / Reset Progress Modal (Current Level vs All Levels) -->
+    <div id="resetProgressModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-[2px]">
+      <div class="pop-in bg-[var(--card)] border-2 border-[var(--border)] rounded-3xl p-4 sm:p-5 max-w-xs w-full shadow-2xl space-y-3 text-center">
+        <div class="space-y-1">
+          <div class="text-2xl">👤</div>
+          <h3 class="text-base sm:text-lg font-black text-[var(--foreground)]">換人玩 ／ 重設紀錄</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">選擇要清空的進度範圍：</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <button id="resetCurrentLevelBtn" type="button" class="w-full px-3 py-2.5 rounded-2xl border-2 border-amber-500/45 bg-amber-500/12 hover:bg-amber-500/20 text-[var(--foreground)] active:scale-95 transition text-left">
+            <div id="resetCurrentTitle" class="text-xs sm:text-sm font-extrabold">🔄 只重設這一關（🐞 5隻）</div>
+            <div id="resetCurrentSub" class="text-[11px] text-[var(--muted-foreground)]">清空本關貼紙並重排，其他關卡保留</div>
+          </button>
+          <button id="resetAllLevelsBtn" type="button" class="w-full px-3 py-2.5 rounded-2xl border-2 border-rose-500/45 bg-rose-500/12 hover:bg-rose-500/20 text-[var(--foreground)] active:scale-95 transition text-left">
+            <div class="text-xs sm:text-sm font-extrabold text-rose-600">🧹 全部重設（換小朋友玩）</div>
+            <div id="resetAllSub" class="text-[11px] text-[var(--muted-foreground)]">清空全部關卡星星與貼紙，從 5 隻重新開始</div>
+          </button>
+          <button id="resetModalCancelBtn" type="button" class="min-h-[40px] w-full rounded-2xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] active:scale-95 transition mt-0.5">
+            取消，回到遊戲
+          </button>
+        </div>
+      </div>
+    </div>
 
   </div>
 
   <script>
     (() => {
+      // ============================================================
+      // 1. Kid-Friendly Pond Adventure Levels (10 Unique Counts + Sub-Zones!)
+      // ============================================================
       const LEVELS = [
-        { id: 1, tab: "1️⃣ 6隻", total: 6, targetPerCircle: null, goalLabel: "三個圈一樣多", hints: ["6 隻平分給 3 個圈，最簡單是每圈 2 隻！", "進階玩法：把 3 隻放進✨重疊區，甚至可以變出每圈 3 隻喔！"] },
-        { id: 2, tab: "2️⃣ 5隻", total: 5, targetPerCircle: null, goalLabel: "三個圈一樣多", hints: ["5 隻直接分給 3 圈少 1 隻 → 先放「1 隻」進✨重疊區就能變每圈 2 隻！", "重疊區放 1 隻後，把剩下 4 隻補齊每圈到 2 隻就過關囉！"] },
-        { id: 3, tab: "3️⃣ 7隻(紙本)", total: 7, targetPerCircle: null, goalLabel: "三個圈一樣多", hints: ["紙本經典題！3 圈各 3 隻需要 9，手上 7 隻 → 差 2 隻，所以✨重疊區放「2 隻」！", "例如兩個重疊區各放 1 隻（或一邊放 2 隻），再把剩下 5 隻補齊每圈到 3 隻！"] },
-        { id: 4, tab: "4️⃣ 4隻極限", total: 4, targetPerCircle: 2, goalLabel: "每圈剛好 2 隻", hints: ["3 × 2 = 6，6 − 4 = 2 → 先在兩個✨重疊區合計放 2 隻！", "小提醒：中間單獨區可以是 0 隻喔！"] },
-        { id: 5, tab: "5️⃣ 9隻→每圈4", total: 9, targetPerCircle: 4, goalLabel: "每圈剛好 4 隻", hints: ["照片白板經典題！3 × 4 = 12，12 − 9 = 3 → 兩個✨重疊區合計放「3 隻」！", "例如左/上重疊 1 隻、右/下重疊 2 隻，中圈只缺 1 隻，再補齊另外兩圈到 4 隻！"] },
-        { id: 6, tab: "6️⃣ 8隻→每圈4", total: 8, targetPerCircle: 4, goalLabel: "每圈剛好 4 隻", hints: ["3 × 4 = 12，12 − 8 = 4 → 兩個✨重疊區合計放「4 隻」！", "重疊區放滿 4 隻時，中間圓圈已經滿 4 隻了（中間單獨區 0 隻）！"] },
-        { id: 7, tab: "7️⃣ 10隻→每圈5", total: 10, targetPerCircle: 5, goalLabel: "每圈剛好 5 隻", hints: ["3 × 5 = 15，15 − 10 = 5 → 兩個✨重疊區合計放「5 隻」（例如 2 隻＋3 隻）！", "這題中間單獨區也是 0 隻，補齊兩端單獨區就成功！"] },
-        { id: 8, tab: "8️⃣ 17隻(紙本)", total: 17, targetPerCircle: null, goalLabel: "三個圈一樣多", hints: ["紙本 17 隻大挑戰！17 隻可以擺出「每圈 6 隻」(重疊 1 隻)、「每圈 7 隻」(重疊 4 隻) 或「每圈 8 隻」(重疊 7 隻)！", "最輕鬆擺法：重疊區只放 1 隻，剩下 16 隻補成每圈 6 隻！點「🧠 怎麼算？」看即時引導。"] },
-        { id: 9, tab: "9️⃣ 17隻→每圈7", total: 17, targetPerCircle: 7, goalLabel: "每圈剛好 7 隻", hints: ["用差額法秒殺：3 × 7 = 21，21 − 17 = 4 → 兩個✨重疊區合計放「4 隻」！", "超美對稱解法：兩個重疊區各放 2 隻 → 中間補 3 隻、左右（上下）各補 5 隻！"] },
-        { id: 10, tab: "🔟 17隻→每圈8", total: 17, targetPerCircle: 8, goalLabel: "每圈剛好 8 隻", hints: ["終極魔王！3 × 8 = 24，24 − 17 = 7 → 兩個✨重疊區合計放「7 隻」（例如 4 隻＋3 隻）！", "重疊區放 7 隻後，中間單獨區只需要 1 隻（17 − 16 = 1），再把兩端補到 8 隻！"] },
-        { id: "custom", tab: "🎨 自由出題", total: 17, targetPerCircle: null, goalLabel: "三個圈一樣多", hints: ["萬用魔法公式：✨重疊區總數 ＝ 3 × 每圈目標 − 瓢蟲總數！", "點「🧠 怎麼算？」系統會直接幫你算出這題該放幾隻到重疊區喔！"] }
+        {
+          id: 1, tab: "🐞 5隻", total: 5, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "5 隻瓢蟲沒辦法直接平分給 3 片荷葉！試著放「1 隻」到✨金色重疊區戴皇冠（同時算 2 圈）！",
+            "只要 1 隻戴皇冠，就能變出每圈 2 隻！共有 2 種擺法（放不同邊的重疊區）！",
+            "範例擺法：1 隻放進✨重疊區，剩下 4 隻補齊每片荷葉都有 2 隻！"
+          ]
+        },
+        {
+          id: 2, tab: "🐞 4隻", total: 4, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "只有 4 隻瓢蟲，怎麼讓 3 片荷葉各有 2 隻呢？小提示：中間單獨區可以放 0 隻喔！",
+            "讓「2 隻」瓢蟲戴皇冠站在✨金色重疊區，中間單獨區留空！",
+            "範例擺法：兩座金色重疊區各放 1 隻，最左和最右各放 1 隻！"
+          ]
+        },
+        {
+          id: 3, tab: "🐞 6隻", total: 6, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "6 隻瓢蟲有兩個小區：先平分給 3 片荷葉（每圈 2 隻）就能拿小破關！",
+            "接著派「3 隻」去✨金色重疊區戴皇冠，就能解鎖「每圈 3 隻」小區的 4 張貼紙喔！",
+            "小秘訣：每片各 2 隻是每圈 2 隻；左 2、左重疊 1、右重疊 2、右 1 就是每圈 3 隻！"
+          ]
+        },
+        {
+          id: 4, tab: "🐞 7隻", total: 7, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "7 隻瓢蟲離 3×3=9 差了 2 隻，所以要派「2 隻」去✨金色重疊區戴皇冠喔！",
+            "2 隻皇冠瓢蟲可以一邊 1 隻、或 2 隻在同一邊，一共有 3 種擺法！",
+            "對稱擺法：兩座金色重疊區各放 1 隻，剩下左 2、中 1、右 2！"
+          ]
+        },
+        {
+          id: 5, tab: "🐞 8隻", total: 8, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "8 隻有兩個小區：放「1 隻」戴皇冠變出「每圈 3 隻」，放「4 隻」戴皇冠變出「每圈 4 隻」！",
+            "先解鎖「每圈 3 隻」小區（只需 1 隻在✨重疊區，共 2 種擺法）拿小破關！",
+            "挑戰「每圈 4 隻」小區：兩座✨重疊區合計放 4 隻（例如各 2 隻），中間單獨區放 0 隻！"
+          ]
+        },
+        {
+          id: 6, tab: "🐞 9隻", total: 9, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "9 隻有兩個小區：直接平分每片 3 隻（0 隻重疊）就能立刻拿「每圈 3 隻」小破關！",
+            "想挑戰「每圈 4 隻」？3×4 − 9 = 3，派「3 隻」去✨金色重疊區戴皇冠吧！",
+            "每圈 4 隻範例：左中重疊 1、中右重疊 2，再補左 3、中 1、右 2！"
+          ]
+        },
+        {
+          id: 7, tab: "🐞 10隻", total: 10, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "10 隻有兩個小區：「每圈 4 隻」（需 2 隻戴皇冠）和「每圈 5 隻」（需 5 隻戴皇冠）！",
+            "先派「2 隻」站進✨金色重疊區，就能輕鬆解鎖「每圈 4 隻」小區（共 3 種）！",
+            "每圈 5 隻範例：兩座重疊區放 2 隻與 3 隻，中間放 0 隻，兩端補 3 隻與 2 隻！"
+          ]
+        },
+        {
+          id: 8, tab: "🐞 11隻", total: 11, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "11 隻有兩個小區：「每圈 4 隻」（需 1 隻戴皇冠）與「每圈 5 隻」（需 4 隻戴皇冠）！",
+            "放「1 隻」去✨重疊區馬上解鎖「每圈 4 隻」小區（只有 2 種，超快小破關！）",
+            "每圈 5 隻範例：兩座重疊區各放 2 隻，中間補 1 隻，兩端各補 3 隻！"
+          ]
+        },
+        {
+          id: 9, tab: "🐞 12隻", total: 12, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "12 隻有三個小區：「每圈 4 隻」(0 皇冠)、「每圈 5 隻」(3 皇冠)、「每圈 6 隻」(6 皇冠)！",
+            "先每片荷葉各放 4 隻拿「每圈 4 隻」小破關，再一步步往 5 隻、6 隻推進！",
+            "打開右上角「👑 魔法小秘訣」就能切換想攻略的小區，幫你算好皇冠數量！"
+          ]
+        },
+        {
+          id: 10, tab: "🐞 17隻", total: 17, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "17 隻有三個小區：每圈 6 隻（1 皇冠）、每圈 7 隻（4 皇冠）、每圈 8 隻（7 皇冠）！",
+            "先放「1 隻」去✨重疊區拿下「每圈 6 隻」小破關（2 張），再挑戰每圈 7 隻（5 張）與每圈 8 隻（8 張）！",
+            "每圈 7 隻超美對稱：兩座重疊區各 2 隻、中間補 3 隻、兩端各補 5 隻！"
+          ]
+        },
+        {
+          id: "custom", tab: "🎨 自由出題", total: 13, targetPerCircle: null,
+          goalLabel: "三片荷葉一樣多",
+          hints: [
+            "試著先算「3 × 每圈目標 − 手上總數」，就知道要派幾隻去✨金色重疊區戴皇冠囉！",
+            "點上方的「👑 魔法小秘訣」可以切換想攻略的小區，幫你算好需要幾隻皇冠瓢蟲！"
+          ]
+        }
       ];
 
+      // ============================================================
+      // 2. Dual-Orientation Layout Geometry (Enlarged Portrait + 5-Zone Steppers!)
+      // ============================================================
       const LAYOUTS = {
         portrait: {
-          w: 380, h: 552, bugScale: 1.0,
+          w: 380, h: 604, bugScale: 1.0,
           circles: [
-            { id: 1, cx: 146, cy: 104, r: 92, color: "#0369a1", name: "上圈" },
-            { id: 2, cx: 146, cy: 226, r: 92, color: "#b45309", name: "中圈" },
-            { id: 3, cx: 146, cy: 348, r: 92, color: "#be185d", name: "下圈" }
+            { id: 1, cx: 118, cy: 114, r: 104, color: "#0369a1", name: "上荷葉" },
+            { id: 2, cx: 118, cy: 250, r: 104, color: "#b45309", name: "中荷葉" },
+            { id: 3, cx: 118, cy: 386, r: 104, color: "#be185d", name: "下荷葉" }
           ],
-          lensLM: "M 77.13 165 A 92 92 0 0 1 214.87 165 A 92 92 0 0 1 77.13 165 Z",
-          lensMR: "M 77.13 287 A 92 92 0 0 1 214.87 287 A 92 92 0 0 1 77.13 287 Z",
-          badges: [{ x: 312, y: 88, label: "上圈" }, { x: 312, y: 226, label: "中圈" }, { x: 312, y: 364, label: "下圈" }],
-          overlapLabels: [{ x: 268, y: 169, text: "✨重疊×2" }, { x: 268, y: 291, text: "✨重疊×2" }],
-          shortfallPos: [{ x: 312, y: 122 }, { x: 312, y: 260 }, { x: 312, y: 398 }],
-          onboardTarget: { x: 146, y: 88 },
-          trayYThreshold: 446,
-          trayPath: "M 10 456 Q 190 446 370 456 L 370 542 Q 370 548 362 548 L 18 548 Q 10 548 10 542 Z",
-          trayStatusPos: { x: 190, y: 506 }
+          lensLM: "M 39.31 182 A 104 104 0 0 1 196.69 182 A 104 104 0 0 1 39.31 182 Z",
+          lensMR: "M 39.31 318 A 104 104 0 0 1 196.69 318 A 104 104 0 0 1 39.31 318 Z",
+          badges: [{ x: 342, y: 82, label: "上圈" }, { x: 342, y: 250, label: "中圈" }, { x: 342, y: 418, label: "下圈" }],
+          steppers: [
+            { zone: "L",  x: 266, y: 82,  color: "#0369a1", isOverlap: false, tx: 221, ty: 82  },
+            { zone: "LM", x: 266, y: 182, color: "#d97706", isOverlap: true,  tx: 201, ty: 182 },
+            { zone: "M",  x: 266, y: 250, color: "#b45309", isOverlap: false, tx: 225, ty: 250 },
+            { zone: "MR", x: 266, y: 318, color: "#d97706", isOverlap: true,  tx: 201, ty: 318 },
+            { zone: "R",  x: 266, y: 418, color: "#be185d", isOverlap: false, tx: 221, ty: 418 }
+          ],
+          overlapLabels: [],
+          shortfallPos: [{ x: 342, y: 118 }, { x: 342, y: 286 }, { x: 342, y: 454 }],
+          onboardTarget: { x: 118, y: 82 },
+          trayYThreshold: 498,
+          trayPath: "M 10 508 Q 190 498 370 508 L 370 594 Q 370 600 362 600 L 18 600 Q 10 600 10 594 Z",
+          grassBadgePos: { x: 190, y: 504 },
+          trayStatusPos: { x: 190, y: 560 }
         },
         landscape: {
-          w: 840, h: 500, bugScale: 0.96,
+          w: 840, h: 528, bugScale: 0.96,
           circles: [
-            { id: 1, cx: 216, cy: 188, r: 152, color: "#0369a1", name: "左圈" },
-            { id: 2, cx: 420, cy: 188, r: 152, color: "#b45309", name: "中圈" },
-            { id: 3, cx: 624, cy: 188, r: 152, color: "#be185d", name: "右圈" }
+            { id: 1, cx: 216, cy: 202, r: 152, color: "#0369a1", name: "左荷葉" },
+            { id: 2, cx: 420, cy: 202, r: 152, color: "#b45309", name: "中荷葉" },
+            { id: 3, cx: 624, cy: 202, r: 152, color: "#be185d", name: "右荷葉" }
           ],
-          lensLM: "M 318 75.306 A 152 152 0 0 1 318 300.694 A 152 152 0 0 1 318 75.306 Z",
-          lensMR: "M 522 75.306 A 152 152 0 0 1 522 300.694 A 152 152 0 0 1 522 75.306 Z",
-          badges: [{ x: 216, y: 364, label: "左圈" }, { x: 420, y: 364, label: "中圈" }, { x: 624, y: 364, label: "右圈" }],
-          overlapLabels: [{ x: 318, y: 22, text: "✨重疊×2" }, { x: 522, y: 22, text: "✨重疊×2" }],
-          shortfallPos: [{ x: 216, y: 58 }, { x: 420, y: 58 }, { x: 624, y: 58 }],
-          onboardTarget: { x: 170, y: 188 },
-          trayYThreshold: 386,
-          trayPath: "M 14 402 Q 420 390 826 402 L 826 488 Q 826 494 818 494 L 22 494 Q 14 494 14 488 Z",
-          trayStatusPos: { x: 420, y: 452 }
+          lensLM: "M 318 89.306 A 152 152 0 0 1 318 314.694 A 152 152 0 0 1 318 89.306 Z",
+          lensMR: "M 522 89.306 A 152 152 0 0 1 522 314.694 A 152 152 0 0 1 522 89.306 Z",
+          badges: [{ x: 216, y: 378, label: "左圈" }, { x: 420, y: 378, label: "中圈" }, { x: 624, y: 378, label: "右圈" }],
+          steppers: [
+            { zone: "L",  x: 164, y: 24, color: "#0369a1", isOverlap: false, tx: 164, ty: 64 },
+            { zone: "LM", x: 318, y: 24, color: "#d97706", isOverlap: true,  tx: 318, ty: 94 },
+            { zone: "M",  x: 420, y: 24, color: "#b45309", isOverlap: false, tx: 420, ty: 56 },
+            { zone: "MR", x: 522, y: 24, color: "#d97706", isOverlap: true,  tx: 522, ty: 94 },
+            { zone: "R",  x: 676, y: 24, color: "#be185d", isOverlap: false, tx: 676, ty: 64 }
+          ],
+          overlapLabels: [],
+          shortfallPos: [{ x: 216, y: 74 }, { x: 420, y: 74 }, { x: 624, y: 74 }],
+          onboardTarget: { x: 164, y: 202 },
+          trayYThreshold: 412,
+          trayPath: "M 14 426 Q 420 414 826 426 L 826 514 Q 826 520 818 520 L 22 520 Q 14 520 14 514 Z",
+          grassBadgePos: { x: 752, y: 424 },
+          trayStatusPos: { x: 420, y: 478 }
         }
       };
 
       function getLayout() { return isPortrait ? LAYOUTS.portrait : LAYOUTS.landscape; }
 
       // ============================================================
-      // Adaptive Non-Overlapping Slot Generator (Guaranteed 0 dist=0 stacking up to 20 bugs even in LM/MR!)
+      // 3. Adaptive Non-Overlapping Slot Engine (Up to 20 Bugs!)
       // ============================================================
       function buildCandidateSlotsInZone(zone, count) {
-        const L = getLayout();
-        const c = L.circles;
+        const L = getLayout(), c = L.circles;
         const centers = isPortrait
-          ? { L: [146, 74], LM: [146, 165], M: [146, 226], MR: [146, 287], R: [146, 378] }
-          : { L: [164, 188], LM: [318, 188], M: [420, 188], MR: [522, 188], R: [676, 188] };
-        const [cx, cy] = centers[zone];
-        const isLens = zone === "LM" || zone === "MR";
-
-        // Try progressively tighter grids until we have >= count distinct strictly-inside slots
+          ? { L: [118, 78], LM: [118, 182], M: [118, 250], MR: [118, 318], R: [118, 422] }
+          : { L: [164, 202], LM: [318, 202], M: [420, 202], MR: [522, 202], R: [676, 202] };
+        const [cx, cy] = centers[zone], isLens = zone === "LM" || zone === "MR";
         const configs = isPortrait
           ? (isLens
-              ? [[26, 19, 12], [22, 17, 10], [19, 15, 8], [16, 13, 6], [14, 11, 5], [12, 10, 4]]
-              : [[32, 28, 18], [26, 23, 14], [21, 19, 11], [17, 16, 8], [14, 13, 6]])
+              ? [[32, 24, 13], [27, 21, 11], [23, 18, 8], [20, 16, 6], [17, 13, 5], [14, 11, 4]]
+              : [[36, 30, 18], [30, 26, 14], [25, 21, 11], [20, 18, 8], [16, 14, 6]])
           : (isLens
               ? [[36, 32, 16], [30, 26, 13], [24, 22, 10], [20, 19, 8], [17, 16, 6]]
               : [[44, 40, 20], [36, 32, 16], [29, 26, 12], [23, 21, 9]]);
-
         let bestPts = [];
         for (const [stepX, stepY, margin] of configs) {
           const isInside = (x, y) => {
-            const d1 = Math.hypot(x - c[0].cx, y - c[0].cy);
-            const d2 = Math.hypot(x - c[1].cx, y - c[1].cy);
-            const d3 = Math.hypot(x - c[2].cx, y - c[2].cy);
+            const d1 = Math.hypot(x - c[0].cx, y - c[0].cy), d2 = Math.hypot(x - c[1].cx, y - c[1].cy), d3 = Math.hypot(x - c[2].cx, y - c[2].cy);
             const in1 = d1 <= c[0].r - margin, in2 = d2 <= c[1].r - margin, in3 = d3 <= c[2].r - margin;
             const out1 = d1 >= c[0].r + margin * 0.65, out2 = d2 >= c[1].r + margin * 0.65, out3 = d3 >= c[2].r + margin * 0.65;
             if (zone === "L") return in1 && out2;
@@ -428,17 +769,11 @@
             if (zone === "R") return in3 && out2;
             return false;
           };
-
-          const pts = [];
-          const maxCols = isLens ? (isPortrait ? 6 : 4) : 6;
-          const maxRows = isLens ? (isPortrait ? 3 : 8) : 6;
+          const pts = [], maxCols = isLens ? (isPortrait ? 6 : 4) : 6, maxRows = isLens ? (isPortrait ? 3 : 8) : 6;
           for (let row = -maxRows; row <= maxRows; row++) {
             for (let col = -maxCols; col <= maxCols; col++) {
-              const x = cx + col * stepX + (Math.abs(row) % 2 === 1 ? stepX * 0.45 : 0);
-              const y = cy + row * stepY;
-              if (isInside(x, y)) {
-                pts.push([x, y, Math.hypot((x - cx) * (isLens && isPortrait ? 0.65 : 1), (y - cy) * (isLens && !isPortrait ? 0.65 : 1))]);
-              }
+              const x = cx + col * stepX + (Math.abs(row) % 2 === 1 ? stepX * 0.45 : 0), y = cy + row * stepY;
+              if (isInside(x, y)) pts.push([x, y, Math.hypot((x - cx) * (isLens && isPortrait ? 0.65 : 1), (y - cy) * (isLens && !isPortrait ? 0.65 : 1))]);
             }
           }
           pts.sort((a, b) => a[2] - b[2]);
@@ -449,37 +784,17 @@
       }
 
       function getZoneBugScale(zone, count) {
-        const base = getLayout().bugScale;
-        const isLens = zone === "LM" || zone === "MR";
+        const base = getLayout().bugScale, isLens = zone === "LM" || zone === "MR";
         if (zone === "tray") {
-          if (isPortrait) return count <= 6 ? 0.96 : count <= 12 ? 0.84 : 0.72;
-          return count <= 10 ? 0.96 : count <= 14 ? 0.86 : 0.78;
+          if (isPortrait) return count <= 6 ? 0.94 : count <= 12 ? 0.82 : 0.72;
+          return count <= 10 ? 0.94 : count <= 14 ? 0.84 : 0.76;
         }
         if (isPortrait) {
-          if (isLens) {
-            if (count <= 3) return base * 0.92;
-            if (count <= 5) return base * 0.72;
-            if (count <= 8) return base * 0.60;
-            if (count <= 12) return base * 0.50;
-            return base * 0.44;
-          }
-          if (count <= 3) return base * 0.98;
-          if (count <= 5) return base * 0.86;
-          if (count <= 8) return base * 0.74;
-          if (count <= 12) return base * 0.62;
-          return base * 0.54;
+          if (isLens) { if (count <= 3) return base * 0.92; if (count <= 5) return base * 0.76; if (count <= 8) return base * 0.60; if (count <= 12) return base * 0.52; return base * 0.45; }
+          if (count <= 3) return base * 0.98; if (count <= 5) return base * 0.88; if (count <= 8) return base * 0.76; if (count <= 12) return base * 0.64; return base * 0.56;
         } else {
-          if (isLens) {
-            if (count <= 3) return base * 0.98;
-            if (count === 4) return base * 0.86;
-            if (count <= 7) return base * 0.74;
-            if (count <= 11) return base * 0.62;
-            return base * 0.52;
-          }
-          if (count <= 4) return base * 1.0;
-          if (count <= 7) return base * 0.86;
-          if (count <= 11) return base * 0.74;
-          return base * 0.64;
+          if (isLens) { if (count <= 3) return base * 0.94; if (count === 4) return base * 0.80; if (count <= 7) return base * 0.70; if (count <= 11) return base * 0.60; return base * 0.50; }
+          if (count <= 4) return base * 0.98; if (count <= 7) return base * 0.84; if (count <= 11) return base * 0.72; return base * 0.62;
         }
       }
 
@@ -489,26 +804,25 @@
           const slots = [];
           if (isPortrait) {
             if (count <= 6) {
-              const step = count <= 1 ? 0 : Math.min(52, 290 / (count - 1));
-              const x0 = 190 - (step * (count - 1)) / 2;
-              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 502]);
+              const step = count <= 1 ? 0 : Math.min(52, 290 / (count - 1)), x0 = 190 - (step * (count - 1)) / 2;
+              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 558]);
             } else {
               const topN = Math.ceil(count / 2), botN = count - topN;
               const step1 = Math.min(48, 314 / Math.max(topN - 1, 1)), x01 = 190 - (step1 * (topN - 1)) / 2;
-              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 484]);
+              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 538]);
               const step2 = Math.min(48, 314 / Math.max(botN - 1, 1)), x02 = 190 - (step2 * (botN - 1)) / 2;
-              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 520]);
+              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 576]);
             }
           } else {
             if (count <= 11) {
               const step = count <= 1 ? 0 : Math.min(62, 720 / (count - 1)), x0 = 420 - (step * (count - 1)) / 2;
-              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 448]);
+              for (let i = 0; i < count; i++) slots.push([x0 + i * step, 474]);
             } else {
               const topN = Math.ceil(count / 2), botN = count - topN;
               const step1 = Math.min(68, 720 / Math.max(topN - 1, 1)), x01 = 420 - (step1 * (topN - 1)) / 2;
-              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 430]);
+              for (let i = 0; i < topN; i++) slots.push([x01 + i * step1, 456]);
               const step2 = Math.min(68, 720 / Math.max(botN - 1, 1)), x02 = 420 - (step2 * (botN - 1)) / 2;
-              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 468]);
+              for (let i = 0; i < botN; i++) slots.push([x02 + i * step2, 494]);
             }
           }
           return slots;
@@ -516,20 +830,20 @@
         if (count <= 5) {
           if (isPortrait) {
             const p = {
-              L:  { 1: [[146, 74]], 2: [[118, 76], [174, 76]], 3: [[146, 52], [114, 94], [178, 94]], 4: [[118, 56], [174, 56], [114, 98], [178, 98]], 5: [[146, 44], [108, 72], [184, 72], [122, 102], [170, 102]] },
-              LM: { 1: [[146, 165]], 2: [[122, 165], [170, 165]], 3: [[104, 165], [146, 165], [188, 165]], 4: [[108, 157], [134, 174], [159, 157], [184, 174]], 5: [[112, 155], [146, 155], [180, 155], [128, 176], [164, 176]] },
-              M:  { 1: [[146, 226]], 2: [[118, 226], [174, 226]], 3: [[102, 226], [146, 226], [190, 226]], 4: [[92, 226], [128, 226], [164, 226], [200, 226]], 5: [[86, 226], [116, 217], [146, 234], [176, 217], [206, 226]] },
-              MR: { 1: [[146, 287]], 2: [[122, 287], [170, 287]], 3: [[104, 287], [146, 287], [188, 287]], 4: [[108, 279], [134, 296], [159, 279], [184, 296]], 5: [[112, 277], [146, 277], [180, 277], [128, 298], [164, 298]] },
-              R:  { 1: [[146, 378]], 2: [[118, 376], [174, 376]], 3: [[114, 358], [178, 358], [146, 400]], 4: [[114, 354], [178, 354], [118, 396], [174, 396]], 5: [[122, 350], [170, 350], [108, 380], [184, 380], [146, 408]] }
+              L:  { 1: [[118, 78]], 2: [[88, 80], [148, 80]], 3: [[118, 54], [84, 98], [152, 98]], 4: [[88, 58], [148, 58], [84, 102], [152, 102]], 5: [[118, 46], [78, 76], [158, 76], [92, 108], [144, 108]] },
+              LM: { 1: [[118, 182]], 2: [[90, 182], [146, 182]], 3: [[72, 182], [118, 182], [164, 182]], 4: [[76, 172], [104, 193], [132, 172], [160, 193]], 5: [[78, 170], [118, 170], [158, 170], [98, 195], [138, 195]] },
+              M:  { 1: [[118, 250]], 2: [[88, 250], [148, 250]], 3: [[70, 250], [118, 250], [166, 250]], 4: [[58, 250], [98, 250], [138, 250], [178, 250]], 5: [[52, 250], [85, 239], [118, 260], [151, 239], [184, 250]] },
+              MR: { 1: [[118, 318]], 2: [[90, 318], [146, 318]], 3: [[72, 318], [118, 318], [164, 318]], 4: [[76, 308], [104, 329], [132, 308], [160, 329]], 5: [[78, 306], [118, 306], [158, 306], [98, 331], [138, 331]] },
+              R:  { 1: [[118, 422]], 2: [[88, 420], [148, 420]], 3: [[84, 400], [152, 400], [118, 444]], 4: [[84, 396], [152, 396], [88, 440], [148, 440]], 5: [[92, 392], [144, 392], [78, 424], [158, 424], [118, 454]] }
             };
             return p[zone][count];
           } else {
             const p = {
-              L:  { 1: [[170, 188]], 2: [[170, 152], [170, 224]], 3: [[170, 134], [140, 206], [200, 206]], 4: [[142, 150], [198, 150], [142, 224], [198, 224]], 5: [[170, 118], [134, 178], [206, 178], [144, 242], [196, 242]] },
-              LM: { 1: [[318, 188]], 2: [[318, 152], [318, 224]], 3: [[318, 130], [318, 188], [318, 246]], 4: [[318, 124], [318, 166], [318, 208], [318, 250]], 5: [[318, 116], [298, 164], [338, 164], [298, 214], [338, 214]] },
-              M:  { 1: [[420, 188]], 2: [[420, 150], [420, 226]], 3: [[420, 128], [420, 188], [420, 248]], 4: [[420, 104], [420, 160], [420, 216], [420, 272]], 5: [[420, 96], [396, 156], [444, 156], [396, 220], [444, 220]] },
-              MR: { 1: [[522, 188]], 2: [[522, 152], [522, 224]], 3: [[522, 130], [522, 188], [522, 246]], 4: [[522, 124], [522, 166], [522, 208], [522, 250]], 5: [[522, 116], [502, 164], [542, 164], [502, 214], [542, 214]] },
-              R:  { 1: [[670, 188]], 2: [[670, 152], [670, 224]], 3: [[670, 134], [640, 206], [700, 206]], 4: [[642, 150], [698, 150], [642, 224], [698, 224]], 5: [[670, 118], [634, 178], [706, 178], [644, 242], [696, 242]] }
+              L:  { 1: [[170, 202]], 2: [[170, 166], [170, 238]], 3: [[170, 148], [140, 220], [200, 220]], 4: [[142, 164], [198, 164], [142, 238], [198, 238]], 5: [[170, 132], [134, 192], [206, 192], [144, 256], [196, 256]] },
+              LM: { 1: [[318, 202]], 2: [[318, 166], [318, 238]], 3: [[318, 144], [318, 202], [318, 260]], 4: [[318, 136], [318, 180], [318, 224], [318, 268]], 5: [[318, 130], [298, 178], [338, 178], [298, 228], [338, 228]] },
+              M:  { 1: [[420, 202]], 2: [[420, 164], [420, 240]], 3: [[420, 142], [420, 202], [420, 262]], 4: [[420, 118], [420, 174], [420, 230], [420, 286]], 5: [[420, 110], [396, 170], [444, 170], [396, 234], [444, 234]] },
+              MR: { 1: [[522, 202]], 2: [[522, 166], [522, 238]], 3: [[522, 144], [522, 202], [522, 260]], 4: [[522, 136], [522, 180], [522, 224], [522, 268]], 5: [[522, 130], [502, 178], [542, 178], [502, 228], [542, 228]] },
+              R:  { 1: [[670, 202]], 2: [[670, 166], [670, 238]], 3: [[670, 148], [640, 220], [700, 220]], 4: [[642, 164], [698, 164], [642, 238], [698, 238]], 5: [[670, 132], [634, 192], [706, 192], [644, 256], [696, 256]] }
             };
             return p[zone][count];
           }
@@ -537,6 +851,9 @@
         return buildCandidateSlotsInZone(zone, count);
       }
 
+      // ============================================================
+      // 4. Web Audio SFX + Optional Friendly Mandarin Voice Counting!
+      // ============================================================
       let audioCtx = null, soundEnabled = true;
       function ensureAudio() {
         if (!soundEnabled) return null;
@@ -551,87 +868,341 @@
         gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015); gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + duration + 0.02);
       }
+      function speakNumberZh(num) {
+        if (!soundEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(String(num));
+          u.lang = "zh-TW"; u.rate = 1.25; u.pitch = 1.15; u.volume = 0.8;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
       const SFX = {
-        pickup() { playTone(440, 0.07, "triangle", 0.09); },
-        dropNormal() { playTone(360, 0.08, "sine", 0.1); playTone(520, 0.1, "sine", 0.08, 0.04); },
-        dropMagic() { playTone(587.3, 0.11, "triangle", 0.11, 0); playTone(880, 0.15, "sine", 0.11, 0.05); playTone(1174.6, 0.2, "sine", 0.08, 0.1); },
-        dropTray() { playTone(290, 0.08, "sine", 0.08); },
+        pickup() { playTone(460, 0.07, "triangle", 0.09); },
+        dropNormal() { playTone(340, 0.07, "sine", 0.1); playTone(510, 0.11, "sine", 0.08, 0.04); },
+        dropMagic() { playTone(587.3, 0.11, "triangle", 0.12, 0); playTone(880, 0.15, "sine", 0.11, 0.05); playTone(1174.6, 0.22, "sine", 0.09, 0.1); },
+        dropTray() { playTone(310, 0.08, "sine", 0.08); playTone(250, 0.09, "sine", 0.06, 0.05); },
         countStep(i) { const s = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5]; playTone(s[i % s.length], 0.12, "triangle", 0.11); },
         tryAgain() { playTone(392, 0.13, "sine", 0.09, 0); playTone(330, 0.16, "sine", 0.09, 0.1); },
-        win() { [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.2, "triangle", 0.12, i * 0.08)); }
+        win() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.22, "triangle", 0.13, i * 0.09));
+          playTone(1318.5, 0.35, "sine", 0.1, 0.36);
+        },
+        subZoneClear() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => playTone(n, 0.24, "triangle", 0.13, i * 0.085));
+          playTone(1567.98, 0.42, "sine", 0.11, 0.44);
+        },
+        grandMaster() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 880, 1046.5, 1318.5, 1567.98];
+          notes.forEach((n, i) => playTone(n, i === notes.length - 1 ? 0.55 : 0.2, "triangle", 0.14, i * 0.085));
+          playTone(1046.5, 0.6, "sine", 0.1, 0.62);
+          playTone(1318.5, 0.6, "sine", 0.09, 0.62);
+        }
       };
 
+      // ============================================================
+      // 5. State, Local Auto-Save & DOM References
+      // ============================================================
+      const STORAGE_KEY = "ladybug_pond_progress_v1";
       const portraitMQ = window.matchMedia("(max-width: 639px)");
       let isPortrait = portraitMQ.matches, currentLevelIndex = 0, gameMode = "practice", coachOpen = false, coachTargetK = null, hasPlacedOnce = false;
-      let bugs = [], moveHistory = [], selectedBugId = null, dragState = null, hintStep = 0;
-      let countAnimToken = 0, challengePeekTimer = null;
+      let bugs = [], moveHistory = [], selectedBugId = null, dragState = null, hintStep = 0, usedHintThisLevel = false;
+      let countAnimToken = 0, challengePeekTimer = null, lastBugInteractionAt = 0, victoryPrimaryAction = null, clearConfirmTimer = null;
+      let toastTimer = null, svgTapStart = null;
       const solvedLevels = new Set(), discoveredSolutions = {};
 
+      const pondSection = document.getElementById("pondSection"), backToPondBtn = document.getElementById("backToPondBtn");
       const svg = document.getElementById("gameSvg"), waterBg = document.getElementById("waterBg"), decorLayer = document.getElementById("decorLayer");
-      const ladybugsLayer = document.getElementById("ladybugsLayer"), zoneHoverLayer = document.getElementById("zoneHoverLayer"), hintOverlay = document.getElementById("hintOverlay");
+      const lilyVeinsLayer = document.getElementById("lilyVeinsLayer"), rippleLayer = document.getElementById("rippleLayer");
+      const ladybugsLayer = document.getElementById("ladybugsLayer"), zoneSteppersLayer = document.getElementById("zoneSteppersLayer"), selectedActionLayer = document.getElementById("selectedActionLayer");
+      const zoneHoverLayer = document.getElementById("zoneHoverLayer"), hintOverlay = document.getElementById("hintOverlay");
       const zoneLabelsLayer = document.getElementById("zoneLabelsLayer"), onboardingLayer = document.getElementById("onboardingLayer");
       const countNumbersLayer = document.getElementById("countNumbersLayer"), confettiLayer = document.getElementById("confettiLayer");
-      const trayBgPath = document.getElementById("trayBgPath"), trayStatusText = document.getElementById("trayStatusText");
+      const trayBgPath = document.getElementById("trayBgPath"), grassCountBadge = document.getElementById("grassCountBadge");
+      const trayCountBadgeText = document.getElementById("trayCountBadgeText"), trayStatusText = document.getElementById("trayStatusText");
       const levelTabsEl = document.getElementById("levelTabs"), sandboxPanel = document.getElementById("sandboxPanel");
       const customTotalInput = document.getElementById("customTotalInput"), customTotalVal = document.getElementById("customTotalVal"), customTargetBtns = document.getElementById("customTargetBtns");
       const missionPillCount = document.getElementById("missionPillCount"), missionPillGoal = document.getElementById("missionPillGoal"), undoBtn = document.getElementById("undoBtn");
-      const trayRemainingCountEl = document.getElementById("trayRemainingCount"), dragZonePill = document.getElementById("dragZonePill");
+      const starProgressPill = document.getElementById("starProgressPill"), dragZonePill = document.getElementById("dragZonePill");
       const feedbackEmoji = document.getElementById("feedbackEmoji"), feedbackText = document.getElementById("feedbackText"), nextLevelBtn = document.getElementById("nextLevelBtn");
       const solutionsCounterEl = document.getElementById("solutionsCounter"), solutionsListEl = document.getElementById("solutionsList");
-      const modePracticeBtn = document.getElementById("modePracticeBtn"), modeChallengeBtn = document.getElementById("modeChallengeBtn"), soundToggleBtn = document.getElementById("soundToggleBtn");
+      const saveStatusText = document.getElementById("saveStatusText"), clearProgressBtn = document.getElementById("clearProgressBtn");
+      const modePracticeBtn = document.getElementById("modePracticeBtn"), modeChallengeBtn = document.getElementById("modeChallengeBtn");
+      const soundToggleBtn = document.getElementById("soundToggleBtn"), soundOnIcon = document.getElementById("soundOnIcon"), soundOffIcon = document.getElementById("soundOffIcon");
       const coachToggleBtn = document.getElementById("coachToggleBtn"), coachPanel = document.getElementById("coachPanel"), coachCloseBtn = document.getElementById("coachCloseBtn");
       const coachTargetPicker = document.getElementById("coachTargetPicker"), coachTargetBtns = document.getElementById("coachTargetBtns");
       const coachStep1Text = document.getElementById("coachStep1Text"), coachStep2Text = document.getElementById("coachStep2Text"), coachStep2Badge = document.getElementById("coachStep2Badge");
       const coachStep3Text = document.getElementById("coachStep3Text"), coachStep3Badge = document.getElementById("coachStep3Badge");
+      const stickerToast = document.getElementById("stickerToast"), stickerToastCard = document.getElementById("stickerToastCard");
+      const toastBadgeTag = document.getElementById("toastBadgeTag"), toastStampSlot = document.getElementById("toastStampSlot");
+      const toastTitle = document.getElementById("toastTitle"), toastSub = document.getElementById("toastSub"), toastProgressBar = document.getElementById("toastProgressBar");
+      const toastSwitchBtn = document.getElementById("toastSwitchBtn"), toastCloseBtn = document.getElementById("toastCloseBtn");
+      const victoryModal = document.getElementById("victoryModal"), victoryModalCard = document.getElementById("victoryModalCard");
+      const victoryRibbonBanner = document.getElementById("victoryRibbonBanner"), victoryHeroSlot = document.getElementById("victoryHeroSlot");
+      const victoryStars = document.getElementById("victoryStars"), victoryTitle = document.getElementById("victoryTitle"), victorySubtitle = document.getElementById("victorySubtitle");
+      const victoryStampPreview = document.getElementById("victoryStampPreview"), victoryPrimaryBtn = document.getElementById("victoryPrimaryBtn");
+      const victorySecondaryRow = document.getElementById("victorySecondaryRow"), victoryNextBtn = document.getElementById("victoryNextBtn");
+      const victoryPickBtn = document.getElementById("victoryPickBtn"), victoryStayDoneBtn = document.getElementById("victoryStayDoneBtn");
+
+      function hideStickerToast() {
+        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+        stickerToast.classList.add("hidden");
+      }
+
+      function saveProgress() {
+        try {
+          const serialized = {};
+          Object.keys(discoveredSolutions).forEach((k) => {
+            const arr = [];
+            discoveredSolutions[k].forEach((val, sig) => arr.push([sig, val]));
+            if (arr.length > 0) serialized[k] = arr;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            solutions: serialized,
+            lastLevelIndex: currentLevelIndex
+          }));
+          if (saveStatusText) saveStatusText.textContent = "💾 本機自動存檔";
+        } catch (_) {
+          if (saveStatusText) saveStatusText.textContent = "💾 無痕模式（不保留紀錄）";
+        }
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return 0;
+          const data = JSON.parse(raw);
+          if (data && data.solutions && typeof data.solutions === "object") {
+            Object.keys(data.solutions).forEach((k) => {
+              const entries = data.solutions[k];
+              if (Array.isArray(entries)) {
+                const m = new Map();
+                entries.forEach((pair) => {
+                  if (Array.isArray(pair) && pair.length === 2 && pair[1] && typeof pair[1].perCircle === "number") {
+                    m.set(pair[0], pair[1]);
+                  }
+                });
+                if (m.size > 0) discoveredSolutions[k] = m;
+              }
+            });
+          }
+          LEVELS.forEach((lv) => {
+            if (getFoundSolutionsCount(lv) > 0) solvedLevels.add(lv.id);
+          });
+          const idx = typeof data.lastLevelIndex === "number" ? data.lastLevelIndex : 0;
+          return (idx >= 0 && idx < LEVELS.length) ? idx : 0;
+        } catch (_) {
+          return 0;
+        }
+      }
 
       function cancelCountAnimation() {
         countAnimToken++;
         countNumbersLayer.innerHTML = "";
+        if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
         updateCountsUI(false);
       }
+      function clearChallengePeek() { if (challengePeekTimer) { clearTimeout(challengePeekTimer); challengePeekTimer = null; } }
 
-      function clearChallengePeek() {
-        if (challengePeekTimer) {
-          clearTimeout(challengePeekTimer);
-          challengePeekTimer = null;
-        }
+      // ============================================================
+      // 6. Visual Pond World, Lily Pad Veins, Water Ripple & Clean Onboarding
+      // ============================================================
+      function spawnWaterRipple(x, y, color = "#ffffff") {
+        const ns = "http://www.w3.org/2000/svg";
+        const c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "10");
+        c.setAttribute("fill", "none"); c.setAttribute("stroke", color); c.setAttribute("class", "water-ripple");
+        rippleLayer.appendChild(c);
+        setTimeout(() => { c.remove(); }, 580);
+      }
+
+      function renderLilyVeins() {
+        const L = getLayout();
+        lilyVeinsLayer.innerHTML = L.circles.map((c) => {
+          const lines = [];
+          for (let a = 0; a < 360; a += 45) {
+            const rad = (a * Math.PI) / 180;
+            const x2 = (c.cx + Math.cos(rad) * (c.r - 10)).toFixed(1);
+            const y2 = (c.cy + Math.sin(rad) * (c.r - 10)).toFixed(1);
+            lines.push(`<line x1="${c.cx}" y1="${c.cy}" x2="${x2}" y2="${y2}" stroke="${c.color}" stroke-width="1.4" stroke-dasharray="3 5"/>`);
+          }
+          return lines.join("");
+        }).join("");
+      }
+
+      function renderLotusFlower(x, y, scale = 1) {
+        return `<g transform="translate(${x},${y}) scale(${scale})" opacity="0.88">
+          <ellipse cx="-10" cy="2" rx="9" ry="5" fill="#f9a8d4" transform="rotate(-24 -10 2)"/>
+          <ellipse cx="10" cy="2" rx="9" ry="5" fill="#f9a8d4" transform="rotate(24 10 2)"/>
+          <ellipse cx="0" cy="-3" rx="6.5" ry="10" fill="#fbcfe8"/>
+          <circle cx="0" cy="1" r="4" fill="#facc15"/>
+        </g>`;
       }
 
       function applyLayoutGeometry() {
         const L = getLayout();
-        svg.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`);
-        svg.style.aspectRatio = `${L.w} / ${L.h}`;
+        svg.setAttribute("viewBox", `0 0 ${L.w} ${L.h}`); svg.style.aspectRatio = `${L.w} / ${L.h}`;
         waterBg.setAttribute("width", L.w); waterBg.setAttribute("height", L.h);
         L.circles.forEach((c, i) => {
-          [document.getElementById(`circle${i + 1}Fill`), document.getElementById(`circle${i + 1}Ring`)].forEach((el) => {
+          const idx = i + 1;
+          [document.getElementById(`circle${idx}Fill`), document.getElementById(`circle${idx}Ring`)].forEach((el) => {
             el.setAttribute("cx", c.cx); el.setAttribute("cy", c.cy); el.setAttribute("r", c.r);
           });
-          document.getElementById(`badgeC${i + 1}`).setAttribute("transform", `translate(${L.badges[i].x}, ${L.badges[i].y})`);
-          document.getElementById(`labelC${i + 1}Text`).textContent = L.badges[i].label;
+          document.getElementById(`badgeC${idx}`).setAttribute("transform", `translate(${L.badges[i].x}, ${L.badges[i].y})`);
+          const rect = document.getElementById(`badgeC${idx}Rect`), lbl = document.getElementById(`labelC${idx}Text`);
+          const dot = document.getElementById(`badgeC${idx}Dot`), cnt = document.getElementById(`countC${idx}Text`);
+          lbl.textContent = L.badges[i].label;
+          if (isPortrait) {
+            rect.setAttribute("x", "-32"); rect.setAttribute("y", "-22"); rect.setAttribute("width", "64"); rect.setAttribute("height", "44"); rect.setAttribute("rx", "14");
+            lbl.setAttribute("x", "0"); lbl.setAttribute("y", "-7"); lbl.setAttribute("font-size", "10.5");
+            dot.setAttribute("cx", "0"); dot.setAttribute("cy", "9"); dot.setAttribute("r", "11");
+            cnt.setAttribute("x", "0"); cnt.setAttribute("y", "13.5"); cnt.setAttribute("font-size", "14");
+          } else {
+            rect.setAttribute("x", "-48"); rect.setAttribute("y", "-21"); rect.setAttribute("width", "96"); rect.setAttribute("height", "42"); rect.setAttribute("rx", "21");
+            lbl.setAttribute("x", "-18"); lbl.setAttribute("y", "5"); lbl.setAttribute("font-size", "13");
+            dot.setAttribute("cx", "24"); dot.setAttribute("cy", "0"); dot.setAttribute("r", "14.5");
+            cnt.setAttribute("x", "24"); cnt.setAttribute("y", "5.5"); cnt.setAttribute("font-size", "16");
+          }
         });
         document.getElementById("lensLMPath").setAttribute("d", L.lensLM); document.getElementById("lensMRPath").setAttribute("d", L.lensMR);
-        trayBgPath.setAttribute("d", L.trayPath); trayStatusText.setAttribute("x", L.trayStatusPos.x); trayStatusText.setAttribute("y", L.trayStatusPos.y);
+        trayBgPath.setAttribute("d", L.trayPath);
+        grassCountBadge.setAttribute("transform", `translate(${L.grassBadgePos.x}, ${L.grassBadgePos.y})`);
+        trayStatusText.setAttribute("x", L.trayStatusPos.x); trayStatusText.setAttribute("y", L.trayStatusPos.y);
+
+        renderLilyVeins();
+        // Clean blooming pink lotus flowers in clear corners (zero collisions with enlarged circles or steppers!)
         decorLayer.innerHTML = isPortrait
-          ? `<ellipse cx="42" cy="40" rx="18" ry="4" fill="#ffffff" opacity="0.5"/><ellipse cx="332" cy="28" rx="22" ry="4" fill="#ffffff" opacity="0.45"/><path d="M 288 424 A 15 7 0 1 0 302 426 L 292 424 Z" fill="#15803d" opacity="0.55"/>`
-          : `<ellipse cx="110" cy="44" rx="28" ry="6" fill="#ffffff" opacity="0.45"/><ellipse cx="420" cy="28" rx="34" ry="5" fill="#ffffff" opacity="0.4"/><ellipse cx="730" cy="50" rx="24" ry="5" fill="#ffffff" opacity="0.45"/><path d="M 378 36 A 16 7 0 1 0 392 38 L 382 36 Z" fill="#15803d" opacity="0.5"/><path d="M 656 44 A 18 8 0 1 0 672 46 L 660 44 Z" fill="#15803d" opacity="0.5"/>`;
-        renderOnboardingCue(); renderZoneLabelsAndCoachOverlay(); layoutAllZones(); syncBugsDOM();
+          ? renderLotusFlower(24, 24, 0.85) + renderLotusFlower(24, 476, 0.8)
+          : renderLotusFlower(44, 52, 0.95) + renderLotusFlower(796, 54, 0.9) + renderLotusFlower(44, 370, 0.85);
+
+        renderZoneSteppers(); renderOnboardingCue(); renderZoneLabelsAndCoachOverlay(); layoutAllZones(); syncBugsDOM();
       }
 
+      function handleZoneStep(zone, delta) {
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
+        selectedBugId = null;
+        if (delta > 0) {
+          const trayBug = bugs.find((b) => b.zone === "tray");
+          if (trayBug) {
+            placeBugInZone(trayBug, zone);
+          } else {
+            SFX.tryAgain();
+            shakeElement(grassCountBadge);
+            setFeedback("🌿", "草地空囉！先按「−」把一隻瓢蟲收進草地再放！");
+          }
+        } else {
+          const zoneBug = [...bugs].reverse().find((b) => b.zone === zone);
+          if (zoneBug) {
+            placeBugInZone(zoneBug, "tray");
+          } else {
+            SFX.dropTray();
+          }
+        }
+      }
+
+      function renderZoneSteppers() {
+        zoneSteppersLayer.innerHTML = "";
+        const L = getLayout(), ns = "http://www.w3.org/2000/svg";
+        const pw = isPortrait ? 64 : 74, ph = 30, halfW = pw / 2;
+        L.steppers.forEach((st) => {
+          const g = document.createElementNS(ns, "g");
+          g.setAttribute("class", "zone-stepper");
+          g.dataset.zone = st.zone;
+
+          // Subtle dashed connector pointing straight into its exact zone!
+          const line = document.createElementNS(ns, "line");
+          if (isPortrait) {
+            line.setAttribute("x1", st.x - halfW); line.setAttribute("y1", st.y);
+            line.setAttribute("x2", st.tx); line.setAttribute("y2", st.ty);
+          } else {
+            line.setAttribute("x1", st.x); line.setAttribute("y1", st.y + ph / 2);
+            line.setAttribute("x2", st.tx); line.setAttribute("y2", st.ty);
+          }
+          line.setAttribute("stroke", st.color);
+          line.setAttribute("stroke-width", st.isOverlap ? "2" : "1.5");
+          line.setAttribute("stroke-dasharray", "3 2.5");
+          line.setAttribute("opacity", st.isOverlap ? "0.8" : "0.5");
+          line.setAttribute("pointer-events", "none");
+          g.appendChild(line);
+
+          // Golden crown ×2 micro-label for overlap zones (LM / MR)
+          if (st.isOverlap) {
+            const tagG = document.createElementNS(ns, "g");
+            tagG.setAttribute("pointer-events", "none");
+            const tx = st.x, ty = isPortrait ? st.y - 23 : st.y + 27;
+            tagG.setAttribute("transform", `translate(${tx}, ${ty})`);
+            tagG.innerHTML = `<rect x="-24" y="-8" width="48" height="16" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/><text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">👑×2</text>`;
+            g.appendChild(tagG);
+          }
+
+          // Main [ − | + ] capsule
+          const pill = document.createElementNS(ns, "g");
+          pill.setAttribute("transform", `translate(${st.x}, ${st.y})`);
+          const fillBg = st.isOverlap ? "#fffbeb" : "#ffffff";
+          const plusTint = st.isOverlap ? "#fef08a" : "#d1fae5";
+          pill.innerHTML = `
+            <rect x="${-halfW}" y="${-ph / 2}" width="${pw}" height="${ph}" rx="15" fill="${fillBg}" stroke="${st.color}" stroke-width="2" filter="url(#softShadow)"/>
+            <path d="M 0 ${-ph / 2 + 1} L ${halfW - 14} ${-ph / 2 + 1} A 14 14 0 0 1 ${halfW - 14} ${ph / 2 - 1} L 0 ${ph / 2 - 1} Z" fill="${plusTint}" opacity="0.72" pointer-events="none"/>
+            <line x1="0" y1="${-ph / 2 + 4}" x2="0" y2="${ph / 2 - 4}" stroke="${st.color}" stroke-width="1.2" opacity="0.35" pointer-events="none"/>
+          `;
+
+          // Minus button (expanded invisible hit rect for effortless finger taps)
+          const subBtn = document.createElementNS(ns, "g");
+          subBtn.setAttribute("class", "stepper-btn stepper-sub");
+          subBtn.setAttribute("role", "button");
+          subBtn.setAttribute("aria-label", `從這區拿回一隻瓢蟲`);
+          subBtn.innerHTML = `<rect x="${-halfW - 3}" y="${-ph / 2 - 4}" width="${halfW + 3}" height="${ph + 8}" fill="transparent"/><text x="${-halfW / 2}" y="5.5" text-anchor="middle" font-size="18" font-weight="900" fill="${st.color}" pointer-events="none">−</text>`;
+          subBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); lastBugInteractionAt = Date.now(); });
+          subBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); lastBugInteractionAt = Date.now(); handleZoneStep(st.zone, -1); });
+
+          // Plus button (expanded invisible hit rect for effortless finger taps)
+          const addBtn = document.createElementNS(ns, "g");
+          addBtn.setAttribute("class", "stepper-btn stepper-add");
+          addBtn.setAttribute("role", "button");
+          addBtn.setAttribute("aria-label", `放一隻瓢蟲到這區`);
+          addBtn.innerHTML = `<rect x="0" y="${-ph / 2 - 4}" width="${halfW + 3}" height="${ph + 8}" fill="transparent"/><text x="${halfW / 2}" y="5.5" text-anchor="middle" font-size="18" font-weight="900" fill="#047857" pointer-events="none">+</text>`;
+          addBtn.addEventListener("pointerdown", (e) => { e.stopPropagation(); lastBugInteractionAt = Date.now(); });
+          addBtn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); lastBugInteractionAt = Date.now(); handleZoneStep(st.zone, 1); });
+
+          pill.appendChild(subBtn);
+          pill.appendChild(addBtn);
+          g.appendChild(pill);
+          zoneSteppersLayer.appendChild(g);
+        });
+        updateZoneSteppersState();
+      }
+
+      function updateZoneSteppersState() {
+        const { z } = getCounts();
+        zoneSteppersLayer.querySelectorAll(".zone-stepper").forEach((g) => {
+          const zn = g.dataset.zone;
+          const sub = g.querySelector(".stepper-sub"), add = g.querySelector(".stepper-add");
+          if (sub) sub.setAttribute("opacity", z[zn] > 0 ? "1" : "0.32");
+          if (add) add.setAttribute("opacity", z.tray > 0 ? "1" : "0.32");
+        });
+      }
+
+      // Clean, zero-stray-lines onboarding cue: gentle pulsing ring + friendly pill inside 1st lily pad!
       function renderOnboardingCue() {
         onboardingLayer.innerHTML = "";
         if (hasPlacedOnce) return;
-        const L = getLayout(), t = L.onboardTarget, ns = "http://www.w3.org/2000/svg";
-        const arrowPath = document.createElementNS(ns, "path");
-        arrowPath.setAttribute("d", isPortrait ? "M 105 462 Q 36 330 92 128" : "M 290 402 Q 210 340 176 232");
-        arrowPath.setAttribute("fill", "none"); arrowPath.setAttribute("stroke", "#047857"); arrowPath.setAttribute("stroke-width", "3");
-        arrowPath.setAttribute("stroke-dasharray", "6 5"); arrowPath.setAttribute("stroke-linecap", "round"); arrowPath.setAttribute("opacity", "0.65");
-        onboardingLayer.appendChild(arrowPath);
+        const L = getLayout(), c0 = L.circles[0], t = L.onboardTarget, ns = "http://www.w3.org/2000/svg";
+        const pulseRing = document.createElementNS(ns, "circle");
+        pulseRing.setAttribute("cx", c0.cx); pulseRing.setAttribute("cy", c0.cy); pulseRing.setAttribute("r", c0.r - 6);
+        pulseRing.setAttribute("fill", "none"); pulseRing.setAttribute("stroke", "#ffffff");
+        pulseRing.setAttribute("stroke-width", "3.2"); pulseRing.setAttribute("stroke-dasharray", "8 6");
+        pulseRing.setAttribute("class", "hint-pulse");
+        onboardingLayer.appendChild(pulseRing);
+
         const outer = document.createElementNS(ns, "g");
         outer.setAttribute("transform", `translate(${t.x}, ${t.y})`);
-        outer.innerHTML = `<g class="onboard-bounce"><rect x="-76" y="-20" width="152" height="38" rx="19" fill="#ffffff" stroke="#059669" stroke-width="2.6" filter="url(#softShadow)"/><text x="0" y="4" text-anchor="middle" font-size="13.5" font-weight="900" fill="#065f46">👆 點圓圈 放瓢蟲！</text></g>`;
+        outer.innerHTML = `<g class="onboard-bounce"><rect x="-78" y="-20" width="156" height="38" rx="19" fill="#ffffff" stroke="#059669" stroke-width="2.6" filter="url(#softShadow)"/><text x="0" y="4" text-anchor="middle" font-size="13" font-weight="900" fill="#065f46">👆 點荷葉 放瓢蟲！</text></g>`;
         onboardingLayer.appendChild(outer);
       }
 
+      // ============================================================
+      // 7. Geometry, Math & Kid-Friendly Strategy Coach
+      // ============================================================
       function clientToSvg(clientX, clientY) {
         const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY;
         const ctm = svg.getScreenCTM();
@@ -650,9 +1221,15 @@
         return "tray";
       }
 
+      function detectDragZone(rawX, rawY, visualX, visualY) {
+        const L = getLayout();
+        if (rawY >= L.trayYThreshold - 10) return "tray";
+        return detectZone(visualX, visualY);
+      }
+
       function getZoneLabel(zone) {
         const c = getLayout().circles;
-        return { L: `🔵 ${c[0].name}（算 1 次）`, LM: `✨ ${c[0].name}＋${c[1].name} 重疊區（×2！）`, M: `🟡 ${c[1].name}（算 1 次）`, MR: `✨ ${c[1].name}＋${c[2].name} 重疊區（×2！）`, R: `🩷 ${c[2].name}（算 1 次）`, tray: "🌿 放回草地" }[zone] || "";
+        return { L: `🔵 ${c[0].name}（算 1 次）`, LM: `👑 金色重疊區（戴皇冠×2！）`, M: `🟡 ${c[1].name}（算 1 次）`, MR: `👑 金色重疊區（戴皇冠×2！）`, R: `🩷 ${c[2].name}（算 1 次）`, tray: "🌿 放回草地" }[zone] || "";
       }
 
       function getCounts() {
@@ -661,7 +1238,53 @@
         return { z, c1: z.L + z.LM, c2: z.LM + z.M + z.MR, c3: z.MR + z.R };
       }
       function getLevel() { return LEVELS[currentLevelIndex]; }
-      function getLevelSolutionKey() { const lv = getLevel(); return lv.id === "custom" ? `custom-${lv.total}-${lv.targetPerCircle ?? "any"}` : `lv-${lv.id}`; }
+      function getLevelSolutionKeyFor(lv) { return `n-${lv.total}`; }
+      function getLevelSolutionKey() { return getLevelSolutionKeyFor(getLevel()); }
+      function getLevelSolutionsMap(lv) {
+        const key = getLevelSolutionKeyFor(lv);
+        if (!discoveredSolutions[key]) discoveredSolutions[key] = new Map();
+        return discoveredSolutions[key];
+      }
+      function getSubZoneList(lv) {
+        const N = lv.total, minK = Math.ceil(N / 3), maxK = Math.floor(N / 2), ks = [];
+        if (lv.targetPerCircle !== null) {
+          if (lv.targetPerCircle >= minK && lv.targetPerCircle <= maxK) ks.push(lv.targetPerCircle);
+        } else {
+          for (let k = minK; k <= maxK; k++) ks.push(k);
+        }
+        return ks.map((k) => ({ k, overlap: 3 * k - N, total: (3 * k - N) + 1 }));
+      }
+      function getSolutionsForK(lv, k) {
+        const map = discoveredSolutions[getLevelSolutionKeyFor(lv)], list = [];
+        if (!map) return list;
+        map.forEach((sol) => { if (sol.perCircle === k) list.push(sol); });
+        return list;
+      }
+      function getTotalPossibleSolutions(lv) {
+        return getSubZoneList(lv).reduce((sum, sz) => sum + sz.total, 0);
+      }
+      function getFoundSolutionsCount(lv) {
+        return getSubZoneList(lv).reduce((sum, sz) => sum + getSolutionsForK(lv, sz.k).length, 0);
+      }
+      function isLevelMastered(lv) {
+        const total = getTotalPossibleSolutions(lv);
+        return total > 0 && getFoundSolutionsCount(lv) >= total;
+      }
+      function getTotalSavedStickersAcrossAll() {
+        let count = 0;
+        Object.keys(discoveredSolutions).forEach((k) => { count += discoveredSolutions[k].size; });
+        return count;
+      }
+      function getFirstUnfinishedSubZone(lv, preferAfterK = null) {
+        const zones = getSubZoneList(lv);
+        const unfinished = zones.filter((sz) => getSolutionsForK(lv, sz.k).length < sz.total);
+        if (unfinished.length === 0) return null;
+        if (preferAfterK !== null) {
+          const next = unfinished.find((sz) => sz.k > preferAfterK);
+          if (next) return next;
+        }
+        return unfinished[0];
+      }
       function getActiveCoachTargetK() {
         const lv = getLevel(), minK = Math.ceil(lv.total / 3), maxK = Math.floor(lv.total / 2);
         if (lv.targetPerCircle !== null) return lv.targetPerCircle;
@@ -674,7 +1297,6 @@
         coachPanel.classList.remove("hidden");
         const lv = getLevel(), N = lv.total, minK = Math.ceil(N / 3), maxK = Math.floor(N / 2), k = getActiveCoachTargetK(), overlapNeeded = 3 * k - N;
         const { z, c1, c2, c3 } = getCounts(), curOverlap = z.LM + z.MR, cNames = getLayout().circles.map((c) => c.name);
-
         if (lv.targetPerCircle === null && maxK > minK) {
           coachTargetPicker.classList.remove("hidden"); coachTargetBtns.innerHTML = "";
           for (let cand = minK; cand <= maxK; cand++) {
@@ -685,41 +1307,35 @@
           }
         } else coachTargetPicker.classList.add("hidden");
 
-        coachStep1Text.innerHTML = `3 圈 × <b>${k}</b> ＝ <b>${3 * k}</b>，減掉 <b>${N}</b> 隻 → 差 <b>${overlapNeeded}</b> 隻，所以兩個重疊區合計放 <b>${overlapNeeded} 隻</b>！`;
+        coachStep1Text.innerHTML = `3 圈各 <b>${k}</b> 隻要 <b>${3 * k}</b> 隻，手上只有 <b>${N}</b> 隻 → 少了 <b>${overlapNeeded}</b> 隻！`;
 
-        // Respect Challenge Mode (自己數): teach the strategy without leaking live counts!
         if (gameMode === "challenge") {
-          coachStep2Badge.textContent = "自己數模式";
-          coachStep2Badge.className = "font-mono font-bold text-indigo-600";
-          coachStep2Text.innerHTML = overlapNeeded === 0
-            ? "這組不用放重疊區，直接平分到三個單獨區！（自己數模式不偷看目前隻數）"
-            : `先自己數出 <b>${overlapNeeded} 隻</b>放進兩個✨重疊區（兩邊怎麼分都 100% 有解）！`;
-          coachStep3Badge.textContent = "自己補齊";
-          coachStep3Badge.className = "font-mono text-[var(--muted-foreground)]";
-          coachStep3Text.innerHTML = `重疊區放好 ${overlapNeeded} 隻後，自己點數各圈還差幾隻到 <b>${k}</b>，補進單獨區再按檢查！`;
-          renderZoneLabelsAndCoachOverlay();
-          return;
+          coachStep2Badge.textContent = "自己數中"; coachStep2Badge.className = "font-mono font-bold text-indigo-600";
+          coachStep2Text.innerHTML = overlapNeeded === 0 ? "這題不用戴皇冠，直接平分到三片荷葉就好！" : `派 <b>${overlapNeeded} 隻</b>到✨金色重疊區戴皇冠（1 隻當 2 隻用）！`;
+          coachStep3Badge.textContent = "自己數完"; coachStep3Badge.className = "font-mono text-[var(--muted-foreground)]";
+          coachStep3Text.innerHTML = `皇冠瓢蟲放好後，自己數每片荷葉離 <b>${k}</b> 隻還差幾隻，補進去按檢查！`;
+          renderZoneLabelsAndCoachOverlay(); return;
         }
 
         const step2Done = curOverlap === overlapNeeded;
         coachStep2Badge.textContent = `${curOverlap}/${overlapNeeded} 隻` + (step2Done ? " ✓" : "");
         coachStep2Badge.className = step2Done ? "font-mono font-bold text-emerald-600" : "font-mono font-bold text-amber-600";
-        if (overlapNeeded === 0) coachStep2Text.textContent = curOverlap === 0 ? "這組不用放重疊區，直接平分給三個單獨區！" : "請把重疊區的瓢蟲移出來喔！";
-        else if (curOverlap < overlapNeeded) coachStep2Text.innerHTML = `先放 <b>${overlapNeeded - curOverlap} 隻</b>到發亮的✨重疊區（兩邊怎麼分都 100% 有解）！`;
-        else if (curOverlap > overlapNeeded) coachStep2Text.innerHTML = `重疊區多放了 <b>${curOverlap - overlapNeeded} 隻</b>，先移出來一些！`;
-        else coachStep2Text.textContent = "重疊區放對了！現在直接照第 ③ 步補單獨區，不用猜！";
+        if (overlapNeeded === 0) coachStep2Text.textContent = curOverlap === 0 ? "太棒了！這題不用戴皇冠，直接平分到三片荷葉！" : "這題不用放重疊區，把皇冠瓢蟲移出來喔！";
+        else if (curOverlap < overlapNeeded) coachStep2Text.innerHTML = `再放 <b>${overlapNeeded - curOverlap} 隻</b>進發亮的✨重疊區（放哪一邊都可以）！`;
+        else if (curOverlap > overlapNeeded) coachStep2Text.innerHTML = `皇冠瓢蟲多放了 <b>${curOverlap - overlapNeeded} 隻</b>，先移出來一些！`;
+        else coachStep2Text.textContent = "皇冠瓢蟲剛剛好！直接看第 ③ 步把荷葉補滿吧！";
 
         if (!step2Done) {
-          coachStep3Badge.textContent = "先完成②"; coachStep3Badge.className = "font-mono text-[var(--muted-foreground)]";
-          coachStep3Text.textContent = "重疊區放好後，這裡會幫你標出每圈還缺幾隻！";
+          coachStep3Badge.textContent = "等②完成"; coachStep3Badge.className = "font-mono text-[var(--muted-foreground)]";
+          coachStep3Text.textContent = "皇冠瓢蟲放好後，這裡會告訴你每片荷葉還要再放幾隻！";
         } else {
           const need1 = k - c1, need2 = k - c2, need3 = k - c3, allZero = need1 === 0 && need2 === 0 && need3 === 0 && z.tray === 0;
-          coachStep3Badge.textContent = allZero ? "完成 ✓" : "照缺口補";
+          coachStep3Badge.textContent = allZero ? "完成 ✓" : "照數字補";
           coachStep3Badge.className = allZero ? "font-mono font-bold text-emerald-600" : "font-mono font-bold text-indigo-600";
-          if (allZero) coachStep3Text.textContent = "太強了！完全沒靠運氣，用數學算出來了！";
+          if (allZero) coachStep3Text.textContent = "超神！完全沒用猜的就一次成功！";
           else {
-            const fmt = (name, diff) => diff > 0 ? `${name}補 <b>+${diff}</b>` : diff < 0 ? `${name}多 <b>${-diff}</b>` : `${name}<b>滿了</b>`;
-            coachStep3Text.innerHTML = `${fmt(cNames[0], need1)}、${fmt(cNames[1], need2)}、${fmt(cNames[2], need3)}（放單獨區）！`;
+            const fmt = (name, diff) => diff > 0 ? `${name}再放 <b>+${diff}</b>` : diff < 0 ? `${name}多了 <b>${-diff}</b>` : `${name}<b>滿了</b>`;
+            coachStep3Text.innerHTML = `${fmt(cNames[0], need1)}、${fmt(cNames[1], need2)}、${fmt(cNames[2], need3)}！`;
           }
         }
         renderZoneLabelsAndCoachOverlay();
@@ -737,7 +1353,6 @@
           zoneLabelsLayer.appendChild(g);
         });
         clearHintOverlay();
-        // Do not leak live deficits on the board in Challenge Mode (自己數)!
         if (!coachOpen || gameMode === "challenge") return;
         const lv = getLevel(), k = getActiveCoachTargetK(), overlapNeeded = 3 * k - lv.total, { z, c1, c2, c3 } = getCounts(), curOverlap = z.LM + z.MR;
         if (curOverlap < overlapNeeded) {
@@ -750,23 +1365,72 @@
           [k - c1, k - c2, k - c3].forEach((diff, i) => {
             const pos = L.shortfallPos[i], g = document.createElementNS(ns, "g");
             g.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
-            const ok = diff === 0, bg = ok ? "#10b981" : diff > 0 ? "#4f46e5" : "#e11d48", txt = ok ? "滿了 ✓" : diff > 0 ? `單獨區 +${diff}` : `多放 ${-diff}`;
-            g.innerHTML = `<rect x="-42" y="-11" width="84" height="22" rx="11" fill="${bg}" opacity="0.95"/><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${txt}</text>`;
+            const ok = diff === 0, bg = ok ? "#10b981" : diff > 0 ? "#4f46e5" : "#e11d48", txt = ok ? "滿了 ✓" : diff > 0 ? `再放 +${diff}` : `多了 ${-diff}`;
+            const sw = isPortrait ? 64 : 76, sf = isPortrait ? 10.5 : 11.5;
+            g.innerHTML = `<rect x="${-sw / 2}" y="-11" width="${sw}" height="22" rx="11" fill="${bg}" opacity="0.95"/><text x="0" y="4" text-anchor="middle" font-size="${sf}" font-weight="800" fill="#ffffff">${txt}</text>`;
             zoneLabelsLayer.appendChild(g);
           });
         }
       }
 
+      // ============================================================
+      // 8. Visual Mini-Sticker Stamp Builder (Replaces cryptic (2·0·2·0·2) tuples!)
+      // ============================================================
+      function buildMiniStampSVG(sol) {
+        // 3 mini overlapping circles with actual red dots or crisp zone counts!
+        const zoneSpots = [
+          { n: sol.L,  cx: 17, cy: 17, col: "#ef4444" },
+          { n: sol.LM, cx: 30, cy: 17, col: "#d97706" },
+          { n: sol.M,  cx: 43, cy: 17, col: "#ef4444" },
+          { n: sol.MR, cx: 56, cy: 17, col: "#d97706" },
+          { n: sol.R,  cx: 69, cy: 17, col: "#ef4444" }
+        ];
+        const nums = zoneSpots.map((z) =>
+          z.n > 0
+            ? `<circle cx="${z.cx}" cy="${z.cy}" r="5.5" fill="${z.col}"/><text x="${z.cx}" y="${z.cy + 2.8}" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">${z.n}</text>`
+            : `<text x="${z.cx}" y="${z.cy + 2.5}" text-anchor="middle" font-size="7" font-weight="700" fill="#94a3b8">·</text>`
+        ).join("");
+        return `<svg width="86" height="34" viewBox="0 0 86 34" aria-hidden="true">
+          <circle cx="22" cy="17" r="14" fill="#38bdf8" fill-opacity="0.18" stroke="#0369a1" stroke-width="1.3"/>
+          <circle cx="43" cy="17" r="14" fill="#fbbf24" fill-opacity="0.18" stroke="#b45309" stroke-width="1.3"/>
+          <circle cx="64" cy="17" r="14" fill="#f472b6" fill-opacity="0.18" stroke="#be185d" stroke-width="1.3"/>
+          ${nums}
+        </svg>`;
+      }
+
+      // ============================================================
+      // 9. UI & Living Ladybugs Rendering (Gold Crown + Open Wings!)
+      // ============================================================
+      function updateStarProgress() {
+        const storySolved = LEVELS.filter((lv) => lv.id !== "custom" && solvedLevels.has(lv.id)).length;
+        const storyMastered = LEVELS.filter((lv) => lv.id !== "custom" && isLevelMastered(lv)).length;
+        starProgressPill.innerHTML = storyMastered > 0
+          ? `⭐ ${storySolved}/10<span class="hidden sm:inline"> · 👑 ${storyMastered}</span>`
+          : `⭐ ${storySolved}/10`;
+      }
+
       function renderLevelTabs() {
         levelTabsEl.innerHTML = "";
+        let activeBtn = null;
         LEVELS.forEach((lv, idx) => {
           const btn = document.createElement("button"); btn.type = "button";
           const active = idx === currentLevelIndex;
+          const mastered = isLevelMastered(lv);
+          const solved = solvedLevels.has(lv.id) || getFoundSolutionsCount(lv) > 0;
           btn.className = ["px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition flex items-center gap-1 shrink-0",
-            active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent shadow-sm" : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"].join(" ");
-          btn.innerHTML = `<span>${lv.tab}</span>${solvedLevels.has(lv.id) ? "<span>★</span>" : ""}`;
-          btn.addEventListener("click", () => loadLevel(idx)); levelTabsEl.appendChild(btn);
+            active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent shadow-sm"
+            : mastered ? "bg-amber-500/12 text-[var(--foreground)] border-amber-500/50 hover:border-amber-500"
+            : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"].join(" ");
+          const badge = mastered ? `<span title="已收齊全部擺法">👑</span>` : solved ? "<span>⭐</span>" : "";
+          btn.innerHTML = `<span>${lv.tab}</span>${badge}`;
+          btn.addEventListener("click", () => loadLevel(idx));
+          levelTabsEl.appendChild(btn);
+          if (active) activeBtn = btn;
         });
+        if (activeBtn && activeBtn.scrollIntoView) {
+          requestAnimationFrame(() => activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+        }
+        updateStarProgress();
       }
 
       function renderSandboxControls() {
@@ -783,7 +1447,7 @@
           const btn = document.createElement("button"); btn.type = "button";
           btn.className = lv.targetPerCircle === opt.val ? "px-2 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]" : "px-2 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
           btn.textContent = opt.label;
-          btn.addEventListener("click", () => { lv.targetPerCircle = opt.val; updateMissionHeader(); renderSandboxControls(); renderSolutionsBook(); updateCountsUI(); updateCoachUI(); });
+          btn.addEventListener("click", () => { lv.targetPerCircle = opt.val; renderLevelTabs(); updateMissionHeader(); renderSandboxControls(); renderSolutionsBook(); updateCountsUI(); updateCoachUI(); });
           customTargetBtns.appendChild(btn);
         });
       }
@@ -797,14 +1461,56 @@
       function updateMissionHeader() {
         const lv = getLevel();
         missionPillCount.textContent = `🐞 ${lv.total} 隻`;
-        const baseGoal = lv.id === "custom" ? (lv.targetPerCircle ? `每圈剛好 ${lv.targetPerCircle} 隻` : "三個圈一樣多") : lv.goalLabel;
-        missionPillGoal.textContent = solvedLevels.has(lv.id) ? `${baseGoal} ★` : baseGoal;
+        const baseGoal = lv.id === "custom" ? (lv.targetPerCircle ? `每圈剛好 ${lv.targetPerCircle} 隻` : "三片荷葉一樣多") : lv.goalLabel;
+        const found = getFoundSolutionsCount(lv), total = getTotalPossibleSolutions(lv);
+        if (total > 0 && found >= total) {
+          missionPillGoal.innerHTML = `${baseGoal} 👑<span class="hidden sm:inline"> 全制霸</span>`;
+        } else if (found > 0) {
+          missionPillGoal.innerHTML = `${baseGoal} ⭐<span class="hidden sm:inline"> ${found}/${total}</span>`;
+        } else {
+          missionPillGoal.textContent = baseGoal;
+        }
       }
 
       function createLadybugSVGElement(bug) {
         const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g");
         g.setAttribute("class", "ladybug-group"); g.dataset.id = bug.id;
-        g.innerHTML = `<g class="bug-inner"><circle cx="0" cy="0" r="24" fill="transparent"/><circle class="selection-ring" cx="0" cy="0" r="23" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="5 3" opacity="0"/><circle class="magic-ring" cx="0" cy="0" r="21" fill="#fef08a" fill-opacity="0" stroke="#f59e0b" stroke-width="2" stroke-opacity="0"/><ellipse cx="0" cy="15" rx="12" ry="4.2" fill="#064e3b" opacity="0.22"/><g stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"><line x1="-11" y1="-3" x2="-17" y2="-7"/><line x1="-12" y1="3" x2="-18" y2="3"/><line x1="-11" y1="9" x2="-16" y2="12"/><line x1="11" y1="-3" x2="17" y2="-7"/><line x1="12" y1="3" x2="18" y2="3"/><line x1="11" y1="9" x2="16" y2="12"/></g><ellipse cx="0" cy="2.5" rx="13" ry="14" fill="#ef4444" stroke="#1f2937" stroke-width="2"/><path d="M 0 -10 L 0 16.5" stroke="#1f2937" stroke-width="1.8"/><ellipse cx="-4.8" cy="-2" rx="2.6" ry="4.4" fill="#fca5a5" opacity="0.55" transform="rotate(-18 -4.8 -2)"/><circle cx="0" cy="-10.8" r="6.5" fill="#1f2937"/><circle cx="-2.5" cy="-11.8" r="1.8" fill="#ffffff"/><circle cx="2.5" cy="-11.8" r="1.8" fill="#ffffff"/><circle cx="-2.2" cy="-11.8" r="0.85" fill="#1f2937"/><circle cx="2.8" cy="-11.8" r="0.85" fill="#1f2937"/><path d="M -3 -16.5 Q -6.5 -21.5 -9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/><path d="M 3 -16.5 Q 6.5 -21.5 9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/><circle cx="-5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="-6.6" cy="6.8" r="2.1" fill="#1f2937"/><circle cx="6.6" cy="6.8" r="2.1" fill="#1f2937"/><g class="magic-badge" opacity="0" transform="translate(13, -13)"><circle cx="0" cy="0" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/><text x="0" y="3.2" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">×2</text></g></g>`;
+        const delay = ((parseInt(bug.id.split("-")[1], 10) || 0) * 0.25) % 2.4;
+        g.innerHTML = `<g class="bug-inner">
+          <g class="bug-idle" style="animation-delay:${delay.toFixed(2)}s">
+            <circle cx="0" cy="0" r="18" fill="transparent"/>
+            <circle class="selection-ring" cx="0" cy="0" r="22" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="5 3" opacity="0"/>
+            <circle class="magic-ring" cx="0" cy="0" r="21" fill="#fef08a" fill-opacity="0" stroke="#f59e0b" stroke-width="2" stroke-opacity="0"/>
+            <ellipse cx="0" cy="15" rx="12" ry="4.2" fill="#064e3b" opacity="0.22"/>
+            <!-- Open flying translucent wings (shown while dragging!) -->
+            <g class="wings-open" opacity="0">
+              <ellipse cx="-16" cy="-1" rx="12" ry="6.5" fill="#fef2f2" fill-opacity="0.88" stroke="#ef4444" stroke-width="1.4" transform="rotate(-24 -16 -1)"/>
+              <ellipse cx="16" cy="-1" rx="12" ry="6.5" fill="#fef2f2" fill-opacity="0.88" stroke="#ef4444" stroke-width="1.4" transform="rotate(24 16 -1)"/>
+            </g>
+            <g stroke="#1f2937" stroke-width="1.8" stroke-linecap="round">
+              <line x1="-11" y1="-3" x2="-17" y2="-7"/><line x1="-12" y1="3" x2="-18" y2="3"/><line x1="-11" y1="9" x2="-16" y2="12"/>
+              <line x1="11" y1="-3" x2="17" y2="-7"/><line x1="12" y1="3" x2="18" y2="3"/><line x1="11" y1="9" x2="16" y2="12"/>
+            </g>
+            <ellipse cx="0" cy="2.5" rx="13" ry="14" fill="#ef4444" stroke="#1f2937" stroke-width="2"/>
+            <path d="M 0 -10 L 0 16.5" stroke="#1f2937" stroke-width="1.8"/>
+            <ellipse cx="-4.8" cy="-2" rx="2.6" ry="4.4" fill="#fca5a5" opacity="0.55" transform="rotate(-18 -4.8 -2)"/>
+            <circle cx="0" cy="-10.8" r="6.5" fill="#1f2937"/>
+            <circle cx="-2.5" cy="-11.8" r="1.9" fill="#ffffff"/><circle cx="2.5" cy="-11.8" r="1.9" fill="#ffffff"/>
+            <circle cx="-2.2" cy="-11.8" r="0.9" fill="#1f2937"/><circle cx="2.8" cy="-11.8" r="0.9" fill="#1f2937"/>
+            <path d="M -3 -16.5 Q -6.5 -21.5 -9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M 3 -16.5 Q 6.5 -21.5 9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="-5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="5.8" cy="-0.8" r="2.1" fill="#1f2937"/>
+            <circle cx="-6.6" cy="6.8" r="2.1" fill="#1f2937"/><circle cx="6.6" cy="6.8" r="2.1" fill="#1f2937"/>
+            <!-- Little Golden Crown + ×2 Magic Badge when inside golden overlap! -->
+            <g class="magic-crown" opacity="0" transform="translate(0, -18.5)">
+              <path d="M -6.5 3 L -8 -4 L -3 0 L 0 -5.5 L 3 0 L 8 -4 L 6.5 3 Z" fill="#facc15" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/>
+            </g>
+            <g class="magic-badge" opacity="0" transform="translate(13.5, 11)">
+              <circle cx="0" cy="0" r="8.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="0" y="3" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">×2</text>
+            </g>
+          </g>
+        </g>`;
         g.addEventListener("pointerdown", (e) => onBugPointerDown(e, bug.id));
         return g;
       }
@@ -812,8 +1518,30 @@
       function layoutAllZones() {
         ["L", "LM", "M", "MR", "R", "tray"].forEach((zone) => {
           const inZone = bugs.filter((b) => b.zone === zone), slots = getSlotsForZone(zone, inZone.length), scale = getZoneBugScale(zone, inZone.length);
-          inZone.forEach((bug, idx) => { const [sx, sy] = slots[idx] || [190, 502]; bug.x = sx; bug.y = sy; bug.scale = scale; });
+          inZone.forEach((bug, idx) => { const [sx, sy] = slots[idx] || [190, 512]; bug.x = sx; bug.y = sy; bug.scale = scale; });
         });
+      }
+
+      function renderSelectedActionPill() {
+        selectedActionLayer.innerHTML = "";
+        if (!selectedBugId || dragState) return;
+        const bug = bugs.find((b) => b.id === selectedBugId);
+        if (!bug || bug.zone === "tray") return;
+        const L = getLayout(), ns = "http://www.w3.org/2000/svg";
+        const px = Math.max(48, Math.min(L.w - 48, bug.x));
+        const py = bug.y < 60 ? bug.y + 34 : bug.y - 34;
+        const g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "cursor-pointer");
+        g.setAttribute("transform", `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", "把這隻瓢蟲放回草地");
+        g.innerHTML = `<rect x="-42" y="-14" width="84" height="28" rx="14" fill="#059669" stroke="#ffffff" stroke-width="2" filter="url(#softShadow)"/><text x="0" y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">↩ 回草地</text>`;
+        g.addEventListener("pointerdown", (e) => {
+          e.preventDefault(); e.stopPropagation();
+          lastBugInteractionAt = Date.now();
+          placeBugInZone(bug, "tray");
+        });
+        selectedActionLayer.appendChild(g);
       }
 
       function syncBugsDOM() {
@@ -821,30 +1549,41 @@
           let el = ladybugsLayer.querySelector(`[data-id="${bug.id}"]`);
           if (!el) { el = createLadybugSVGElement(bug); ladybugsLayer.appendChild(el); }
           if (!dragState || dragState.bugId !== bug.id) el.setAttribute("transform", `translate(${bug.x.toFixed(1)}, ${bug.y.toFixed(1)}) scale(${(bug.scale || 1).toFixed(2)})`);
-          const isOverlap = bug.zone === "LM" || bug.zone === "MR", mRing = el.querySelector(".magic-ring"), mBadge = el.querySelector(".magic-badge");
+          const isOverlap = bug.zone === "LM" || bug.zone === "MR";
+          const mRing = el.querySelector(".magic-ring"), mBadge = el.querySelector(".magic-badge"), mCrown = el.querySelector(".magic-crown");
           if (mRing) { mRing.setAttribute("fill-opacity", isOverlap ? "0.55" : "0"); mRing.setAttribute("stroke-opacity", isOverlap ? "0.95" : "0"); }
           if (mBadge) mBadge.setAttribute("opacity", isOverlap ? "1" : "0");
+          if (mCrown) mCrown.setAttribute("opacity", isOverlap ? "1" : "0");
           el.classList.toggle("selected", selectedBugId === bug.id);
         });
+        renderSelectedActionPill();
         updateTrayStatusText();
       }
 
-      function updateTrayStatusText() {
+      function updateTrayStatusText(isDraggingOverTray = false) {
         const { z } = getCounts();
-        if (selectedBugId) {
-          const selBug = bugs.find((b) => b.id === selectedBugId);
-          if (selBug && selBug.zone !== "tray") {
-            trayStatusText.textContent = "🌿 點這裡把選中的瓢蟲收回草地";
-            trayStatusText.setAttribute("opacity", z.tray === 0 ? "0.95" : "0"); return;
-          }
+        trayCountBadgeText.textContent = z.tray > 0 ? `🌿 草地 ${z.tray} 隻` : "✨ 草地空了";
+        const selBug = selectedBugId ? bugs.find((b) => b.id === selectedBugId) : null;
+        const isSelectingPlaced = Boolean(selBug && selBug.zone !== "tray");
+        const highlightTray = isDraggingOverTray || isSelectingPlaced;
+        trayBgPath.setAttribute("stroke", highlightTray ? "#047857" : "#15803d");
+        trayBgPath.setAttribute("stroke-width", highlightTray ? "4" : "2");
+        if (isDraggingOverTray) {
+          trayStatusText.textContent = "🌿 放開！回到草地休息";
+          trayStatusText.setAttribute("opacity", "1");
+          return;
         }
-        if (z.tray === 0) { trayStatusText.textContent = "✨ 全部瓢蟲都進荷葉圈圈囉！"; trayStatusText.setAttribute("opacity", "0.9"); }
+        if (isSelectingPlaced) {
+          trayStatusText.textContent = "🌿 點這裡把這隻放回草地";
+          trayStatusText.setAttribute("opacity", z.tray === 0 ? "0.98" : "0");
+          return;
+        }
+        if (z.tray === 0) { trayStatusText.textContent = "✨ 全部瓢蟲都飛上荷葉囉！"; trayStatusText.setAttribute("opacity", "0.9"); }
         else trayStatusText.setAttribute("opacity", "0");
       }
 
       function updateCountsUI(forceReveal = false) {
         const { z, c1, c2, c3 } = getCounts();
-        trayRemainingCountEl.textContent = z.tray;
         const showNumbers = gameMode === "practice" || forceReveal, lv = getLevel(), allEqual = c1 === c2 && c2 === c3 && c1 > 0, isWinNow = checkWinCondition(false);
         [c1, c2, c3].forEach((val, idx) => {
           const i = idx + 1;
@@ -855,15 +1594,17 @@
           document.getElementById(`badgeC${i}Rect`).setAttribute("fill", happy ? "#ecfdf5" : "#ffffff");
         });
         updateTrayStatusText();
+        updateZoneSteppersState();
       }
 
       function renderZoneHover(zone) {
         zoneHoverLayer.innerHTML = "";
+        updateTrayStatusText(zone === "tray");
         if (!zone || zone === "tray") return;
         const ns = "http://www.w3.org/2000/svg", L = getLayout();
         if (zone === "LM" || zone === "MR") {
           const u = document.createElementNS(ns, "use"); u.setAttribute("href", zone === "LM" ? "#lensLMPath" : "#lensMRPath");
-          u.setAttribute("fill", "#fef08a"); u.setAttribute("fill-opacity", "0.6"); u.setAttribute("stroke", "#f59e0b"); u.setAttribute("stroke-width", "3.5");
+          u.setAttribute("fill", "#fef08a"); u.setAttribute("fill-opacity", "0.62"); u.setAttribute("stroke", "#f59e0b"); u.setAttribute("stroke-width", "3.5");
           zoneHoverLayer.appendChild(u);
         } else {
           const c = L.circles[zone === "L" ? 0 : zone === "M" ? 1 : 2], circle = document.createElementNS(ns, "circle");
@@ -874,18 +1615,86 @@
       }
 
       function renderSolutionsBook() {
-        const key = getLevelSolutionKey(), map = discoveredSolutions[key];
-        if (!map || map.size === 0) {
-          solutionsCounterEl.textContent = "已發現 0 種";
-          solutionsListEl.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">過關就會收集一種擺法，試著找出更多種！</span>`; return;
+        const lv = getLevel(), subZones = getSubZoneList(lv);
+        const totalPossible = getTotalPossibleSolutions(lv);
+        const foundCount = getFoundSolutionsCount(lv);
+        const allFound = totalPossible > 0 && foundCount >= totalPossible;
+
+        if (allFound) {
+          solutionsCounterEl.className = "text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-[var(--foreground)] border border-amber-500/45";
+          solutionsCounterEl.textContent = `🏆 大破關 ${foundCount}/${totalPossible}`;
+        } else {
+          solutionsCounterEl.className = "text-xs font-mono text-[var(--muted-foreground)]";
+          solutionsCounterEl.textContent = `已收集 ${foundCount} / ${totalPossible} 張`;
         }
-        solutionsCounterEl.textContent = `已發現 ${map.size} 種`; solutionsListEl.innerHTML = "";
-        map.forEach((sol) => {
-          const pill = document.createElement("span");
-          pill.className = "inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-mono bg-emerald-500/15 text-[var(--foreground)] border border-emerald-500/35";
-          pill.innerHTML = `<span>每圈${sol.perCircle}</span><span class="opacity-70">(${sol.L}·<b>${sol.LM}</b>·${sol.M}·<b>${sol.MR}</b>·${sol.R})</span>`;
-          solutionsListEl.appendChild(pill);
+
+        solutionsListEl.innerHTML = "";
+        subZones.forEach((sz, idx) => {
+          const sols = getSolutionsForK(lv, sz.k);
+          const subFound = sols.length;
+          const subRem = Math.max(0, sz.total - subFound);
+          const subDone = subFound >= sz.total;
+          const unlocked = subFound > 0 || lv.targetPerCircle !== null;
+
+          const box = document.createElement("div");
+          box.className = allFound
+            ? "rounded-xl p-2 border border-amber-500/45 bg-amber-500/10 space-y-1.5"
+            : subDone
+              ? "rounded-xl p-2 border border-emerald-500/45 bg-emerald-500/10 space-y-1.5"
+              : unlocked
+                ? "rounded-xl p-2 border border-[var(--border)] bg-[var(--background)] space-y-1.5"
+                : "rounded-xl p-2 border border-dashed border-[var(--border)] bg-[var(--background)] space-y-1.5";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center justify-between gap-2 text-xs";
+          const mysteryNum = subZones.length > 1 ? ` ${idx + 1}` : "";
+          const titleHtml = unlocked
+            ? `<span class="font-extrabold text-[var(--foreground)]">🎯 每圈 ${sz.k} 隻</span>`
+            : `<span class="font-extrabold text-[var(--muted-foreground)]">🔒 神秘小區${mysteryNum}（每圈 ? 隻）</span>`;
+          const badgeHtml = allFound
+            ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/25 text-[var(--foreground)]">👑 ${sz.total}/${sz.total}</span>`
+            : subDone
+              ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-[var(--foreground)]">🏅 小破關！${sz.total}/${sz.total}</span>`
+              : `<span class="text-[11px] font-mono font-bold text-[var(--muted-foreground)]">${subFound} / ${sz.total}</span>`;
+          header.innerHTML = `<div class="flex items-center gap-1.5 flex-wrap">${titleHtml}</div>${badgeHtml}`;
+          box.appendChild(header);
+
+          const row = document.createElement("div");
+          row.className = "flex flex-wrap gap-1.5 items-center";
+          sols.forEach((sol) => {
+            const card = document.createElement("div");
+            card.className = allFound
+              ? "inline-flex flex-col items-center px-1.5 py-1 rounded-xl bg-[var(--card)] border border-amber-500/45 shadow-sm"
+              : "inline-flex flex-col items-center px-1.5 py-1 rounded-xl bg-[var(--card)] border border-emerald-500/35";
+            card.innerHTML = `${buildMiniStampSVG(sol)}`;
+            row.appendChild(card);
+          });
+
+          if (!subDone) {
+            const showSlots = Math.min(subRem, 4);
+            for (let i = 0; i < showSlots; i++) {
+              const slot = document.createElement("div");
+              slot.className = "inline-flex flex-col items-center justify-center w-[92px] h-[44px] rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--card)] opacity-80 text-[var(--muted-foreground)]";
+              slot.innerHTML = `<span class="text-xs font-black opacity-60">?</span><span class="text-[9px] font-bold opacity-70">待發現</span>`;
+              row.appendChild(slot);
+            }
+            if (subRem > showSlots) {
+              const more = document.createElement("span");
+              more.className = "text-[11px] font-bold px-2 py-1 rounded-xl bg-[var(--card)] border border-dashed border-[var(--border)] text-[var(--muted-foreground)]";
+              more.textContent = `+${subRem - showSlots} 張`;
+              row.appendChild(more);
+            }
+          }
+          box.appendChild(row);
+          solutionsListEl.appendChild(box);
         });
+
+        if (allFound) {
+          const banner = document.createElement("div");
+          banner.className = "w-full px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/45 text-xs font-extrabold text-[var(--foreground)] flex items-center gap-1.5";
+          banner.innerHTML = `<span>🎉</span><span>太神啦！${lv.total} 隻瓢蟲全部 ${subZones.length} 個小區（共 ${totalPossible} 種擺法）全都收齊囉！</span>`;
+          solutionsListEl.appendChild(banner);
+        }
       }
 
       function setFeedback(emoji, msg, showNext = false) {
@@ -895,62 +1704,90 @@
       function clearHintOverlay() { hintOverlay.innerHTML = ""; hintOverlay.setAttribute("opacity", "0"); }
       function updateUndoBtn() { undoBtn.disabled = moveHistory.length === 0; }
 
+      function shakeElement(el) {
+        if (!el) return;
+        el.classList.remove("shake-now");
+        void el.offsetWidth;
+        el.classList.add("shake-now");
+      }
+
+      // ============================================================
+      // 10. Pointer / Drag / Tap-to-Return Interactions
+      // ============================================================
       function onBugPointerDown(e, bugId) {
-        cancelCountAnimation();
-        clearChallengePeek();
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
         e.preventDefault(); e.stopPropagation();
+        lastBugInteractionAt = Date.now();
         const bug = bugs.find((b) => b.id === bugId); if (!bug) return;
         const pt = clientToSvg(e.clientX, e.clientY), el = ladybugsLayer.querySelector(`[data-id="${bugId}"]`);
-        if (el) { ladybugsLayer.appendChild(el); el.classList.add("dragging"); try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+        try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+        if (el) { ladybugsLayer.appendChild(el); el.classList.add("dragging"); }
         SFX.pickup();
-        const liftOffsetY = e.pointerType === "touch" ? (isPortrait ? -28 : -24) : 0;
-        dragState = { bugId, pointerId: e.pointerId, startSvgX: pt.x, startSvgY: pt.y, origX: bug.x, origY: bug.y, liftOffsetY, moved: false };
+        const liftOffsetY = e.pointerType === "touch" ? -16 : 0;
+        dragState = { bugId, pointerId: e.pointerId, startSvgX: pt.x, startSvgY: pt.y, origX: bug.x, origY: bug.y, curRawX: pt.x, curRawY: pt.y, liftOffsetY, moved: false };
         const onMove = (ev) => {
           if (!dragState || ev.pointerId !== dragState.pointerId) return;
           ev.preventDefault();
           const cur = clientToSvg(ev.clientX, ev.clientY), dx = cur.x - dragState.startSvgX, dy = cur.y - dragState.startSvgY;
-          if (!dragState.moved && Math.hypot(dx, dy) > 6) { dragState.moved = true; selectedBugId = null; }
-          const L = getLayout();
-          const nx = Math.max(18, Math.min(L.w - 18, dragState.origX + dx)), ny = Math.max(18, Math.min(L.h - 18, dragState.origY + dy + (dragState.moved ? dragState.liftOffsetY : 0)));
+          dragState.curRawX = cur.x; dragState.curRawY = cur.y;
+          if (!dragState.moved && Math.hypot(dx, dy) > 6) { dragState.moved = true; selectedBugId = null; selectedActionLayer.innerHTML = ""; }
+          const L = getLayout(), inGrassMagnet = cur.y >= L.trayYThreshold - 10;
+          const appliedLift = dragState.moved && !inGrassMagnet ? dragState.liftOffsetY : 0;
+          const nx = Math.max(18, Math.min(L.w - 18, dragState.origX + dx)), ny = Math.max(18, Math.min(L.h - 18, dragState.origY + dy + appliedLift));
           bug.x = nx; bug.y = ny;
-          if (el) el.setAttribute("transform", `translate(${nx.toFixed(1)}, ${ny.toFixed(1)}) scale(${(L.bugScale * 1.16).toFixed(2)})`);
-          const hoverZone = detectZone(nx, ny); renderZoneHover(hoverZone);
+          if (el) el.setAttribute("transform", `translate(${nx.toFixed(1)}, ${ny.toFixed(1)}) scale(${(L.bugScale * 1.18).toFixed(2)})`);
+          const hoverZone = detectDragZone(cur.x, cur.y, nx, ny); renderZoneHover(hoverZone);
           dragZonePill.textContent = getZoneLabel(hoverZone); dragZonePill.style.opacity = "1";
         };
         const onUp = (ev) => {
           if (!dragState || ev.pointerId !== dragState.pointerId) return;
+          lastBugInteractionAt = Date.now();
           window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("pointercancel", onUp);
-          if (el) { el.classList.remove("dragging"); try { el.releasePointerCapture(ev.pointerId); } catch (_) {} }
+          try { svg.releasePointerCapture(ev.pointerId); } catch (_) {}
+          if (el) el.classList.remove("dragging");
           renderZoneHover(null); dragZonePill.style.opacity = "0";
-          const wasMoved = dragState.moved; dragState = null;
-          if (!wasMoved) {
-            // If another bug is ALREADY selected, tapping a bug in a DIFFERENT zone moves the selected bug into that zone!
+          const st = dragState; dragState = null;
+          if (!st.moved) {
             if (selectedBugId && selectedBugId !== bugId) {
               const selBug = bugs.find((b) => b.id === selectedBugId);
-              if (selBug && selBug.zone !== bug.zone) {
-                placeBugInZone(selBug, bug.zone);
-                return;
-              }
+              if (selBug && selBug.zone !== bug.zone) { placeBugInZone(selBug, bug.zone); return; }
             }
-            // Repeat-tap convenience: if nothing is selected and grass still has bugs, tapping inside a circle adds 1 bug from grass!
-            const trayBug = bugs.find((b) => b.zone === "tray");
-            if (!selectedBugId && bug.zone !== "tray" && trayBug) { placeBugInZone(trayBug, bug.zone); return; }
+            if (selectedBugId === bugId && bug.zone !== "tray") { placeBugInZone(bug, "tray"); return; }
             selectedBugId = selectedBugId === bugId ? null : bugId; syncBugsDOM();
-            if (selectedBugId) setFeedback("👆", "選好這隻瓢蟲囉！點別的圓圈搬家，或點下方草地回家。");
-            else setFeedback("👌", "已取消選取，點圓圈或拖曳瓢蟲繼續玩！");
+            if (selectedBugId) {
+              setFeedback("👆", bug.zone === "tray"
+                ? "點荷葉把瓢蟲放進去！"
+                : "點「↩ 回草地」或再點牠一下就能回家！");
+            } else {
+              setFeedback("🐸", "點荷葉放瓢蟲，或直接拖上去！");
+            }
             return;
           }
-          placeBugInZone(bug, detectZone(bug.x, bug.y));
+          placeBugInZone(bug, detectDragZone(st.curRawX, st.curRawY, bug.x, bug.y));
         };
         window.addEventListener("pointermove", onMove, { passive: false });
         window.addEventListener("pointerup", onUp);
         window.addEventListener("pointercancel", onUp);
       }
 
+      svg.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer") || e.target.closest("#zoneSteppersLayer")) {
+          svgTapStart = null;
+          return;
+        }
+        svgTapStart = { x: e.clientX, y: e.clientY, scrollY: window.scrollY };
+      });
+
       svg.addEventListener("click", (e) => {
-        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges")) return;
-        cancelCountAnimation();
-        clearChallengePeek();
+        if (Date.now() - lastBugInteractionAt < 250) return;
+        if (e.target.closest(".ladybug-group") || e.target.closest("#circleBadges") || e.target.closest("#selectedActionLayer") || e.target.closest("#zoneSteppersLayer")) return;
+        if (svgTapStart) {
+          const movedDist = Math.hypot(e.clientX - svgTapStart.x, e.clientY - svgTapStart.y);
+          const scrolledDist = Math.abs(window.scrollY - svgTapStart.scrollY);
+          svgTapStart = null;
+          if (movedDist > 12 || scrolledDist > 6) return;
+        }
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
         const pt = clientToSvg(e.clientX, e.clientY), targetZone = detectZone(pt.x, pt.y);
         if (selectedBugId) { const bug = bugs.find((b) => b.id === selectedBugId); if (bug) placeBugInZone(bug, targetZone); return; }
         if (targetZone !== "tray") { const trayBug = bugs.find((b) => b.zone === "tray"); if (trayBug) placeBugInZone(trayBug, targetZone); }
@@ -963,56 +1800,43 @@
         bug.zone = newZone; selectedBugId = null;
         layoutAllZones(); syncBugsDOM(); updateCountsUI(); updateCoachUI();
 
-        const { z } = getCounts();
-        const cNames = getLayout().circles.map((c) => c.name);
-        if (newZone === "LM" || newZone === "MR") {
-          SFX.dropMagic();
-          setFeedback("✨", `放進金色重疊區（算 2 次）！${z.tray > 0 ? `草地還剩 ${z.tray} 隻。` : "全部瓢蟲都進圓圈囉！"}`);
-        } else if (newZone === "tray") {
-          SFX.dropTray();
-          setFeedback("🌿", `已放回草地休息區！（草地還有 ${z.tray} 隻）`);
-        } else {
-          SFX.dropNormal();
-          const zName = newZone === "L" ? cNames[0] : newZone === "M" ? cNames[1] : cNames[2];
-          setFeedback("🐞", `放進${zName}囉！${z.tray > 0 ? `草地還剩 ${z.tray} 隻。` : "全部放完囉，檢查一下是否三圈一樣多！"}`);
-        }
+        if (newZone !== "tray") spawnWaterRipple(bug.x, bug.y, newZone === "LM" || newZone === "MR" ? "#facc15" : "#ffffff");
+        const { z } = getCounts(), cNames = getLayout().circles.map((c) => c.name);
+        if (newZone === "LM" || newZone === "MR") { SFX.dropMagic(); setFeedback("👑", `戴皇冠 ×2！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
+        else if (newZone === "tray") { SFX.dropTray(); setFeedback("🌿", `回草地囉（草地 ${z.tray} 隻）`); }
+        else { SFX.dropNormal(); const zName = newZone === "L" ? cNames[0] : newZone === "M" ? cNames[1] : cNames[2]; setFeedback("🐞", `放進${zName}！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
         if (gameMode === "practice" && checkWinCondition(false)) handleVictory();
       }
 
+      // ============================================================
+      // 11. Hop-Counting Animation (with Voice Counting!)
+      // ============================================================
       async function animateCountCircle(circleIdx) {
-        cancelCountAnimation();
-        clearChallengePeek();
-        const myToken = countAnimToken;
-        const L = getLayout(), ringEl = document.getElementById(`circle${circleIdx}Ring`);
+        cancelCountAnimation(); clearChallengePeek();
+        const myToken = countAnimToken, L = getLayout(), ringEl = document.getElementById(`circle${circleIdx}Ring`);
         ringEl.setAttribute("stroke-width", "6");
         const zones = circleIdx === 1 ? ["L", "LM"] : circleIdx === 2 ? ["LM", "M", "MR"] : ["MR", "R"];
         const targetBugs = bugs.filter((b) => zones.includes(b.zone)), circleName = L.circles[circleIdx - 1].name;
-        if (targetBugs.length === 0) {
-          setFeedback("🔍", `${circleName}目前有 0 隻瓢蟲！`);
-          await wait(450);
-          if (myToken === countAnimToken) updateCountsUI(false);
-          return;
-        }
+        if (targetBugs.length === 0) { setFeedback("🔍", `${circleName}目前是空的（0 隻）！`); await wait(450); if (myToken === countAnimToken) updateCountsUI(false); return; }
         setFeedback("🔢", `一起數數看${circleName}有幾隻瓢蟲…`);
-        const ns = "http://www.w3.org/2000/svg", stepDelay = targetBugs.length > 6 ? 200 : 280;
+        const ns = "http://www.w3.org/2000/svg", stepDelay = targetBugs.length > 6 ? 260 : 340;
         for (let i = 0; i < targetBugs.length; i++) {
           if (myToken !== countAnimToken) return;
           const b = targetBugs[i], inner = ladybugsLayer.querySelector(`[data-id="${b.id}"] .bug-inner`);
           if (inner) { inner.classList.remove("ladybug-body-hop"); void inner.offsetWidth; inner.classList.add("ladybug-body-hop"); }
           SFX.countStep(i);
-          const numG = document.createElementNS(ns, "g"); numG.setAttribute("transform", `translate(${b.x}, ${b.y - 20})`);
+          speakNumberZh(i + 1);
+          const numG = document.createElementNS(ns, "g"); numG.setAttribute("transform", `translate(${b.x - 10}, ${b.y - 20})`);
           numG.innerHTML = `<circle cx="0" cy="0" r="11" fill="${L.circles[circleIdx - 1].color}" stroke="#ffffff" stroke-width="1.8"/><text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${i + 1}</text>`;
-          countNumbersLayer.appendChild(numG);
-          await wait(stepDelay);
+          countNumbersLayer.appendChild(numG); await wait(stepDelay);
         }
         if (myToken !== countAnimToken) return;
         document.getElementById(`countC${circleIdx}Text`).textContent = targetBugs.length;
         const overlapCount = targetBugs.filter((b) => b.zone === "LM" || b.zone === "MR").length;
-        setFeedback(overlapCount > 0 ? "✨" : "🔢", overlapCount > 0 ? `${circleName}共有 ${targetBugs.length} 隻！（其中 ${overlapCount} 隻住在魔法重疊區）` : `${circleName}共有 ${targetBugs.length} 隻瓢蟲！`);
+        setFeedback(overlapCount > 0 ? "👑" : "🔢", overlapCount > 0 ? `${circleName}共有 ${targetBugs.length} 隻！（其中 ${overlapCount} 隻戴著金色皇冠喔）` : `${circleName}共有 ${targetBugs.length} 隻瓢蟲！`);
         await wait(700);
         if (myToken !== countAnimToken) return;
-        countNumbersLayer.innerHTML = "";
-        updateCountsUI(false);
+        countNumbersLayer.innerHTML = ""; updateCountsUI(false);
       }
 
       document.getElementById("badgeC1").addEventListener("click", () => animateCountCircle(1));
@@ -1020,108 +1844,482 @@
       document.getElementById("badgeC3").addEventListener("click", () => animateCountCircle(3));
       function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
+      // ============================================================
+      // 12. Check, Wiggle Feedback & Joyful Victory Modal!
+      // ============================================================
       function checkWinCondition(withFeedback = true) {
         const lv = getLevel(), { z, c1, c2, c3 } = getCounts(), names = getLayout().circles.map((c) => c.name);
-        if (z.tray > 0) { if (withFeedback) { SFX.tryAgain(); setFeedback("🌿", `草地還有 ${z.tray} 隻瓢蟲沒放進去喔！`); } return false; }
-        if (!(c1 === c2 && c2 === c3)) {
+        if (z.tray > 0) {
           if (withFeedback) {
             SFX.tryAgain();
-            updateCountsUI(true);
-            setFeedback("🤔", `現在是 ${names[0]} ${c1}、${names[1]} ${c2}、${names[2]} ${c3} 隻，還沒一樣多！點「🧠 怎麼算？」看解法。`);
-            if (gameMode === "challenge") {
-              clearChallengePeek();
-              challengePeekTimer = setTimeout(() => { updateCountsUI(false); }, 2200);
-            }
+            shakeElement(grassCountBadge);
+            setFeedback("🌿", `草地還有 ${z.tray} 隻瓢蟲在排隊喔！全部都要放上荷葉才算完成！`);
+          }
+          return false;
+        }
+        if (!(c1 === c2 && c2 === c3)) {
+          if (withFeedback) {
+            SFX.tryAgain(); updateCountsUI(true);
+            shakeElement(document.getElementById("circleBadges"));
+            setFeedback("🐸", `目前是 ${names[0]} ${c1}、${names[1]} ${c2}、${names[2]} ${c3} 隻，還沒一樣多喔！試著讓幾隻去✨重疊區戴皇冠吧！`);
+            if (gameMode === "challenge") { clearChallengePeek(); challengePeekTimer = setTimeout(() => { updateCountsUI(false); }, 2200); }
           }
           return false;
         }
         if (lv.targetPerCircle !== null && c1 !== lv.targetPerCircle) {
           if (withFeedback) {
-            SFX.tryAgain();
-            updateCountsUI(true);
-            setFeedback("🎯", `三圈都是 ${c1} 隻了很棒！不過這關要挑戰「每圈 ${lv.targetPerCircle} 隻」，多放幾隻到✨重疊區吧！`);
-            if (gameMode === "challenge") {
-              clearChallengePeek();
-              challengePeekTimer = setTimeout(() => { updateCountsUI(false); }, 2200);
-            }
+            SFX.tryAgain(); updateCountsUI(true);
+            shakeElement(document.getElementById("circleBadges"));
+            setFeedback("🎯", `三片荷葉都是 ${c1} 隻了很棒！不過這關要挑戰「每圈 ${lv.targetPerCircle} 隻」，多派幾隻戴皇冠吧！`);
+            if (gameMode === "challenge") { clearChallengePeek(); challengePeekTimer = setTimeout(() => { updateCountsUI(false); }, 2200); }
           }
           return false;
         }
         return true;
       }
 
+      let confettiToken = 0;
+
+      function spotlightElement(el) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        el.classList.remove("tabs-spotlight");
+        void el.offsetWidth;
+        el.classList.add("tabs-spotlight");
+        setTimeout(() => { el.classList.remove("tabs-spotlight"); }, 2900);
+      }
+
+      function stayOnLevelAfterWin() {
+        victoryModal.classList.add("hidden");
+        const lv = getLevel(), total = getTotalPossibleSolutions(lv), found = getFoundSolutionsCount(lv);
+        if (total > 0 && found >= total) {
+          setFeedback("🏆", `${lv.total} 隻全部 ${total} 種擺法都大破關囉！可以自由欣賞，或點上面挑戰其他關卡！`, true);
+          return;
+        }
+        const nextSub = getFirstUnfinishedSubZone(lv, coachTargetK !== null ? coachTargetK - 1 : null);
+        if (nextSub) {
+          const nextFound = getSolutionsForK(lv, nextSub.k).length;
+          const rem = nextSub.total - nextFound;
+          if (nextFound > 0 || lv.targetPerCircle !== null) {
+            setFeedback("🌟", `繼續挑戰「每圈 ${nextSub.k} 隻」小區（還剩 ${rem} 張就能小破關）！移動 1～2 隻瓢蟲或點「↺ 重來」吧！`, true);
+          } else {
+            setFeedback("🌟", `去探索「🔒 神秘小區」（還有 ${rem} 張貼紙）！試著找出不同的每圈隻數吧！`, true);
+          }
+        } else {
+          setFeedback("🌟", `已收集 ${found}/${total} 張！換個位置排排看，找出剩下的擺法吧！`, true);
+        }
+      }
+
+      function buildSubZoneMedalSVG(k) {
+        return `<div class="relative flex items-center justify-center w-24 h-20 sm:w-28 sm:h-24">
+          <!-- Rotating sky-blue & gold sparkle halo -->
+          <svg class="sunburst-spin absolute inset-0 w-full h-full opacity-55" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#38bdf8">
+              <polygon points="50,50 46,4 54,4"/><polygon points="50,50 46,4 54,4" transform="rotate(45 50 50)"/>
+              <polygon points="50,50 46,4 54,4" transform="rotate(90 50 50)"/><polygon points="50,50 46,4 54,4" transform="rotate(135 50 50)"/>
+              <polygon points="50,50 46,4 54,4" transform="rotate(180 50 50)"/><polygon points="50,50 46,4 54,4" transform="rotate(225 50 50)"/>
+              <polygon points="50,50 46,4 54,4" transform="rotate(270 50 50)"/><polygon points="50,50 46,4 54,4" transform="rotate(315 50 50)"/>
+            </g>
+            <g fill="#facc15" opacity="0.85">
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(22.5 50 50)"/>
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(112.5 50 50)"/>
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(202.5 50 50)"/>
+              <polygon points="50,50 47.5,12 52.5,12" transform="rotate(292.5 50 50)"/>
+            </g>
+          </svg>
+          <!-- Bouncing Gold-Rimmed Sapphire Medal SVG -->
+          <svg class="medal-burst relative z-10 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 92 92" aria-hidden="true">
+            <!-- Dual fluttering sapphire & cyan ribbons -->
+            <polygon points="30,50 18,86 33,78 42,87 48,54" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="62,50 74,86 59,78 50,87 44,54" fill="#0d9488" stroke="#115e59" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Outer radiant gold medal rim -->
+            <circle cx="46" cy="36" r="27" fill="#fef08a" stroke="#d97706" stroke-width="3.2"/>
+            <circle cx="46" cy="36" r="21.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.2"/>
+            <!-- Bright star emblem -->
+            <path d="M 46 18 L 49.8 26.8 L 59.3 27.6 L 52 33.8 L 54.3 43 L 46 38 L 37.7 43 L 40 33.8 L 32.7 27.6 L 42.2 26.8 Z" fill="#fde047" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- Crisp target pill -->
+            <rect x="25" y="41" width="42" height="15" rx="7.5" fill="#ffffff" stroke="#0369a1" stroke-width="1.8"/>
+            <text x="46" y="51.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0369a1">每圈 ${k} ✓</text>
+            <!-- Twin sparkles -->
+            <text x="10" y="20" font-size="13">✨</text>
+            <text x="72" y="22" font-size="13">⭐</text>
+          </svg>
+        </div>`;
+      }
+
+      function buildGrandTrophyHeroSVG(total) {
+        return `<div class="relative flex items-center justify-center w-24 h-20 sm:w-28 sm:h-24">
+          <!-- Rotating golden sunburst rays -->
+          <svg class="sunburst-spin absolute inset-0 w-full h-full opacity-55" viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#facc15">
+              <polygon points="50,50 45,2 55,2"/><polygon points="50,50 45,2 55,2" transform="rotate(30 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(60 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(90 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(120 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(150 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(180 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(210 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(240 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(270 50 50)"/>
+              <polygon points="50,50 45,2 55,2" transform="rotate(300 50 50)"/><polygon points="50,50 45,2 55,2" transform="rotate(330 50 50)"/>
+            </g>
+          </svg>
+          <!-- Giant Golden Trophy Cup + Smiling Crowned Frog King -->
+          <svg class="medal-burst relative z-10 w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 96 88" aria-hidden="true">
+            <!-- Trophy handles -->
+            <path d="M 27 26 C 14 26 14 46 28 48" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 69 26 C 82 26 82 46 68 48" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <!-- Trophy body -->
+            <path d="M 26 22 L 70 22 L 65 48 C 63 58 56 62 48 62 C 40 62 33 58 31 48 Z" fill="#facc15" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M 33 27 L 36 47" stroke="#fef9c3" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+            <!-- Trophy stem & pedestal -->
+            <rect x="43" y="61" width="10" height="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+            <rect x="30" y="72" width="36" height="9" rx="3.5" fill="#92400e" stroke="#78350f" stroke-width="2"/>
+            <text x="48" y="79" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fef08a">${total} 隻制霸</text>
+            <!-- Happy Frog King peeking out of the trophy! -->
+            <circle cx="38" cy="14" r="6.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+            <circle cx="58" cy="14" r="6.5" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+            <circle cx="38" cy="14" r="3" fill="#ffffff"/><circle cx="58" cy="14" r="3" fill="#ffffff"/>
+            <circle cx="38.6" cy="14" r="1.6" fill="#0f172a"/><circle cx="57.4" cy="14" r="1.6" fill="#0f172a"/>
+            <ellipse cx="48" cy="24" rx="16" ry="10" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+            <path d="M 41 25 Q 48 31 55 25" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
+            <!-- Royal golden crown -->
+            <path d="M 40 10 L 42 2 L 48 7 L 54 2 L 56 10 Z" fill="#fde047" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- Emblem star on cup -->
+            <text x="48" y="51" text-anchor="middle" font-size="16">⭐</text>
+          </svg>
+        </div>`;
+      }
+
+      function buildSubZoneSummaryChips(lv, goldStyle = false) {
+        const zones = getSubZoneList(lv);
+        return `<div class="flex flex-wrap justify-center gap-1">${zones.map((sz, idx) => {
+          const f = getSolutionsForK(lv, sz.k).length, done = f >= sz.total;
+          const unlocked = f > 0 || lv.targetPerCircle !== null;
+          const cls = done
+            ? (goldStyle ? "bg-amber-500/22 border-amber-500/55 text-[var(--foreground)]" : "bg-sky-500/20 border-sky-500/55 text-[var(--foreground)]")
+            : "bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]";
+          const label = unlocked ? `${done ? "✅" : "👉"} 每圈${sz.k}` : `🔒 神秘小區${zones.length > 1 ? idx + 1 : ""}`;
+          return `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${cls}">${label} (${f}/${sz.total})</span>`;
+        }).join("")}</div>`;
+      }
+
       function handleVictory() {
         clearChallengePeek();
         const lv = getLevel(), { z, c1 } = getCounts();
         solvedLevels.add(lv.id); updateCountsUI(true);
-        const key = getLevelSolutionKey(); if (!discoveredSolutions[key]) discoveredSolutions[key] = new Map();
-        const sig = `${z.L}-${z.LM}-${z.M}-${z.MR}-${z.R}`, isNew = !discoveredSolutions[key].has(sig);
-        discoveredSolutions[key].set(sig, { L: z.L, LM: z.LM, M: z.M, MR: z.MR, R: z.R, perCircle: c1 });
+        const map = getLevelSolutionsMap(lv);
+        const sig = `${z.L}-${z.LM}-${z.M}-${z.MR}-${z.R}`, isNew = !map.has(sig);
+        const solObj = { L: z.L, LM: z.LM, M: z.M, MR: z.MR, R: z.R, perCircle: c1 };
+        map.set(sig, solObj);
+        if (isNew) saveProgress();
+
+        const subZones = getSubZoneList(lv);
+        const thisSub = subZones.find((sz) => sz.k === c1) || { k: c1, total: 1 };
+        const subFound = getSolutionsForK(lv, c1).length;
+        const subTotal = thisSub.total;
+        const subRem = Math.max(0, subTotal - subFound);
+        const subDone = subFound >= subTotal;
+        const totalPossible = getTotalPossibleSolutions(lv);
+        const foundTotal = getFoundSolutionsCount(lv);
+        const allFound = totalPossible > 0 && foundTotal >= totalPossible;
+        const hasNext = currentLevelIndex < LEVELS.length - 1 && lv.id !== "custom";
+        const nextIsCustom = currentLevelIndex === LEVELS.length - 2;
+
+        // If this sub-zone just completed and another remains, steer coach to the next unfinished sub-zone!
+        const nextUnfinished = getFirstUnfinishedSubZone(lv, c1);
+        if (subDone && nextUnfinished) coachTargetK = nextUnfinished.k;
+
         renderLevelTabs(); updateMissionHeader(); renderSolutionsBook(); updateCoachUI();
+
+        // Synchronized ladybug victory dance (2x normal -> 3x sub-clear -> 4x grand clear!)
+        const danceClass = (isNew && allFound) ? "ladybug-dance-grand" : (isNew && subDone) ? "ladybug-dance-sub" : "ladybug-dance";
+        ladybugsLayer.querySelectorAll(".bug-inner").forEach((inner) => {
+          inner.classList.remove("ladybug-dance", "ladybug-dance-sub", "ladybug-dance-grand");
+          void inner.offsetWidth;
+          inner.classList.add(danceClass);
+        });
+
+        const baseModalCls = "pop-in bg-[var(--card)] border-2 rounded-3xl overflow-hidden max-w-xs w-full max-h-[95%] overflow-y-auto text-center shadow-2xl";
+
         if (isNew) {
-          SFX.win(); launchConfetti();
-          const extra = discoveredSolutions[key].size > 1 ? ` 已收集第 ${discoveredSolutions[key].size} 種擺法！` : " 試著再找一種不同擺法，或挑戰下一關！";
-          setFeedback("🎉", `答對囉！三個圓圈剛好都是 ${c1} 隻瓢蟲！${extra}`, true);
+          if (allFound) {
+            // TIER 3: GRAND ALL-ZONES GOLDEN SUNBURST TROPHY STAGE (大破關! 5x)
+            hideStickerToast();
+            SFX.grandMaster(); launchConfetti("grand");
+            getLayout().circles.forEach((c, idx) => {
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#facc15"), idx * 70);
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#f59e0b"), 260 + idx * 70);
+            });
+            victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-amber-950/65 backdrop-blur-sm";
+            victoryModalCard.className = `${baseModalCls} border-amber-400 master-glow`;
+            victoryRibbonBanner.className = "ribbon-shine px-3 py-1.5 text-xs font-black tracking-wider text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-400";
+            victoryRibbonBanner.textContent = "👑 池塘大滿貫 · GRAND CLEAR 👑";
+            victoryHeroSlot.innerHTML = buildGrandTrophyHeroSVG(lv.total);
+            victoryStars.textContent = "🏆 ⭐⭐⭐ 🏆";
+            victoryTitle.className = "text-base sm:text-lg font-black text-amber-500";
+            victoryTitle.textContent = `🎉 大破關！${lv.total} 隻全部制霸！`;
+            victorySubtitle.textContent = `${lv.total} 隻全部 ${totalPossible} 種擺法通通收齊！`;
+            victoryStampPreview.innerHTML = buildSubZoneSummaryChips(lv, true);
+
+            victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-md active:scale-95 transition";
+            if (hasNext) {
+              victoryPrimaryBtn.textContent = nextIsCustom ? "🎨 前往自由出題 →" : "🚀 挑戰下一關 →";
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); loadLevel(currentLevelIndex + 1); };
+              victoryNextBtn.classList.add("hidden");
+              victorySecondaryRow.classList.remove("hidden");
+            } else if (lv.id === "custom") {
+              victoryPrimaryBtn.textContent = "🎨 換個數字再出題！";
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(sandboxPanel); setFeedback("🎨", "拖動滑桿或換目標，再出一題吧！"); };
+              victoryNextBtn.classList.add("hidden");
+              victorySecondaryRow.classList.remove("hidden");
+            } else {
+              victoryPrimaryBtn.textContent = "🗺️ 去選其他關卡玩！";
+              victoryPrimaryAction = () => { victoryModal.classList.add("hidden"); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面關卡就能換關喔！"); };
+              victorySecondaryRow.classList.add("hidden");
+            }
+            victoryStayDoneBtn.classList.remove("hidden");
+            victoryModal.classList.remove("hidden");
+            setFeedback("🏆", `大破關！${lv.total} 隻全部 ${totalPossible} 種都收齊囉！`, true);
+          } else if (subDone) {
+            // TIER 2: SUB-ZONE SAPPHIRE-GOLD MEDAL CEREMONY (小破關! 2.5x)
+            hideStickerToast();
+            SFX.subZoneClear(); launchConfetti("sub");
+            // Double celebratory ripples (sky blue + gold) across all 3 lily pads!
+            getLayout().circles.forEach((c, idx) => {
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#38bdf8"), idx * 65);
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#facc15"), 230 + idx * 65);
+            });
+            victoryModal.className = "absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-sky-950/50 backdrop-blur-[2px]";
+            victoryModalCard.className = `${baseModalCls} border-sky-400 sub-glow`;
+            victoryRibbonBanner.className = "ribbon-shine px-3 py-1.5 text-xs font-black tracking-wider text-white bg-gradient-to-r from-sky-600 via-teal-400 to-sky-600";
+            victoryRibbonBanner.textContent = "🏅 小區全破 · MINI CLEAR! 🏅";
+            victoryHeroSlot.innerHTML = buildSubZoneMedalSVG(c1);
+            victoryStars.textContent = "🎉 🏅 ⭐⭐⭐ 🏅 🎉";
+            victoryTitle.className = "text-base sm:text-lg font-black text-sky-600";
+            victoryTitle.textContent = `🎊 小破關！「每圈 ${c1} 隻」全收齊！`;
+            const targetNext = nextUnfinished || subZones[0];
+            const nextFound = getSolutionsForK(lv, targetNext.k).length;
+            const nextRem = targetNext.total - nextFound;
+            const nextUnlocked = nextFound > 0 || lv.targetPerCircle !== null;
+            victorySubtitle.textContent = `恭喜解鎖「每圈 ${c1} 隻」獎章（${subTotal}/${subTotal}），再去拿下其他小區吧！`;
+            victoryStampPreview.innerHTML = buildSubZoneSummaryChips(lv, false);
+
+            victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 hover:opacity-95 text-white shadow-md active:scale-95 transition";
+            victoryPrimaryBtn.textContent = nextUnlocked
+              ? `🔥 挑戰「每圈 ${targetNext.k} 隻」（剩 ${nextRem} 張）`
+              : `🔍 探索「🔒 神秘小區」（剩 ${nextRem} 張）`;
+            victoryPrimaryAction = () => { stayOnLevelAfterWin(); };
+
+            victorySecondaryRow.classList.remove("hidden");
+            victoryNextBtn.classList.toggle("hidden", !hasNext);
+            victoryNextBtn.textContent = nextIsCustom ? "去自由出題 →" : "挑戰下一關 →";
+            victoryStayDoneBtn.classList.add("hidden");
+            victoryModal.classList.remove("hidden");
+            setFeedback("🏅", nextUnlocked
+              ? `小破關！「每圈 ${c1} 隻」全收齊，接著挑戰「每圈 ${targetNext.k} 隻」！`
+              : `小破關！「每圈 ${c1} 隻」全收齊，去探索其他神秘小區吧！`, true);
+          } else {
+            // TIER 1: CRISP CENTER-STAGE RUBBER-STAMP STICKER POP (1x — snappy & bright!)
+            victoryModal.classList.add("hidden");
+            SFX.win(); launchConfetti("normal");
+            getLayout().circles.forEach((c, idx) => {
+              setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#10b981"), idx * 75);
+            });
+            toastBadgeTag.textContent = (subFound === 1 && lv.targetPerCircle === null)
+              ? "🔓 解鎖神秘小區！+1 貼紙"
+              : (foundTotal === 1 ? "🎉 過關啦！+1 貼紙" : "✨ 答對啦！+1 新貼紙");
+            toastStampSlot.innerHTML = buildMiniStampSVG(solObj);
+            toastTitle.textContent = `每圈 ${c1} 隻（${subFound} / ${subTotal}）`;
+            const pct = Math.min(100, Math.round((subFound / subTotal) * 100));
+            toastProgressBar.style.width = `${pct}%`;
+            const milestone = subZones.length === 1 ? "🏆 大破關" : "🏅 小破關";
+            toastSub.textContent = `再找 ${subRem} 張就 ${milestone}！`;
+            toastSwitchBtn.classList.toggle("hidden", !hasNext && lv.id === "custom");
+            stickerToast.classList.remove("hidden");
+            stickerToastCard.classList.remove("stamp-slam");
+            void stickerToastCard.offsetWidth;
+            stickerToastCard.classList.add("stamp-slam");
+            if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+            setFeedback("🎉", `答對囉！「每圈 ${c1} 隻」已收集 ${subFound}/${subTotal} 張，繼續找剩下的 ${subRem} 張！`, true);
+          }
+        } else if (allFound) {
+          SFX.win();
+          setFeedback("🏆", `${lv.total} 隻已大破關！可以換其他關卡玩喔！`, true);
+        } else if (subDone && nextUnfinished) {
+          SFX.dropMagic();
+          const nextUnlocked = getSolutionsForK(lv, nextUnfinished.k).length > 0 || lv.targetPerCircle !== null;
+          setFeedback("🏅", nextUnlocked
+            ? `「每圈 ${c1} 隻」已收齊，試著挑戰「每圈 ${nextUnfinished.k} 隻」吧！`
+            : `「每圈 ${c1} 隻」已收齊，試著探索其他神秘小區吧！`, true);
         } else {
           SFX.dropMagic();
-          setFeedback("⭐", `這組每圈 ${c1} 隻的擺法已經收進收集冊囉！試試換一種不同擺法，或點下一關！`, true);
+          setFeedback("⭐", `這張收集過囉！這小區還有 ${subRem} 種新擺法！`, true);
         }
       }
 
-      function launchConfetti() {
+      function launchConfetti(mode = "normal") {
+        const myToken = ++confettiToken;
         confettiLayer.innerHTML = "";
-        const L = getLayout(), colors = ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#8b5cf6"], ns = "http://www.w3.org/2000/svg";
-        for (let i = 0; i < 30; i++) {
+        const isGrand = mode === "grand", isSub = mode === "sub";
+        const L = getLayout(), colors = isGrand ? ["#f59e0b", "#facc15", "#fde047", "#ef4444", "#f472b6", "#38bdf8", "#a855f7"] : isSub ? ["#0ea5e9", "#38bdf8", "#14b8a6", "#facc15", "#f472b6", "#a78bfa"] : ["#10b981", "#34d399", "#facc15", "#38bdf8"], ns = "http://www.w3.org/2000/svg";
+        const count = isGrand ? 105 : isSub ? 74 : 30;
+        for (let i = 0; i < count; i++) {
           const rect = document.createElementNS(ns, "rect");
-          rect.setAttribute("x", 24 + Math.random() * (L.w - 48)); rect.setAttribute("y", 10 + Math.random() * 40);
-          rect.setAttribute("width", 6 + Math.random() * 5); rect.setAttribute("height", 6 + Math.random() * 5); rect.setAttribute("rx", 2);
+          rect.setAttribute("x", 16 + Math.random() * (L.w - 32)); rect.setAttribute("y", 4 + Math.random() * 44);
+          rect.setAttribute("width", (isGrand ? 8.5 : isSub ? 7.5 : 6.5) + Math.random() * 5.5); rect.setAttribute("height", (isGrand ? 8.5 : isSub ? 7.5 : 6.5) + Math.random() * 5.5); rect.setAttribute("rx", 2.5);
           rect.setAttribute("fill", colors[i % colors.length]);
-          rect.style.animation = `confettiFall ${1.1 + Math.random() * 0.8}s ease-out forwards`; rect.style.animationDelay = `${Math.random() * 0.25}s`;
+          const dur = isGrand ? 1.35 + Math.random() * 1.25 : isSub ? 1.2 + Math.random() * 1.0 : 1.0 + Math.random() * 0.75;
+          const del = isGrand ? Math.random() * 0.95 : isSub ? Math.random() * 0.65 : Math.random() * 0.25;
+          rect.style.animation = `confettiFall ${dur.toFixed(2)}s ease-out forwards`; rect.style.animationDelay = `${del.toFixed(2)}s`;
           confettiLayer.appendChild(rect);
         }
-        setTimeout(() => { confettiLayer.innerHTML = ""; }, 2200);
+        const icons = isGrand ? ["🏆", "👑", "⭐", "🎆", "✨"] : isSub ? ["🏅", "🎉", "💎", "⭐", "✨"] : ["✨", "⭐"];
+        const iconCount = isGrand ? 22 : isSub ? 14 : 5;
+        for (let i = 0; i < iconCount; i++) {
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", 24 + Math.random() * (L.w - 48)); t.setAttribute("y", 10 + Math.random() * 36);
+          t.setAttribute("font-size", (isGrand ? 17 : isSub ? 15 : 13) + Math.floor(Math.random() * 6)); t.setAttribute("text-anchor", "middle");
+          t.textContent = icons[i % icons.length];
+          t.style.animation = `confettiFall ${(1.35 + Math.random() * 1.05).toFixed(2)}s ease-out forwards`;
+          t.style.animationDelay = `${(Math.random() * (isGrand ? 0.95 : isSub ? 0.6 : 0.3)).toFixed(2)}s`;
+          confettiLayer.appendChild(t);
+        }
+        setTimeout(() => { if (myToken === confettiToken) confettiLayer.innerHTML = ""; }, isGrand ? 3800 : isSub ? 3100 : 2100);
       }
 
-      function loadLevel(idx) {
-        cancelCountAnimation(); clearChallengePeek();
-        currentLevelIndex = idx; hintStep = 0; coachTargetK = null; selectedBugId = null; moveHistory = [];
-        confettiLayer.innerHTML = "";
+      // ============================================================
+      // 13. Level Loading & Controls
+      // ============================================================
+      function loadLevel(idx, persist = true) {
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast();
+        victoryModal.classList.add("hidden");
+        currentLevelIndex = idx; hintStep = 0; usedHintThisLevel = false; coachTargetK = null; selectedBugId = null; moveHistory = [];
+        confettiToken++; confettiLayer.innerHTML = "";
         const lv = getLevel(); bugs = [];
-        for (let i = 0; i < lv.total; i++) bugs.push({ id: `bug-${i}`, zone: "tray", x: 190, y: 502, scale: 1 });
+        for (let i = 0; i < lv.total; i++) bugs.push({ id: `bug-${i}`, zone: "tray", x: 190, y: 512, scale: 1 });
         ladybugsLayer.innerHTML = "";
+        if (persist) saveProgress();
         applyLayoutGeometry(); renderLevelTabs(); renderSandboxControls(); updateMissionHeader(); updateCountsUI(); renderSolutionsBook(); updateCoachUI(); updateUndoBtn();
-        setFeedback("🐞", `本關 ${lv.total} 隻瓢蟲！點圓圈就能放一隻進去，或拖曳移動。`);
+        const total = getTotalPossibleSolutions(lv), found = getFoundSolutionsCount(lv), subZones = getSubZoneList(lv);
+        if (total > 0 && found >= total) {
+          setFeedback("👑", `${lv.total} 隻已全部制霸！可以換別關挑戰喔！`, true);
+        } else if (found > 0) {
+          const nextSub = getFirstUnfinishedSubZone(lv);
+          const nextUnlocked = nextSub && (getSolutionsForK(lv, nextSub.k).length > 0 || lv.targetPerCircle !== null);
+          setFeedback("🌟", nextUnlocked
+            ? `已收集 ${found}/${total} 張，繼續挑戰「每圈 ${nextSub.k} 隻」小區！`
+            : `已收集 ${found}/${total} 張，還有神秘小區等你解鎖！`, true);
+        } else {
+          setFeedback("🐸", `點荷葉放瓢蟲，或直接拖上去！（共 ${total} 種擺法）`);
+        }
       }
 
-      document.getElementById("checkBtn").addEventListener("click", () => {
-        cancelCountAnimation();
-        if (checkWinCondition(true)) handleVictory();
+      const resetProgressModal = document.getElementById("resetProgressModal");
+      const resetCurrentLevelBtn = document.getElementById("resetCurrentLevelBtn");
+      const resetCurrentTitle = document.getElementById("resetCurrentTitle");
+      const resetCurrentSub = document.getElementById("resetCurrentSub");
+      const resetAllLevelsBtn = document.getElementById("resetAllLevelsBtn");
+      const resetAllSub = document.getElementById("resetAllSub");
+      const resetModalCancelBtn = document.getElementById("resetModalCancelBtn");
+
+      clearProgressBtn.addEventListener("click", () => {
+        const lv = getLevel(), found = getFoundSolutionsCount(lv), total = getTotalPossibleSolutions(lv);
+        const totalSaved = getTotalSavedStickersAcrossAll();
+        resetCurrentTitle.textContent = `🔄 只重設這一關（🐞 ${lv.total}隻）`;
+        resetCurrentSub.textContent = `清空本關貼紙（目前 ${found}/${total} 張），其他關卡保留`;
+        resetAllSub.textContent = `清空全部紀錄（目前共 ${totalSaved} 張貼紙），從 5 隻重新開始`;
+        resetProgressModal.classList.remove("hidden");
       });
+
+      resetModalCancelBtn.addEventListener("click", () => { resetProgressModal.classList.add("hidden"); });
+      resetProgressModal.addEventListener("click", (e) => { if (e.target === resetProgressModal) resetProgressModal.classList.add("hidden"); });
+
+      resetCurrentLevelBtn.addEventListener("click", () => {
+        const lv = getLevel(), key = getLevelSolutionKeyFor(lv);
+        if (lv.targetPerCircle !== null && discoveredSolutions[key]) {
+          const keep = new Map();
+          discoveredSolutions[key].forEach((val, sig) => {
+            if (val.perCircle !== lv.targetPerCircle) keep.set(sig, val);
+          });
+          if (keep.size > 0) discoveredSolutions[key] = keep;
+          else delete discoveredSolutions[key];
+        } else {
+          delete discoveredSolutions[key];
+        }
+        // Re-sync solvedLevels across all tabs sharing this count
+        LEVELS.forEach((item) => {
+          if (getFoundSolutionsCount(item) === 0) solvedLevels.delete(item.id);
+        });
+        saveProgress();
+        resetProgressModal.classList.add("hidden");
+        loadLevel(currentLevelIndex, false);
+        setFeedback("🔄", `已重設「🐞 ${lv.total}隻」這一關的紀錄，重新挑戰吧！`);
+      });
+
+      resetAllLevelsBtn.addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        Object.keys(discoveredSolutions).forEach((k) => { delete discoveredSolutions[k]; });
+        solvedLevels.clear();
+        resetProgressModal.classList.add("hidden");
+        loadLevel(0, false);
+        setFeedback("👤", "已清空全部紀錄！歡迎下一位小朋友從 5 隻開始玩！");
+      });
+
+      toastCloseBtn.addEventListener("click", () => hideStickerToast());
+      toastSwitchBtn.addEventListener("click", () => { hideStickerToast(); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面的關卡按鈕，就能自由挑選想玩的關卡囉！"); });
+      if (backToPondBtn) {
+        backToPondBtn.addEventListener("click", () => { pondSection.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      }
+      document.getElementById("checkBtn").addEventListener("click", () => { cancelCountAnimation(); if (checkWinCondition(true)) handleVictory(); });
+      victoryPrimaryBtn.addEventListener("click", () => { if (victoryPrimaryAction) victoryPrimaryAction(); else stayOnLevelAfterWin(); });
+      victoryNextBtn.addEventListener("click", () => { victoryModal.classList.add("hidden"); if (currentLevelIndex < LEVELS.length - 1) loadLevel(currentLevelIndex + 1); });
+      victoryPickBtn.addEventListener("click", () => { victoryModal.classList.add("hidden"); spotlightElement(levelTabsEl); setFeedback("🗺️", "點上面的關卡按鈕，就能自由挑選想玩的關卡囉！"); });
+      victoryStayDoneBtn.addEventListener("click", () => { stayOnLevelAfterWin(); });
+      victoryModal.addEventListener("click", (e) => { if (e.target === victoryModal) stayOnLevelAfterWin(); });
       undoBtn.addEventListener("click", () => {
-        cancelCountAnimation(); clearChallengePeek();
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast(); victoryModal.classList.add("hidden");
         if (moveHistory.length === 0) return;
         const last = moveHistory.pop(); updateUndoBtn();
         const bug = bugs.find((b) => b.id === last.bugId);
         if (bug) { placeBugInZone(bug, last.prevZone, false); setFeedback("↩️", "已經退回上一步囉！"); }
       });
       document.getElementById("resetBtn").addEventListener("click", () => {
-        cancelCountAnimation(); clearChallengePeek();
+        cancelCountAnimation(); clearChallengePeek(); hideStickerToast(); victoryModal.classList.add("hidden");
         bugs.forEach((b) => { b.zone = "tray"; }); selectedBugId = null; moveHistory = []; updateUndoBtn();
         layoutAllZones(); syncBugsDOM(); updateCountsUI(); updateCoachUI(); SFX.dropTray();
-        setFeedback("🌿", "全部瓢蟲都回草地囉，再試一次！");
+        setFeedback("🌿", "全部瓢蟲都回草地囉，再玩一次！");
       });
-      document.getElementById("hintBtn").addEventListener("click", () => { const lv = getLevel(); setFeedback("💡", lv.hints[hintStep % lv.hints.length]); hintStep++; });
+      document.getElementById("hintBtn").addEventListener("click", () => {
+        usedHintThisLevel = true;
+        const lv = getLevel();
+        setFeedback("💡", lv.hints[hintStep % lv.hints.length]);
+        // Pulse overlap lenses softly on 1st hint click!
+        if (hintStep % lv.hints.length === 0) {
+          const ns = "http://www.w3.org/2000/svg";
+          hintOverlay.innerHTML = "";
+          ["#lensLMPath", "#lensMRPath"].forEach((href) => {
+            const u = document.createElementNS(ns, "use"); u.setAttribute("href", href); u.setAttribute("fill", "#fef08a"); u.setAttribute("class", "hint-pulse");
+            hintOverlay.appendChild(u);
+          });
+          hintOverlay.setAttribute("opacity", "1");
+          setTimeout(() => { if (!coachOpen) clearHintOverlay(); }, 2600);
+        }
+        hintStep++;
+      });
       coachToggleBtn.addEventListener("click", () => { coachOpen = !coachOpen; updateCoachUI(); });
       coachCloseBtn.addEventListener("click", () => { coachOpen = false; updateCoachUI(); });
       nextLevelBtn.addEventListener("click", () => { if (currentLevelIndex < LEVELS.length - 1) loadLevel(currentLevelIndex + 1); });
-      modePracticeBtn.addEventListener("click", () => { clearChallengePeek(); gameMode = "practice"; updateModeButtons(); updateCountsUI(); updateCoachUI(); setFeedback("👀", "已切到「即時看數」模式！"); });
-      modeChallengeBtn.addEventListener("click", () => { clearChallengePeek(); gameMode = "challenge"; updateModeButtons(); updateCountsUI(); updateCoachUI(); setFeedback("🧠", "已切到「自己數」模式：數好再按檢查！"); });
-      soundToggleBtn.addEventListener("click", () => { soundEnabled = !soundEnabled; soundToggleBtn.textContent = soundEnabled ? "🔊" : "🔇"; if (soundEnabled) SFX.pickup(); });
+      modePracticeBtn.addEventListener("click", () => { clearChallengePeek(); gameMode = "practice"; updateModeButtons(); updateCountsUI(); renderSolutionsBook(); updateCoachUI(); setFeedback("👀", "已切到「即時看數」模式！"); });
+      modeChallengeBtn.addEventListener("click", () => { clearChallengePeek(); gameMode = "challenge"; updateModeButtons(); updateCountsUI(); renderSolutionsBook(); updateCoachUI(); setFeedback("🧠", "已切到「自己數」模式：數好再按檢查！"); });
+      soundToggleBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundOnIcon.classList.toggle("hidden", !soundEnabled);
+        soundOffIcon.classList.toggle("hidden", soundEnabled);
+        if (soundEnabled) SFX.pickup();
+      });
       customTotalInput.addEventListener("input", () => { LEVELS[LEVELS.length - 1].total = parseInt(customTotalInput.value, 10); loadLevel(LEVELS.length - 1); });
       portraitMQ.addEventListener("change", (e) => { isPortrait = e.matches; applyLayoutGeometry(); updateCoachUI(); });
 
+      const savedLevelIdx = loadProgress();
       updateModeButtons();
-      loadLevel(0);
+      loadLevel(savedLevelIdx, false);
     })();
   </script>
 </body>
