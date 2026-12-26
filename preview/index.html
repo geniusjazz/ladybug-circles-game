@@ -1136,13 +1136,13 @@
           line.setAttribute("pointer-events", "none");
           g.appendChild(line);
 
-          // Golden crown ×2 micro-label for overlap zones (LM / MR)
+          // Golden crown overlap micro-label for overlap zones (LM / MR)
           if (st.isOverlap) {
             const tagG = document.createElementNS(ns, "g");
             tagG.setAttribute("pointer-events", "none");
             const tx = st.x, ty = isPortrait ? st.y - 23 : st.y + 27;
             tagG.setAttribute("transform", `translate(${tx}, ${ty})`);
-            tagG.innerHTML = `<rect x="-24" y="-8" width="48" height="16" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/><text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">👑×2</text>`;
+            tagG.innerHTML = `<rect x="-26" y="-8" width="52" height="16" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/><text x="0" y="3.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">👑 重疊</text>`;
             g.appendChild(tagG);
           }
 
@@ -1240,7 +1240,7 @@
 
       function getZoneLabel(zone) {
         const c = getLayout().circles;
-        return { L: `🔵 ${c[0].name}（算 1 次）`, LM: `👑 金色重疊區（戴皇冠×2！）`, M: `🟡 ${c[1].name}（算 1 次）`, MR: `👑 金色重疊區（戴皇冠×2！）`, R: `🩷 ${c[2].name}（算 1 次）`, tray: "🌿 放回草地" }[zone] || "";
+        return { L: `🔵 ${c[0].name}（算 1 次）`, LM: `👑 金色重疊區（兩圈都算！）`, M: `🟡 ${c[1].name}（算 1 次）`, MR: `👑 金色重疊區（兩圈都算！）`, R: `🩷 ${c[2].name}（算 1 次）`, tray: "🌿 放回草地" }[zone] || "";
       }
 
       function getCounts() {
@@ -1512,13 +1512,9 @@
             <path d="M 3 -16.5 Q 6.5 -21.5 9.5 -19" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
             <circle cx="-5.8" cy="-0.8" r="2.1" fill="#1f2937"/><circle cx="5.8" cy="-0.8" r="2.1" fill="#1f2937"/>
             <circle cx="-6.6" cy="6.8" r="2.1" fill="#1f2937"/><circle cx="6.6" cy="6.8" r="2.1" fill="#1f2937"/>
-            <!-- Little Golden Crown + ×2 Magic Badge when inside golden overlap! -->
+            <!-- Little Golden Crown when inside golden overlap! -->
             <g class="magic-crown" opacity="0" transform="translate(0, -18.5)">
               <path d="M -6.5 3 L -8 -4 L -3 0 L 0 -5.5 L 3 0 L 8 -4 L 6.5 3 Z" fill="#facc15" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/>
-            </g>
-            <g class="magic-badge" opacity="0" transform="translate(13.5, 11)">
-              <circle cx="0" cy="0" r="8.2" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
-              <text x="0" y="3" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">×2</text>
             </g>
           </g>
         </g>`;
@@ -1561,9 +1557,8 @@
           if (!el) { el = createLadybugSVGElement(bug); ladybugsLayer.appendChild(el); }
           if (!dragState || dragState.bugId !== bug.id) el.setAttribute("transform", `translate(${bug.x.toFixed(1)}, ${bug.y.toFixed(1)}) scale(${(bug.scale || 1).toFixed(2)})`);
           const isOverlap = bug.zone === "LM" || bug.zone === "MR";
-          const mRing = el.querySelector(".magic-ring"), mBadge = el.querySelector(".magic-badge"), mCrown = el.querySelector(".magic-crown");
+          const mRing = el.querySelector(".magic-ring"), mCrown = el.querySelector(".magic-crown");
           if (mRing) { mRing.setAttribute("fill-opacity", isOverlap ? "0.55" : "0"); mRing.setAttribute("stroke-opacity", isOverlap ? "0.95" : "0"); }
-          if (mBadge) mBadge.setAttribute("opacity", isOverlap ? "1" : "0");
           if (mCrown) mCrown.setAttribute("opacity", isOverlap ? "1" : "0");
           el.classList.toggle("selected", selectedBugId === bug.id);
         });
@@ -1813,7 +1808,7 @@
 
         if (newZone !== "tray") spawnWaterRipple(bug.x, bug.y, newZone === "LM" || newZone === "MR" ? "#facc15" : "#ffffff");
         const { z } = getCounts(), cNames = getLayout().circles.map((c) => c.name);
-        if (newZone === "LM" || newZone === "MR") { SFX.dropMagic(); setFeedback("👑", `戴皇冠 ×2！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
+        if (newZone === "LM" || newZone === "MR") { SFX.dropMagic(); setFeedback("👑", `放進重疊區（兩圈都算）！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
         else if (newZone === "tray") { SFX.dropTray(); setFeedback("🌿", `回草地囉（草地 ${z.tray} 隻）`); }
         else { SFX.dropNormal(); const zName = newZone === "L" ? cNames[0] : newZone === "M" ? cNames[1] : cNames[2]; setFeedback("🐞", `放進${zName}！${z.tray > 0 ? `還剩 ${z.tray} 隻` : "全部放完囉！"}`); }
         if (gameMode === "practice" && checkWinCondition(false)) handleVictory();
