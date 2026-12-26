@@ -1629,30 +1629,34 @@
         }
 
         solutionsListEl.innerHTML = "";
-        subZones.forEach((sz) => {
+        subZones.forEach((sz, idx) => {
           const sols = getSolutionsForK(lv, sz.k);
           const subFound = sols.length;
           const subRem = Math.max(0, sz.total - subFound);
           const subDone = subFound >= sz.total;
+          const unlocked = subFound > 0 || lv.targetPerCircle !== null;
 
           const box = document.createElement("div");
           box.className = allFound
             ? "rounded-xl p-2 border border-amber-500/45 bg-amber-500/10 space-y-1.5"
             : subDone
               ? "rounded-xl p-2 border border-emerald-500/45 bg-emerald-500/10 space-y-1.5"
-              : "rounded-xl p-2 border border-[var(--border)] bg-[var(--background)] space-y-1.5";
+              : unlocked
+                ? "rounded-xl p-2 border border-[var(--border)] bg-[var(--background)] space-y-1.5"
+                : "rounded-xl p-2 border border-dashed border-[var(--border)] bg-[var(--background)] space-y-1.5";
 
           const header = document.createElement("div");
           header.className = "flex items-center justify-between gap-2 text-xs";
-          const crownCue = (gameMode === "practice" && !subDone)
-            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-[var(--muted-foreground)] border border-amber-500/30">👑 ${sz.overlap}隻重疊</span>`
-            : "";
+          const mysteryNum = subZones.length > 1 ? ` ${idx + 1}` : "";
+          const titleHtml = unlocked
+            ? `<span class="font-extrabold text-[var(--foreground)]">🎯 每圈 ${sz.k} 隻</span>`
+            : `<span class="font-extrabold text-[var(--muted-foreground)]">🔒 神秘小區${mysteryNum}（每圈 ? 隻）</span>`;
           const badgeHtml = allFound
             ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/25 text-[var(--foreground)]">👑 ${sz.total}/${sz.total}</span>`
             : subDone
               ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-[var(--foreground)]">🏅 小破關！${sz.total}/${sz.total}</span>`
               : `<span class="text-[11px] font-mono font-bold text-[var(--muted-foreground)]">${subFound} / ${sz.total}</span>`;
-          header.innerHTML = `<div class="flex items-center gap-1.5 flex-wrap"><span class="font-extrabold text-[var(--foreground)]">🎯 每圈 ${sz.k} 隻</span>${crownCue}</div>${badgeHtml}`;
+          header.innerHTML = `<div class="flex items-center gap-1.5 flex-wrap">${titleHtml}</div>${badgeHtml}`;
           box.appendChild(header);
 
           const row = document.createElement("div");
@@ -1894,8 +1898,13 @@
         }
         const nextSub = getFirstUnfinishedSubZone(lv, coachTargetK !== null ? coachTargetK - 1 : null);
         if (nextSub) {
-          const rem = nextSub.total - getSolutionsForK(lv, nextSub.k).length;
-          setFeedback("🌟", `繼續挑戰「每圈 ${nextSub.k} 隻」小區（還剩 ${rem} 張就能小破關）！移動 1～2 隻瓢蟲或點「↺ 重來」吧！`, true);
+          const nextFound = getSolutionsForK(lv, nextSub.k).length;
+          const rem = nextSub.total - nextFound;
+          if (nextFound > 0 || lv.targetPerCircle !== null) {
+            setFeedback("🌟", `繼續挑戰「每圈 ${nextSub.k} 隻」小區（還剩 ${rem} 張就能小破關）！移動 1～2 隻瓢蟲或點「↺ 重來」吧！`, true);
+          } else {
+            setFeedback("🌟", `去探索「🔒 神秘小區」（還有 ${rem} 張貼紙）！試著找出不同的每圈隻數吧！`, true);
+          }
         } else {
           setFeedback("🌟", `已收集 ${found}/${total} 張！換個位置排排看，找出剩下的擺法吧！`, true);
         }
@@ -1980,12 +1989,14 @@
 
       function buildSubZoneSummaryChips(lv, goldStyle = false) {
         const zones = getSubZoneList(lv);
-        return `<div class="flex flex-wrap justify-center gap-1">${zones.map((sz) => {
+        return `<div class="flex flex-wrap justify-center gap-1">${zones.map((sz, idx) => {
           const f = getSolutionsForK(lv, sz.k).length, done = f >= sz.total;
+          const unlocked = f > 0 || lv.targetPerCircle !== null;
           const cls = done
             ? (goldStyle ? "bg-amber-500/22 border-amber-500/55 text-[var(--foreground)]" : "bg-sky-500/20 border-sky-500/55 text-[var(--foreground)]")
             : "bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]";
-          return `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${cls}">${done ? "✅" : "👉"} 每圈${sz.k} (${f}/${sz.total})</span>`;
+          const label = unlocked ? `${done ? "✅" : "👉"} 每圈${sz.k}` : `🔒 神秘小區${zones.length > 1 ? idx + 1 : ""}`;
+          return `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border ${cls}">${label} (${f}/${sz.total})</span>`;
         }).join("")}</div>`;
       }
 
@@ -2084,12 +2095,16 @@
             victoryTitle.className = "text-base sm:text-lg font-black text-sky-600";
             victoryTitle.textContent = `🎊 小破關！「每圈 ${c1} 隻」全收齊！`;
             const targetNext = nextUnfinished || subZones[0];
-            const nextRem = targetNext.total - getSolutionsForK(lv, targetNext.k).length;
+            const nextFound = getSolutionsForK(lv, targetNext.k).length;
+            const nextRem = targetNext.total - nextFound;
+            const nextUnlocked = nextFound > 0 || lv.targetPerCircle !== null;
             victorySubtitle.textContent = `恭喜解鎖「每圈 ${c1} 隻」獎章（${subTotal}/${subTotal}），再去拿下其他小區吧！`;
             victoryStampPreview.innerHTML = buildSubZoneSummaryChips(lv, false);
 
             victoryPrimaryBtn.className = "min-h-[42px] sm:min-h-[44px] w-full rounded-2xl text-sm font-extrabold bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 hover:opacity-95 text-white shadow-md active:scale-95 transition";
-            victoryPrimaryBtn.textContent = `🔥 挑戰「每圈 ${targetNext.k} 隻」（剩 ${nextRem} 張）`;
+            victoryPrimaryBtn.textContent = nextUnlocked
+              ? `🔥 挑戰「每圈 ${targetNext.k} 隻」（剩 ${nextRem} 張）`
+              : `🔍 探索「🔒 神秘小區」（剩 ${nextRem} 張）`;
             victoryPrimaryAction = () => { stayOnLevelAfterWin(); };
 
             victorySecondaryRow.classList.remove("hidden");
@@ -2097,7 +2112,9 @@
             victoryNextBtn.textContent = nextIsCustom ? "去自由出題 →" : "挑戰下一關 →";
             victoryStayDoneBtn.classList.add("hidden");
             victoryModal.classList.remove("hidden");
-            setFeedback("🏅", `小破關！「每圈 ${c1} 隻」全收齊，接著挑戰「每圈 ${targetNext.k} 隻」！`, true);
+            setFeedback("🏅", nextUnlocked
+              ? `小破關！「每圈 ${c1} 隻」全收齊，接著挑戰「每圈 ${targetNext.k} 隻」！`
+              : `小破關！「每圈 ${c1} 隻」全收齊，去探索其他神秘小區吧！`, true);
           } else {
             // TIER 1: CRISP CENTER-STAGE RUBBER-STAMP STICKER POP (1x — snappy & bright!)
             victoryModal.classList.add("hidden");
@@ -2105,7 +2122,9 @@
             getLayout().circles.forEach((c, idx) => {
               setTimeout(() => spawnWaterRipple(c.cx, c.cy, "#10b981"), idx * 75);
             });
-            toastBadgeTag.textContent = foundTotal === 1 ? "🎉 過關啦！+1 貼紙" : "✨ 答對啦！+1 新貼紙";
+            toastBadgeTag.textContent = (subFound === 1 && lv.targetPerCircle === null)
+              ? "🔓 解鎖神秘小區！+1 貼紙"
+              : (foundTotal === 1 ? "🎉 過關啦！+1 貼紙" : "✨ 答對啦！+1 新貼紙");
             toastStampSlot.innerHTML = buildMiniStampSVG(solObj);
             toastTitle.textContent = `每圈 ${c1} 隻（${subFound} / ${subTotal}）`;
             const pct = Math.min(100, Math.round((subFound / subTotal) * 100));
@@ -2125,7 +2144,10 @@
           setFeedback("🏆", `${lv.total} 隻已大破關！可以換其他關卡玩喔！`, true);
         } else if (subDone && nextUnfinished) {
           SFX.dropMagic();
-          setFeedback("🏅", `「每圈 ${c1} 隻」已收齊，試著挑戰「每圈 ${nextUnfinished.k} 隻」吧！`, true);
+          const nextUnlocked = getSolutionsForK(lv, nextUnfinished.k).length > 0 || lv.targetPerCircle !== null;
+          setFeedback("🏅", nextUnlocked
+            ? `「每圈 ${c1} 隻」已收齊，試著挑戰「每圈 ${nextUnfinished.k} 隻」吧！`
+            : `「每圈 ${c1} 隻」已收齊，試著探索其他神秘小區吧！`, true);
         } else {
           SFX.dropMagic();
           setFeedback("⭐", `這張收集過囉！這小區還有 ${subRem} 種新擺法！`, true);
@@ -2180,7 +2202,10 @@
           setFeedback("👑", `${lv.total} 隻已全部制霸！可以換別關挑戰喔！`, true);
         } else if (found > 0) {
           const nextSub = getFirstUnfinishedSubZone(lv);
-          setFeedback("🌟", `已收集 ${found}/${total} 張，挑戰「每圈 ${nextSub ? nextSub.k : subZones[0].k} 隻」小區！`, true);
+          const nextUnlocked = nextSub && (getSolutionsForK(lv, nextSub.k).length > 0 || lv.targetPerCircle !== null);
+          setFeedback("🌟", nextUnlocked
+            ? `已收集 ${found}/${total} 張，繼續挑戰「每圈 ${nextSub.k} 隻」小區！`
+            : `已收集 ${found}/${total} 張，還有神秘小區等你解鎖！`, true);
         } else {
           setFeedback("🐸", `點荷葉放瓢蟲，或直接拖上去！（共 ${total} 種擺法）`);
         }
